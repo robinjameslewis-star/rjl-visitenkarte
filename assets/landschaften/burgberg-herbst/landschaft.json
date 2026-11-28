@@ -33,16 +33,16 @@
         "bytes": 118476
       },
       "mitte": {
-        "avif": false,
-        "bytes": 155732
+        "avif": true,
+        "bytes": 148378
       },
       "hang": {
-        "avif": false,
-        "bytes": 191652
+        "avif": true,
+        "bytes": 168522
       },
       "grund": {
-        "avif": false,
-        "bytes": 185256
+        "avif": true,
+        "bytes": 139474
       }
     },
     "fruehling": {
