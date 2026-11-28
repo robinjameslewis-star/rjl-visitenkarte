@@ -101,8 +101,10 @@
   /* Leitsatz direkt unter der Wortmarke (Robin, 04.11.2026) */
   .name .slogan { display: block; margin-top: .3em; font-size: max(14px, .46em); line-height: 1.25; letter-spacing: .01em; color: var(--ink-soft); }
   /* Kernzeile unter dem Leitsatz, ruhiger und kleiner (Robin, 21.11.2026: „nur nich ganz so prominent wie prozesse effizient gestalten“) */
-  .kernzeile { margin: 8px 0 0; max-width: 40ch; font-family: var(--serif); font-size: 15px; line-height: 1.4; letter-spacing: .01em; font-weight: 500; color: var(--ink-soft); text-shadow: 0 0 1px rgba(246,240,228,1), 0 0 3px rgba(246,240,228,.95), 0 0 10px rgba(246,240,228,.9); }
-  @media (max-width: 720px) { .kernzeile { margin: 4px auto 0; max-width: 36ch; font-size: 12px; line-height: 1.35; } }
+  /* Kernzeile (Robin, 28.11.2026: „langfristige Lösung … bei allen Jahres- und Tageszeiten“): Fließtext-Schrift statt Serife, damit
+     sie über dem Bild klar bleibt; der Schein nimmt die Papierfarbe (--paper), ist also tags hell und nachts dunkel. */
+  .kernzeile { margin: 10px 0 0; max-width: 38ch; font-family: var(--sans); font-size: 16px; line-height: 1.5; font-weight: 400; color: color-mix(in srgb, var(--ink-soft) 60%, var(--ink)); text-shadow: 0 0 1px var(--paper), 0 0 6px color-mix(in srgb, var(--paper) 75%, transparent); }
+  @media (max-width: 720px) { .kernzeile { margin: 6px auto 0; max-width: 36ch; font-size: 13px; line-height: 1.45; } }
   .intro { padding-bottom: 7%; /* Name, Zeile und Knöpfe enden auf Höhe des Vogelkörpers */ }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
   .cta a { display: inline-block; min-height: 44px; padding: 10px 16px; border-radius: 3px; font-size: 15px; line-height: 1.4; text-decoration: none; }
