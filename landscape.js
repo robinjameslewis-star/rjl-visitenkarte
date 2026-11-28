@@ -130,12 +130,24 @@
     return { date, location, timeOverridden };
   }
   const seasons = ['winter','spring','summer','autumn'];
+  // Erster Advent: der Sonntag vom 27.11. bis 3.12. (Robin, 28.11.2026: Winterlandschaft ab dem 1. Advent).
+  const advent = y => 3-new Date(Date.UTC(y,11,3)).getUTCDay();
   function seasonState(date, lat) {
     const y = date.getFullYear(), m = date.getMonth(), shift = lat<0 ? 2 : 0;
-    const name = n => seasons[(n+shift+4)%4], current = name(Math.floor((m+1)/3)%4);
+    const name = n => seasons[(n+shift+4)%4];
     // Kalendertage statt Millisekunden-Ortszeit: kein Sprung durch Sommerzeit.
     const t = Date.UTC(y,m,date.getDate(),date.getHours(),date.getMinutes(),date.getSeconds());
+    // Nordhalbkugel: Der Winter beginnt am 1. Advent statt am 1. Dezember; die Mischung läuft in den fünf Tagen davor
+    // und ist am Adventssonntag um 0 Uhr fertig. Die übrigen Wechsel bleiben bei ±5 Tagen um den Monatsanfang.
+    const winter = lat<0 ? null : Date.UTC(y,11,advent(y));
+    let current = name(Math.floor((m+1)/3)%4);
+    if (winter!==null && m>=10) current = t>=winter ? 'winter' : 'autumn';
+    if (winter!==null) {
+      const delta = (t-winter)/day;
+      if (delta>=-5 && delta<0) return { from: 'autumn', to: 'winter', blend: clamp((delta+5)/5), current };
+    }
     for (const boundary of [2,5,8,11]) {
+      if (winter!==null && boundary===11) continue;
       const delta = (t-Date.UTC(y,boundary,1))/day;
       if (Math.abs(delta)<=5) {
         const next = Math.floor((boundary+1)/3)%4;

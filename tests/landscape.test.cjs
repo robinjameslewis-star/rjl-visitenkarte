@@ -85,7 +85,7 @@ test('Meteorologische Jahreszeiten beginnen am März-, Juni-, September-, Dezemb
 });
 
 test('Übergänge mischen fünf Tage vor bis fünf Tage nach jedem Wechsel', () => {
-  for (const [month, from, to] of [[3,'winter','spring'],[6,'spring','summer'],[9,'summer','autumn'],[12,'autumn','winter']]) {
+  for (const [month, from, to] of [[3,'winter','spring'],[6,'spring','summer'],[9,'summer','autumn']]) {
     for (const [offset, blend] of [[-5,0],[-2,.3],[0,.5],[2,.7],[5,1]]) {
       const state = sky.seasonState(local(month,1+offset),48);
       assert.equal(state.from,from); assert.equal(state.to,to); close(state.blend,blend,1e-12);
@@ -93,6 +93,19 @@ test('Übergänge mischen fünf Tage vor bis fünf Tage nach jedem Wechsel', () 
     const finished = sky.seasonState(local(month,7),48);
     assert.equal(finished.from,to); assert.equal(finished.to,to);
   }
+});
+
+test('Nordhalbkugel: Winter ab dem 1. Advent, Mischung in den fünf Tagen davor (Robin, 28.11.2026)', () => {
+  const at = (y,mo,d,h=0) => sky.seasonState(new Date(y,mo-1,d,h),48);
+  // 1. Advent 2026: So 29.11.; 2027: So 28.11.; 2030: So 1.12.
+  for (const [y,mo,d] of [[2026,11,29],[2027,11,28],[2030,12,1]]) {
+    const on = at(y,mo,d); assert.equal(on.from,'winter'); assert.equal(on.to,'winter'); assert.equal(on.current,'winter');
+    const before = new Date(y,mo-1,d); before.setDate(before.getDate()-1); before.setHours(12);
+    const b = sky.seasonState(before,48); assert.equal(b.from,'autumn'); assert.equal(b.to,'winter'); assert.equal(b.current,'autumn'); close(b.blend,.9,1e-9);
+    const far = new Date(y,mo-1,d); far.setDate(far.getDate()-6);
+    const f = sky.seasonState(far,48); assert.equal(f.from,'autumn'); assert.equal(f.to,'autumn');
+  }
+  assert.equal(at(2026,12,1).current,'winter'); assert.equal(at(2026,12,1).blend,1);
 });
 
 test('Südhalbkugel verschiebt alle Jahreszeiten um sechs Monate', () => {
