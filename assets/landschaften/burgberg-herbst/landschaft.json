@@ -55,16 +55,16 @@
         "bytes": 93556
       },
       "mitte": {
-        "avif": false,
-        "bytes": 165386
+        "avif": true,
+        "bytes": 163750
       },
       "hang": {
-        "avif": false,
-        "bytes": 196228
+        "avif": true,
+        "bytes": 187660
       },
       "grund": {
-        "avif": false,
-        "bytes": 159702
+        "avif": true,
+        "bytes": 165072
       }
     },
     "sommer": {
@@ -77,16 +77,16 @@
         "bytes": 99082
       },
       "mitte": {
-        "avif": false,
-        "bytes": 163844
+        "avif": true,
+        "bytes": 173640
       },
       "hang": {
-        "avif": false,
-        "bytes": 184524
+        "avif": true,
+        "bytes": 179090
       },
       "grund": {
-        "avif": false,
-        "bytes": 150132
+        "avif": true,
+        "bytes": 158326
       }
     }
   },
