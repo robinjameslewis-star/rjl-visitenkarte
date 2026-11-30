@@ -62,7 +62,7 @@ export function validatePost(f, existingSlugs = []) {
   const body = String(f.body || "").replace(/\r\n?/g, "\n").replace(/\s+$/, "");
   if (body.trim().length < 20) throw new Error("Der Text ist zu kurz – mindestens ein paar Sätze.");
   if (body.length > 40000) throw new Error("Der Text ist zu lang (höchstens 40.000 Zeichen).");
-  let slug = str(f.slug) ? slugify(f.slug) : slugify(title);
+  let slug = str(f.slug) ? existingSlug(f.slug) : slugify(title);
   if (!slug) throw new Error("Aus dem Titel lässt sich keine Adresse bilden – bitte lateinische Buchstaben verwenden.");
   if (RESERVED_SLUGS.includes(slug)) slug += "-beitrag"; // Ordner unter blog/, die keine Beiträge sind
   if (!str(f.slug)) { let base = slug, n = 2; while (existingSlugs.includes(slug)) slug = `${base}-${n++}`; }
@@ -82,6 +82,44 @@ export function composePost(p) {
   const q = v => '"' + String(v).replace(/"/g, "'") + '"';
   return `---\ntitle: ${q(p.title)}\ndate: ${p.date}\nlang: ${p.lang}${p.translation ? "\ntranslation: " + p.translation : ""}\nstatus: ${p.status}\nsummary: ${q(p.summary)}\n---\n\n${p.body}\n`;
 }
+
+// Enge Änderung für die Sprachfassung: Text und weitere Kopfzeilen des Gegenstücks wörtlich erhalten.
+export function translationInSource(source, translation) {
+  const end = source.indexOf("\n---", 4);
+  if (!source.startsWith("---\n") || end < 0) throw new Error("Beitragskopf nicht lesbar.");
+  const lines = source.slice(0, end).split("\n");
+  const index = lines.findIndex(line => line.startsWith("translation:"));
+  if (index >= 0) {
+    if (translation) lines[index] = "translation: " + translation;
+    else lines.splice(index, 1);
+  } else if (translation) {
+    lines.push("translation: " + translation);
+  }
+  return lines.join("\n") + source.slice(end);
+}
+
+// Ein Schreibvorgang für Beitrag und Gegenstück. Ein bereits vergebenes Gegenstück muss zuerst gelöst werden.
+export function editPostPair(posts, slug, post, translation = "") {
+  const partner = posts.find(p => p.slug === translation);
+  if (translation && (!post || !partner || partner.slug === slug || partner.lang === post.lang)) {
+    throw new Error("Bitte einen vorhandenen Beitrag in der anderen Sprache wählen.");
+  }
+  if (partner?.translation && partner.translation !== slug) {
+    throw new Error("Diese Sprachfassung gehört bereits zu einem anderen Beitrag. Bitte die Zuordnung dort zuerst lösen.");
+  }
+  const changedPartners = [];
+  const updated = posts.filter(p => p.slug !== slug).map(p => {
+    const next = p.slug === translation ? slug : p.translation === slug ? "" : p.translation;
+    if (next === p.translation) return p;
+    const updatedPartner = { ...p, translation: next };
+    changedPartners.push(updatedPartner);
+    return updatedPartner;
+  });
+  const saved = post && { ...post, translation };
+  if (saved) updated.push(saved);
+  return { posts: updated, changedPartners, saved };
+}
+export const siteRoot = value => value ? value.replace(/\/?$/, "/") : "";
 
 // ---------- Markdown, kleine sichere Teilmenge ----------
 // Alles, was ein Beitrag zum Rendern braucht, steckt in einer in sich geschlossenen Fabrik: Sie läuft im
@@ -168,7 +206,7 @@ const T = {
 };
 
 // Veröffentlichte Sprachfassungen verweisen in beiden Quelldateien mit "translation" aufeinander.
-function sprachwechsel(lang, up, slug = "") {
+export function sprachwechsel(lang, up, slug = "") {
   const other = lang === "en" ? "de" : "en";
   const list = other === "en" ? "en/" : "";
   const label = slug ? (other === "en" ? "English version" : "Deutsche Fassung")
@@ -285,6 +323,8 @@ export function shareImage(post, siteUrl, images = []) {
 }
 
 export function renderPostPage(post, settings, siteUrl, base, images = [], translation = "") {
+  siteUrl = siteRoot(siteUrl);
+  base = siteRoot(base);
   const wechsel = sprachwechsel(post.lang, base || "../../", translation);
   const main = `<article lang="${post.lang}">
 <h1>${esc(post.title)}</h1>
