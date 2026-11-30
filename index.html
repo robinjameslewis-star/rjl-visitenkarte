@@ -640,6 +640,7 @@
     --line: var(--fallback-line); --hover: var(--fallback-hover); --surface: var(--fallback-surface);
     --reply: var(--fallback-reply); --warning: var(--fallback-warning);
   }
+  .landscape-on :is(main > section:not(.stage), .goch-kopf + main, footer) { --copper: var(--readable-copper, var(--fallback-copper)); }
   @supports (color: color-mix(in srgb, white, black)) {
     html.landscape-on {
       --paper: color-mix(in srgb, var(--paper-day), var(--paper-night) var(--nacht-prozent));
@@ -659,7 +660,7 @@
     background-blend-mode: multiply;
   }
   .landscape-ready body, .landscape-ready .consent-banner, .landscape-ready .goch {
-    transition: background-color 2s, color 2s, border-color 2s;
+    transition: border-color 2s;
   }
   .landscape-on .stage { isolation: isolate; }
   .landscape-on .perch { grid-column: 2; z-index: 2; }
@@ -857,7 +858,7 @@
   .tal-on main > section:not(.stage) { position: relative; isolation: isolate; padding-bottom: 0; margin-bottom: clamp(96px, 22vh, 210px); }
   .tal-on main > section:not(.stage)::before { content: ""; position: absolute; z-index: -1; inset: -28px 0 -30px; border: 1px solid var(--line); border-radius: 6px;
     background: var(--surface); background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 26px 50px -24px rgba(40, 32, 20, .28); }
-  .landscape-ready.tal-on main > section:not(.stage)::before, .landscape-ready.tal-on footer::before { transition: background-color 2s, border-color 2s; }
+  .landscape-ready.tal-on main > section:not(.stage)::before, .landscape-ready.tal-on footer::before { transition: border-color 2s; }
   /* Auch der Fuß liegt auf einem Blatt: Impressum und Datenschutz bleiben über dem Talgrund lesbar. */
   .tal-on footer { isolation: isolate; padding-top: 18px; padding-bottom: 22px; margin-top: clamp(40px, 12vh, 120px); margin-bottom: clamp(60px, 14vh, 130px); }
   .tal-on footer::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--line); border-radius: 6px;
@@ -882,12 +883,12 @@
 
   /* Werkzeug-Slider (Robin, 18.10.2026; worker/src/slider.js baut die Karten); nachts in den Farben des Cal.com-Kalenders (landscape.js) */
   .wzs { margin: 18px 0 6px; }
-  .wzs-spur { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 14px; scrollbar-width: none; }
+  .wzs-spur { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 2); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 14px; scrollbar-width: none; }
   .wzs-spur::-webkit-scrollbar { display: none; }
   .wzs-karte { scroll-snap-align: start; display: flex; flex-direction: column; margin: 0; padding: 20px 20px 16px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.6); background: color-mix(in srgb, rgba(255,255,255,.6), #242D3B var(--nacht-prozent, 0%)); }
   .wzs-karte h3 { margin: 0 0 6px; font: 500 21px/1.25 var(--serif); color: var(--green); }
   .wzs-karte p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: none; text-align: left; }
-  .wzs-karte .wzs-kennz { margin: 0 0 8px; font: 400 11.5px/1.5 var(--sans); color: #767676; color: color-mix(in srgb, #767676, #B5AFA4 var(--nacht-prozent, 0%)); }
+  .wzs-karte .wzs-kennz { margin: 0 0 8px; font: 400 11.5px/1.5 var(--sans); color: #61615d; color: color-mix(in srgb, #61615d, #C3BDB3 var(--nacht-prozent, 0%)); }
   .wzs-kennz a { color: inherit; text-decoration: none; } .wzs-kennz a:hover { text-decoration: underline; text-underline-offset: .2em; }
   /* Einheitliche Logobox (Robin, 19.11.2026): gleiche Breite und Höhe für alle, Logo füllt sie aus */
   .wzs-logo { box-sizing: border-box; width: 172px; max-width: 100%; height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: center; margin: 0 0 14px; border: 1px dashed var(--line); border-radius: 4px; font: 500 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); background: rgba(255,255,255,.7); background: color-mix(in srgb, rgba(255,255,255,.7), #1B2230 var(--nacht-prozent, 0%)); }
@@ -896,20 +897,53 @@
   .wzs-karte .wzs-hinweis { font-size: 14px; color: var(--ink); }
   .wzs-hinweis a { color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .25em; }
   .wzs-karte .wzs-fuss { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
-  .wzs-bereich { font: 500 11px/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--copper); }
+  .wzs-bereich { font: 500 12px/1.5 var(--sans); letter-spacing: .06em; color: var(--ink-soft); }
+  .wzs-fuss a { display: inline-flex; align-items: center; min-height: 44px; }
   .wzs-fuss a { white-space: nowrap; font-size: 15px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .25em; }
   .wzs-steuerung { display: flex; align-items: center; gap: 14px; margin: 4px 0 0; }
-  .wzs-pfeil { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.7); background: color-mix(in srgb, rgba(255,255,255,.7), #293241 var(--nacht-prozent, 0%)); color: var(--green); font: 400 17px/1 var(--sans); cursor: pointer; }
-  .wzs-pfeil:hover { border-color: var(--green); }
+  .wzs-pfeil { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.7); background: color-mix(in srgb, rgba(255,255,255,.7), #293241 var(--nacht-prozent, 0%)); color: var(--green); font: 400 17px/1 var(--sans); cursor: pointer; }
+  .wzs-pfeil:not(:disabled):hover { border-color: var(--green); }
+  .wzs-pfeil:disabled { border-style: dashed; color: var(--ink-soft); cursor: default; }
+  .wzs-pfeil:focus-visible, .wzs-fuss a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .wzs:not(.bedienbar) .wzs-steuerung { display: none; }
+  .wzs:not(.bedienbar) .wzs-spur { scrollbar-width: thin; }
+  .wzs:not(.bedienbar) .wzs-spur::-webkit-scrollbar { display: block; }
+  @media (max-width: 670px) {
+    .wzs-spur { grid-auto-columns: min(93%, 25rem); gap: 12px; }
+  }
   .wzs-punkte { display: flex; gap: 6px; } .wzs-punkte i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .wzs-punkte i.an { background: var(--green); }
   .wzs[hidden] { display: none; }
+
+  #werkzeuge > .lead, .loesung-start > p.lead, .workshops > p.lead { max-width: 62ch; }
+  .blog-teaser > h2, .contact > h2, .message > h2 { line-height: 1.14; text-wrap: balance; }
+  .message [aria-invalid="true"] { border-color: var(--warning); }
+  .message .optional, .blog-teaser .when { color: var(--ink-soft); }
+  .message .actions .consent-button { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .message .actions .consent-button:disabled { opacity: .65; }
+  .message .hint a, .message .fallback a { color: var(--green); text-underline-offset: .18em; }
+  .loesung-start .ws-teile { max-width: none; }
+  .loesung-start .ws-teile li { padding: 12px 0; }
+  .blog-teaser .impuls-mit-bild { display: flow-root; }
+  .impuls-vorschaubild { display: block; width: 100%; aspect-ratio: 1600 / 838; object-fit: cover; border-radius: 4px; margin: 8px 0 14px; }
+  #blog ul { max-width: none; }
+  @media (min-width: 671px) {
+    .blog-teaser .impuls-mit-bild { position: relative; min-height: 142px; padding-left: 35%; align-content: center; }
+    .impuls-vorschaubild { position: absolute; left: 0; top: 16px; height: calc(100% - 32px); width: 31%; margin: 0; }
+    .blog-teaser .impuls-mit-bild a { font-size: 27px; }
+    .loesung-start .ws-teile { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .loesung-start .ws-teile li:last-child { border-bottom: 0; }
+    .about p.lead { text-align: left; }
+  }
 </style>
+<link rel="stylesheet" href="assets/navigation.css">
+<script src="assets/navigation.js" defer></script>
 <!-- Die Anfangspalette muss vor dem ersten Seitenbild bekannt sein. Nur einmal laden. -->
-<script src="landscape.js?v=20261207"></script>
+<script src="landscape.js?v=20261207b"></script>
 </head>
 <body data-chat-endpoint="https://goch.robin.vision/chat" data-contact-endpoint="https://goch.robin.vision/contact" data-newsletter-endpoint="https://goch.robin.vision/newsletter" data-landschaft="an" data-landschaft-satz="burgberg-herbst" data-tal="an" data-goch-signalton="figuren/goch/toene/zwitschern" data-goch-stimme="an" data-version="20261010">
 <script>window.RJLLandscape?.prepare();</script>
 
+<a class="hauptinhalt-link" href="#hauptinhalt" data-i18n="skipContent">Zum Inhalt springen</a>
 <header class="kopf start">
 <!-- Sprachwahl als Flaggen (Robin, 21.09.2026): links oben vor dem Menü, damit sie nicht in der Krone untergeht. Text bleibt für Vorlesen und Suchmaschinen. -->
 <nav class="language-nav" aria-label="Sprache">
@@ -928,7 +962,7 @@
   var landschaftWunsch = new URLSearchParams(location.search).get('landschaft');
   if (document.body.dataset.landschaft === 'aus' && (landschaftWunsch === null || landschaftWunsch === 'aus')) document.documentElement.classList.add('landscape-off');
 </script>
-<main>
+<main id="hauptinhalt" tabindex="-1">
   <section class="stage" aria-label="Robin James Lewis">
     <div class="intro">
       <h1 class="name"><a id="name-link" href="./" title="Seite neu laden">robin<span class="punkt">.</span>vision</a><span class="slogan" data-i18n="slogan">Prozesse effizient gestalten</span></h1>
@@ -1120,18 +1154,31 @@
     <p class="cta"><a class="cta-primary" href="https://member.robin.vision/workshop-buchen?workshop=e-rechnung&amp;utm_source=website&amp;utm_medium=startseite" data-href-de="https://member.robin.vision/workshop-buchen?workshop=e-rechnung&amp;utm_source=website&amp;utm_medium=startseite" data-href-en="https://member.robin.vision/workshop-buchen?workshop=e-rechnung&amp;utm_source=website&amp;utm_medium=startseite-en" data-i18n="wsErechnungBuchen">Workshop E-Rechnung buchen</a><a class="cta-secondary" href="workshops/e-rechnung/" data-href-de="workshops/e-rechnung/" data-href-en="workshops/en/e-rechnung/" data-i18n="wsErechnungMehr">Mehr zum Workshop</a></p>
   </section>
 
+  <section class="blog-teaser loesung-start" id="individuelle-loesung" aria-labelledby="loesung-title">
+    <h2 id="loesung-title"><a href="individuelle-loesung/" data-href-de="individuelle-loesung/" data-href-en="individuelle-loesung/en/" data-i18n="loesungTitle">Individuelle Lösung</a></h2>
+    <p class="lead" data-i18n="loesungLead">Sie können eine Aufgabe oder eine Produktidee anfragen. Ich prüfe, ob und wann ich sie umsetzen kann. Sie erhalten vorab ein Angebot. Es gibt zwei Stufen: die kleine Lösung für einen Arbeitsschritt und das marktreife Produkt mit eigener Marke, Website und Assistent, für den freien Markt oder für Ihr Team.</p>
+    <p class="ws-leitung" data-i18n="loesungBeispiele">Zum Beispiel:</p>
+    <ul class="ws-teile">
+      <li data-i18n="loesungIdee1">Aus einem Stapel Bestandspläne eine durchsuchbare Übersicht</li>
+      <li data-i18n="loesungIdee2">Ein Formular, das Angaben prüft, bevor sie ins System gehen</li>
+      <li data-i18n="loesungIdee3">Eine Auftragsannahme, die prüft, ob alles da ist, den Auftrag an die richtige Stelle gibt und dort die Bearbeitung vorbereitet</li>
+      <li data-i18n="loesungIdee4">Eine Vorlage, die aus Ihren Daten einen fertigen Bericht macht</li>
+    </ul>
+    <p class="cta"><a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Aufgabe beschreiben</a><a class="cta-secondary" href="https://webhain.com/#assistent" data-href-de="https://webhain.com/#assistent" data-href-en="https://webhain.com/en/#assistent" data-i18n="webhainSkizze">Website mit Webhain skizzieren</a></p>
+  </section>
+
   <!-- redaktion:blog-section -->
   <section class="blog-teaser" id="blog" aria-labelledby="blog-title" data-langs="de en">
     <h2 id="blog-title"><a href="blog/" data-href-de="blog/" data-href-en="blog/en/" data-title-de="Impulse" data-title-en="Food for Thought">Impulse</a></h2>
     <p class="lead" data-title-de="Auf dem Datenfluss der Wertschöpfung surfen" data-title-en="Riding the data flow of value creation">Auf dem Datenfluss der Wertschöpfung surfen</p>
     <p class="lead zeile" data-title-de="Was Automatisierung und KI im Rechnungswesen ändern – jeden Freitag, mit Quellen." data-title-en="What automation and AI change in accounting – every Friday, with sources.">Was Automatisierung und KI im Rechnungswesen ändern – jeden Freitag, mit Quellen.</p>
     <ul>
-      <li lang="de"><span class="when"><time datetime="2026-11-27">27. November 2026</time></span><a href="blog/regeln-im-kopf/">Regeln im Kopf</a><p>Was nur eine Person weiß, kann niemand prüfen, niemand übernehmen und kein Agent einhalten – und wie ein erster Schritt dagegen aussieht.</p></li>
+      <li lang="de" class="impuls-mit-bild"><span class="when"><time datetime="2026-11-27">27. November 2026</time></span><a href="blog/regeln-im-kopf/"><img class="impuls-vorschaubild" src="blog/bilder/2026-11-27-regeln-im-kopf-de.jpg" alt="" loading="lazy" decoding="async">Regeln im Kopf</a><p>Was nur eine Person weiß, kann niemand prüfen, niemand übernehmen und kein Agent einhalten – und wie ein erster Schritt dagegen aussieht.</p></li>
       <li lang="de"><span class="when"><time datetime="2026-11-20">20. November 2026</time></span><a href="blog/plan-b-fuer-die-tage-an-denen-der-prozess-nicht-laeuft/">Plan B für die Tage, an denen der Prozess nicht läuft</a><p>Wer dort, wo ein Ablauf hakt, sofort eine Lösung baut, sieht zugleich, welche Schritte unverzichtbar sind und besonders stabil sein müssen.</p></li>
       <li lang="de"><span class="when"><time datetime="2026-11-13">13. November 2026</time></span><a href="blog/regeln-die-ein-agent-einhalten-kann/">Regeln, die ein Agent einhalten kann</a><p>„Sei vorsichtig“ ist keine Regel: Wie sich Regeln für Agenten mit SMART prüfbar schreiben lassen und wo es zusätzlich eine Sperre im System braucht.</p></li>
       <li lang="de"><span class="when"><time datetime="2026-11-06">6. November 2026</time></span><a href="blog/agenten-brauchen-ein-budget/">Agenten brauchen ein Budget</a><p>Bei KI-Agenten kostet nicht die Frage, sondern der Ablauf, den der Agent selbst wählt – fünf Regeln für Budget, Ergebnis und Nachvollziehbarkeit.</p></li>
       <li lang="de"><span class="when"><time datetime="2026-10-30">30. Oktober 2026</time></span><a href="blog/agent-automatisierung-oder-assistent/">Agent, Automatisierung oder Assistent?</a><p>Nicht jede Aufgabe braucht einen KI-Agenten: Wer Software auswählt, sollte zuerst fragen, was sie selbst entscheidet – und wo sie anhält.</p></li>
-      <li lang="en" hidden><span class="when"><time datetime="2026-11-27">27 November 2026</time></span><a href="blog/rules-that-live-in-one-head/">Rules that live in one head</a><p>What only one person knows, nobody can check, nobody can take over and no agent can keep to – and a cheap first step towards fixing that.</p></li>
+      <li lang="en" hidden class="impuls-mit-bild"><span class="when"><time datetime="2026-11-27">27 November 2026</time></span><a href="blog/rules-that-live-in-one-head/"><img class="impuls-vorschaubild" src="blog/bilder/2026-11-27-regeln-im-kopf-en.jpg" alt="" loading="lazy" decoding="async">Rules that live in one head</a><p>What only one person knows, nobody can check, nobody can take over and no agent can keep to – and a cheap first step towards fixing that.</p></li>
       <li lang="en" hidden><span class="when"><time datetime="2026-11-20">20 November 2026</time></span><a href="blog/a-plan-b-for-the-days-the-process-won-t-run/">A plan B for the days the process won&#39;t run</a><p>Build a quick fix where a process keeps sticking and you also learn which steps matter most, and where the automated route needs a safety net.</p></li>
       <li lang="en" hidden><span class="when"><time datetime="2026-11-13">13 November 2026</time></span><a href="blog/rules-an-agent-can-keep/">Rules an agent can keep</a><p>&#39;Be careful&#39; is not a rule: how SMART helps you write rules an agent can be checked against, and where the system itself needs a lock as well.</p></li>
       <li lang="en" hidden><span class="when"><time datetime="2026-11-06">6 November 2026</time></span><a href="blog/agents-need-a-budget/">Agents need a budget</a><p>With AI agents, the cost lies not in the question but in the route the agent picks for itself. Five rules for keeping spend and results in view.</p></li>
@@ -1145,7 +1192,7 @@
   <section class="message newsletter" id="newsletter" aria-labelledby="newsletter-title" hidden>
     <h2 id="newsletter-title" data-i18n="newsletterTitle">Impulse, Werkzeuge und Workshops per E-Mail</h2>
     <p class="lead" data-i18n="newsletterLead">Jeden Freitag der neue Impuls, kurz und mit Quellen, dazu Neues zu den Werkzeugen und Workshops. Jederzeit abbestellbar.</p>
-    <form id="newsletter-form" novalidate>
+    <form id="newsletter-form" method="post" novalidate>
       <div class="field"><label for="nl-email" data-i18n="fieldEmail">E-Mail-Adresse</label><input id="nl-email" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email"></div>
       <div class="field hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="actions"><button type="submit" class="consent-button" id="nl-send" data-i18n="newsletterSend">Anmelden</button><span class="msg-status" id="nl-status" role="status" aria-live="polite"></span></p>
@@ -1187,7 +1234,8 @@
   <section class="message" id="nachricht" aria-labelledby="nachricht-title">
     <h2 id="nachricht-title" data-i18n="messageTitle">Nachricht schreiben</h2>
     <p class="lead" data-i18n="messageLead">Ich antworte persönlich per E-Mail.</p>
-    <form id="message-form" novalidate>
+    <p class="fallback" id="message-fallback"><a href="mailto:robin@robin.vision">robin@robin.vision</a></p>
+    <form id="message-form" method="post" novalidate hidden>
       <div class="field"><label for="msg-name" data-i18n="fieldName">Name</label><input id="msg-name" name="name" type="text" required maxlength="80" autocomplete="name"></div>
       <div class="field"><label for="msg-email" data-i18n="fieldEmail">E-Mail-Adresse</label><input id="msg-email" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email"></div>
       <div class="field"><label for="msg-phone"><span data-i18n="fieldPhone">Telefon</span> <span class="optional" data-i18n="optional">(freiwillig)</span></label><input id="msg-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"></div>
@@ -1248,16 +1296,45 @@
 <script>window.RJLLandscape?.init();</script>
 <script src="bird-flight.js?v=20261119" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script>
-  // Werkzeug-Slider: Pfeile blättern um eine Karte, die Punkte zeigen die Stelle; ohne Skript lässt sich wischen und scrollen
-  document.querySelectorAll('.wzs').forEach(function (box) {
-    var spur = box.querySelector('.wzs-spur'), punkte = box.querySelectorAll('.wzs-punkte i');
-    // Karten bei jedem Laden zufällig mischen (Robin, 19.11.2026: „bei jedem reload wechseln. Also ganz zufällig.“)
-    var karten = Array.prototype.slice.call(spur.children);
-    for (var i = karten.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = karten[i]; karten[i] = karten[j]; karten[j] = x; }
-    karten.forEach(function (k) { spur.appendChild(k); });
-    var schritt = function () { var k = spur.querySelector('.wzs-karte'); return k ? k.getBoundingClientRect().width + 16 : 300; };
-    box.querySelectorAll('.wzs-pfeil').forEach(function (b) { b.addEventListener('click', function () { spur.scrollBy({ left: schritt() * Number(b.dataset.richtung), behavior: 'smooth' }); }); });
-    spur.addEventListener('scroll', function () { var n = Math.round(spur.scrollLeft / schritt()); punkte.forEach(function (p, i) { p.classList.toggle('an', i === Math.min(n, punkte.length - 1)); }); }, { passive: true });
+  document.querySelectorAll('.wzs').forEach(box => {
+    const spur = box.querySelector('.wzs-spur');
+    const karten = Array.from(spur.children);
+    // Karten bei jedem Laden zufällig mischen (Robin, 19.11.2026).
+    for (let i = karten.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [karten[i], karten[j]] = [karten[j], karten[i]];
+    }
+    spur.replaceChildren(...karten);
+    const [zurueck, weiter] = box.querySelectorAll('.wzs-pfeil');
+    const punkte = box.querySelectorAll('.wzs-punkte i');
+    const bewegung = matchMedia('(prefers-reduced-motion: reduce)');
+    let initialisiert = false;
+
+    function anzeigen() {
+      if (!spur.clientWidth) return;
+      if (!initialisiert) {
+        spur.scrollLeft = 0;
+        initialisiert = true;
+      }
+      const rand = spur.getBoundingClientRect();
+      zurueck.disabled = spur.scrollLeft <= 2;
+      weiter.disabled = spur.scrollWidth - spur.clientWidth - spur.scrollLeft <= 2;
+      karten.forEach((karte, i) => {
+        const {left, right} = karte.getBoundingClientRect();
+        punkte[i].classList.toggle('an', left >= rand.left - 3 && right <= rand.right + 3);
+      });
+    }
+    function blaettern(richtung) {
+      const schritt = karten[0].getBoundingClientRect().width + parseFloat(getComputedStyle(spur).columnGap);
+      spur.scrollBy({ left: richtung * schritt, behavior: bewegung.matches ? 'instant' : 'smooth' });
+    }
+    zurueck.addEventListener('click', () => blaettern(-1));
+    weiter.addEventListener('click', () => blaettern(1));
+    spur.addEventListener('scroll', anzeigen, { passive: true });
+    window.addEventListener('resize', anzeigen);
+    window.addEventListener('site-languagechange', anzeigen);
+    box.classList.add('bedienbar');
+    anzeigen();
   });
   // Kennzeichen „Anzeige“ an den Werkzeugen führt zur Erläuterung im Impressum (#anzeigen): Impressum aufklappen und hinscrollen
   (function () {
@@ -1267,8 +1344,8 @@
     zeigen();
   })();
 </script>
-<script src="language.js?v=20261122u" defer></script>
-<script src="site.js?v=20261016b" defer></script>
+<script src="language.js?v=20261130-nav" defer></script>
+<script src="site.js?v=20261130" defer></script>
 <script src="goch.js?v=20261122u" defer></script>
 <script src="goch-audio.js?v=20261106" defer></script>
 <script src="goch-leben.js?v=20261112" defer></script>
@@ -1276,7 +1353,7 @@
 <script src="goch-zwitschern.js?v=20261111" defer></script>
 <script src="goch-gespraech.js?v=20261122u" defer></script>
 <script src="goch-blick.js?v=20261023" defer></script>
-<script src="contact.js?v=20260919" defer></script>
-<script src="newsletter.js?v=20261016" defer></script>
+<script src="contact.js?v=20261130-form" defer></script>
+<script src="newsletter.js?v=20261130-form" defer></script>
 </body>
 </html>

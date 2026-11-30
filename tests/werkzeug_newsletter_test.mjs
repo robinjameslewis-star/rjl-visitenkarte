@@ -43,7 +43,7 @@ console.log("Aufbau aus dem Werkzeug (/aufbau)");
   check(r.status === 200, "gültiger Aufbau aus lokaler Datei (Origin null) wird angenommen");
   check(r.headers.get("Access-Control-Allow-Origin") === "*", "CORS offen nur für diesen Pfad");
   const m = mails.at(-1);
-  check(m && m.to[0] === "robin@example.test" && /Wise\)$/.test(m.subject), "Mail an MAIL_TO, Bank im Betreff ohne Steuerzeichen");
+  check(m && m.to[0] === "robin@example.test" && m.subject === "Werkzeug: Aufbau eines Kontoauszugs", "Mail an MAIL_TO; Bankangabe mit Steuerzeichen wird vollständig weggelassen");
   check(m && m.attachments?.length === 1 && Buffer.from(m.attachments[0].content, "base64").toString("utf8") === AUFBAU, "Aufbau unverändert als Anhang");
   check(m && /Fassung des Werkzeugs: 9cc82e7/.test(m.text), "Fassung in der Mail");
   check(e.USAGE.map.get("aufbau:" + new Date().toISOString().slice(0, 10)) === "1", "Tageszähler ohne Personenbezug");

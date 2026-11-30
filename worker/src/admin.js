@@ -438,7 +438,9 @@ async function blogApi(api, request, env, deps, session, url) {
       const current = await loadBlog(env);
       const post = blog.validatePost(body, current.posts.map(p => p.slug));
       const others = current.posts.filter(p => p.slug !== post.slug);
-      const isNew = !current.posts.some(p => p.slug === post.slug);
+      const previous = current.posts.find(p => p.slug === post.slug);
+      if (previous?.translation) post.translation = previous.translation;
+      const isNew = !previous;
       const r = await rebuild(env, { ...current, posts: [...others, post] }, [{ path: `${blog.POSTS_DIR}/${post.slug}.md`, content: blog.composePost(post) }],
         `Redaktion: Beitrag „${post.title}“ ${post.status === "published" ? "veröffentlicht" : "als Entwurf gespeichert"}`);
       const note = post.status === "published" ? (r.visible ? "Veröffentlicht – auf der Website in etwa einer Minute." : "Veröffentlicht, aber der Blog ist ausgeschaltet – oben einschalten, damit er erscheint.")

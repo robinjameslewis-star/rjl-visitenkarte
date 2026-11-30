@@ -2,6 +2,7 @@
 title: "Regeln, die ein Agent einhalten kann"
 date: 2026-11-13
 lang: de
+translation: rules-an-agent-can-keep
 status: published
 summary: "„Sei vorsichtig“ ist keine Regel: Wie sich Regeln für Agenten mit SMART prüfbar schreiben lassen und wo es zusätzlich eine Sperre im System braucht."
 ---

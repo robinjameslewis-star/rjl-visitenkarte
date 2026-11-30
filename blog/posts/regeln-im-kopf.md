@@ -2,6 +2,7 @@
 title: "Regeln im Kopf"
 date: 2026-11-27
 lang: de
+translation: rules-that-live-in-one-head
 status: published
 summary: "Was nur eine Person weiß, kann niemand prüfen, niemand übernehmen und kein Agent einhalten – und wie ein erster Schritt dagegen aussieht."
 ---

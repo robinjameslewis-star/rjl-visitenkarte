@@ -8,7 +8,7 @@
 import { renderMarkdown } from "./blog.js";
 import { PRODUKTE } from "./produkte.js";
 import { newsletterKasten, NEWSLETTER_ENDPUNKT, NEWSLETTER_SKRIPT, NEWSLETTER_CSS } from "./kasten.js";
-import { kopf, KOPF_CSS, gochKopf, gochSkript, GOCH_KOPF_CSS, NACHT_CSS, NACHT_START, nachtKopf } from "./kopf.js";
+import { kopf, navigationKopf, KOPF_CSS, gochKopf, gochSkript, GOCH_KOPF_CSS, NACHT_CSS, NACHT_START, nachtKopf } from "./kopf.js";
 import { neuigkeiten } from "./neuigkeiten.js";
 import { kostenlos, KENNZ_CSS } from "./partner.js";
 
@@ -284,10 +284,11 @@ ${goch ? GOCH_KOPF_CSS + "\n" : ""}.nutzung { font-size: 15px; color: var(--ink-
 .foot a { color: inherit; text-decoration: none; }
 .foot a:hover { color: var(--ink-soft); }
 ${css}</style>
+${navigationKopf(up)}
 ${head}${goch ? nachtKopf(up) : ""}</head>
 <body data-newsletter-endpoint="${NEWSLETTER_ENDPUNKT}">
 ${goch ? NACHT_START : ""}${kopf(lang, up, { aktiv, andere })}
-${goch ? gochKopf(up, true, typeof goch === "string" ? goch : "", lang) + "\n" : ""}<main>
+${goch ? gochKopf(up, true, typeof goch === "string" ? goch : "", lang) + "\n" : ""}<main id="hauptinhalt" tabindex="-1">
 ${main}
 </main>
 <footer class="foot"><a href="${up}${t.home}#privacy">${t.legal}</a><a href="${up}${t.blogHref}">${t.blog}</a><a href="#newsletter">Newsletter</a><a href="${up}${lang === "en" ? "blog/en/" : "blog/"}feed.xml">RSS</a></footer>

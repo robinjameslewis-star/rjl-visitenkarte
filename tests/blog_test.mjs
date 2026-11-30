@@ -57,8 +57,26 @@ check(t["og:image"] === site + "blog/bilder/foto.jpg", "Bild im Beitrag hat Vorr
   check(["blog/index.html", "blog/feed.xml", "blog/en/index.html", "blog/en/feed.xml"].every(x => paths.includes(x)), "Listen und Feeds je Sprache werden geschrieben");
   const teaser = b.changes.find(c => c.path === "index.html").content;
   check(/<li lang="de"><span/.test(teaser) && /<li lang="en" hidden>/.test(teaser) && teaser.includes('data-href-en="blog/en/"') && teaser.includes('data-langs="de en"'), "Startseite: englische Einträge ohne Skript verborgen, Umschalter kennt blog/en/");
+  const pairedDe = { ...de, translation: en.slug }, pairedEn = { ...en, translation: de.slug };
+  check(blog.parsePost(blog.composePost(pairedDe), de.slug).translation === en.slug, "Sprachzuordnung bleibt in der gespeicherten Quelle erhalten");
+  const publishedPage = posts => blog.buildBlog({ settings, posts, homepage: home, siteUrl: site }).changes.find(c => c.path === "blog/beitrag-de/index.html").content;
+  const direct = '<a href="../../blog/post-en/" lang="en" hreflang="en">English version</a>';
+  const overview = '<a href="../../blog/en/" lang="en" hreflang="en">Articles in English</a>';
+  check(publishedPage([pairedDe, pairedEn]).split(direct).length === 3, "bestätigte Übersetzung direkt im Beitrag und im Menü verlinkt");
+  check([en, { ...pairedEn, status: "draft" }, { ...pairedEn, lang: "de" }].every(other => publishedPage([pairedDe, other]).includes(overview)), "fehlende Rückverknüpfung, Entwurf und gleiche Sprache führen zur beschrifteten Übersicht");
   const hidden = blog.buildBlog({ settings: { ...settings, enabled: false }, posts: [de, en], homepage: home, existingDirs: ["en"], existingFiles: ["index.html", "feed.xml"], siteUrl: site });
   check(["blog/en/index.html", "blog/en/feed.xml", "blog/index.html", "blog/feed.xml"].every(x => hidden.changes.some(c => c.delete && c.path === x)), "ausgeschaltet: beide Listen und Feeds werden entfernt");
+  const customSection = home.match(/<section\b[^>]*\bid="individuelle-loesung"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const hiddenHome = hidden.changes.find(c => c.path === "index.html")?.content;
+  check(customSection && teaser.includes(customSection) && hiddenHome?.includes(customSection), "Veröffentlichen und Ausblenden der Impulse erhalten den Abschnitt „Individuelle Lösung“ vollständig");
+  const pictured = { ...de, body: "![Beitrag](bilder/foto-de.jpg)" };
+  const older = { ...pictured, slug: "aelter", date: "2026-09-18", body: "![Archiv](bilder/archiv.jpg)" };
+  const preview = blog.buildBlog({ settings, posts: [older, en, pictured], homepage: home, siteUrl: site,
+    images: ["foto-de.jpg", "archiv.jpg", "karte-post-en.jpg"] }).changes.find(c => c.path === "index.html").content;
+  check(preview.includes('href="blog/beitrag-de/"><img class="impuls-vorschaubild" src="blog/bilder/foto-de.jpg" alt="" loading="lazy" decoding="async">Deutscher Beitrag</a>')
+    && preview.includes('src="blog/bilder/karte-post-en.jpg"') && !preview.includes("archiv.jpg"), "Nur der neueste Beitrag jeder Sprache zeigt sein lokales Bild oder seine vorhandene Vorschaukarte im Titellink");
+  const noImages = blog.updateHomepage(home, settings, [{ ...pictured, body: "![fremd](https://images.example/test.jpg) ![fehlt](bilder/fehlt.jpg)" }], []);
+  check(!noImages.includes('class="impuls-vorschaubild"') && noImages.includes('href="blog/beitrag-de/">Deutscher Beitrag</a>'), "Ohne vorhandenes lokales Bild bleibt der Titellink als Text stehen");
   check(blog.validatePost({ title: "Englisch", slug: "en", date: "2026-09-25", body: "Ein paar Sätze Text." }).slug === "en-beitrag", "Adresse „en“ ist reserviert");
 }
 

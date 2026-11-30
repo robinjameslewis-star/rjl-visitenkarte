@@ -169,6 +169,11 @@ async def main():
                         krone:!!k.querySelector('.landscape-crown img'),ferne:!!k.querySelector('.landscape-far img'),ebenen:e.length,geladen:e.filter(i=>i.complete&&i.naturalWidth>0).length,klein:e.every(i=>/-900\\./.test(i.currentSrc)),
                         blatt:getComputedStyle(m).backgroundColor!=='rgba(0, 0, 0, 0)',talHinten:getComputedStyle(document.querySelector('.tal')||document.body).zIndex};})()""", lambda l: l['an'] and l['ebenen'] == 3 and l['geladen'] == 3 and l['blatt'])
                     check(land['an'] and land['himmel'] and land['gestirne'] and land['krone'] and land['ferne'], "Kopf mit Landschaft: Himmel, Sonne, Mond, Sterne, Krone, Ferne", land)
+                    check(await ev("document.getElementById('goch-seite-stile').textContent.includes('url(#landscape-moonlight)')") and BASE not in anfragen,
+                          "Der SVG-Filter verweist auf den Kopf dieser Seite und lädt die Startseite kein zweites Mal")
+                    falsche_bilder = [u for u in anfragen if u.endswith(('/assets/ast.webp', '/figuren/goch/bilder/vogel.webp'))
+                                     and not u.startswith((BASE + 'assets/', BASE + 'figuren/'))]
+                    check(not falsche_bilder, "Gochs Bilder werden von Anfang an von der Wurzel geladen", falsche_bilder)
                     check(land['ebenen'] == 3 and land['geladen'] == 3 and land['talHinten'] == '-1' and land['blatt'] and (land['klein'] or not mobil), "Tal hinter der Seite (drei Ebenen" + (", am Handy die 900-px-Fassung" if mobil else "") + "), der Inhalt steht als Blatt darüber", land)
                     check(not [u for u in anfragen[:gewicht[2]] if 'landschaften/' in u], "Bilder von Landschaft und Tal laden erst nach dem Laden der Seite")
                     # Seit 12.11.2026 lädt landscape.js bewusst im Kopf (Nachtfarben vor dem ersten Bild, worker/src/kopf.js), genau einmal

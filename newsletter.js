@@ -27,6 +27,7 @@
   const t = key => language.t(key);
   const status = document.getElementById('nl-status');
   const button = document.getElementById('nl-send');
+  const email = form.elements.email;
   const loadedAt = Date.now();
   const endpoint = document.body.dataset.newsletterEndpoint || '';
   const confirmed = new URL(location.href).searchParams.get('newsletter') === 'bestaetigt';
@@ -38,22 +39,36 @@
   }
 
   if (!endpoint && !confirmed) return; // noch nicht eingerichtet: Abschnitt bleibt verborgen
-  section.hidden = false;
   if (!endpoint) { form.querySelector('.field').hidden = true; button.hidden = true; }
   show();
 
+  email.addEventListener('input', () => {
+    if (!email.hasAttribute('aria-invalid')) return;
+    email.removeAttribute('aria-invalid');
+    email.removeAttribute('aria-describedby');
+    say('');
+  });
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = { lang: language.current, email: form.email.value.trim(), website: form.website.value, t: loadedAt };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { say(t('newsletterInvalid'), 'warn'); return; }
+    if (!endpoint || button.disabled) return;
+    const data = { lang: language.current, email: email.value.trim(), website: form.website.value, t: loadedAt };
+    if (!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) {
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', status.id);
+      say(t('newsletterInvalid'), 'warn');
+      email.focus();
+      return;
+    }
     button.disabled = true; say(t('newsletterSending'));
     try {
       const r = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       const out = await r.json().catch(() => ({}));
-      if (r.ok && out.ok) { state = 'sent'; say(language.eigeneTexte ? t('newsletterSent') : out.text || t('newsletterConfirmed'), 'ok'); form.reset(); }
+      if (r.ok && out.ok) { state = 'sent'; say(language.eigeneTexte ? t('newsletterSent') : out.text || TEXTE[data.lang === 'en' ? 'en' : 'de'].newsletterSent, 'ok'); form.reset(); }
       else say(out.error || t('newsletterError'), 'warn');
     } catch (_) { say(t('newsletterError'), 'warn'); }
     button.disabled = false;
   });
+  section.hidden = false;
   window.addEventListener('site-languagechange', show);
 })();

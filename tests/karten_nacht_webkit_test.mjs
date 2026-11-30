@@ -43,7 +43,7 @@ const MESSEN = () => {
 };
 const b = stumm(await webkit.launch());
 for (const [w, h] of [[390, 844], [1470, 956]]) for (const [name, zeit] of Object.entries(ZEITEN)) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, reducedMotion: 'reduce' });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, reducedMotion: 'reduce', timezoneId: 'Europe/Berlin' });
   for (const seite of SEITEN) {
     const p = await ctx.newPage();
     await p.goto(basis + seite + '?zeit=' + zeit, { waitUntil: 'load' });
@@ -51,11 +51,6 @@ for (const [w, h] of [[390, 844], [1470, 956]]) for (const [name, zeit] of Objec
     await p.waitForTimeout(2600); // Farbübergänge (2 s) abwarten
     const aus = await p.evaluate(MESSEN);
     const kurz = [...new Map(aus.sort((x, y) => x.k - y.k).map(a => [a.wo, a])).values()];
-    // Streng geprüft wird die Nacht. In der Dämmerung läuft die ganze Palette durch Mittelgrau (landscape.js): Dort erreichen
-    // Fließtext rund 4 : 1 und Kupferzeilen weniger, auf der Startseite wie auf den Unterseiten; am Tag liegen die kupfernen
-    // Kleinzeilen bei 3,4 : 1. Beides ist Bestand und wird hier nur gezählt, damit eine Verschlechterung auffällt.
-    const streng = name === 'Nacht';
-    if (!streng && !nurListe) { console.log(`Hinweis ${w} px ${name} /${seite}: ${aus.length} Stellen unter AA (Bestand der Palette)`); await p.close(); continue; }
     check(nurListe || !aus.length, `${w} px ${name} /${seite}: Text überall lesbar (AA)` + (aus.length ? ` – ${aus.length} Stellen, z. B. ` + kurz.slice(0, 5).map(a => `${a.wo} ${a.k} „${a.text}“`).join('; ') : ''));
     if (nurListe && aus.length) console.log('     ' + kurz.map(a => `${a.wo} ${a.k}`).join(' | '));
     await p.close();
@@ -65,7 +60,7 @@ for (const [w, h] of [[390, 844], [1470, 956]]) for (const [name, zeit] of Objec
 // Startseite (Robin, 13.11.2026: „Die kräftigeren Tafeln auch auf der Startseite verwenden.“): Karten, Kasten und Felder tragen
 // nachts dieselben Töne wie auf den Unterseiten und heben sich vom Blatt ab; am Tag sind sie unverändert.
 if (!nurListe) for (const [w, h] of [[390, 844], [1470, 956]]) {
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, reducedMotion: 'reduce' });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 500, reducedMotion: 'reduce', timezoneId: 'Europe/Berlin' });
   const farben = async (seite, zeit, wahl) => { const p = await ctx.newPage(); await p.goto(basis + seite + '?zeit=' + zeit, { waitUntil: 'load' });
     await p.waitForFunction(() => document.documentElement.classList.contains('tal-on'), null, { timeout: 12000 }).catch(() => {}); await p.waitForTimeout(2600);
     const r = await p.evaluate(wahl => { const fl = document.createElement('canvas'); fl.width = fl.height = 1; const zf = fl.getContext('2d', { willReadFrequently: true });

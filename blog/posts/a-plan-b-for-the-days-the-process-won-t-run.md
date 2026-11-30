@@ -2,6 +2,7 @@
 title: "A plan B for the days the process won't run"
 date: 2026-11-20
 lang: en
+translation: plan-b-fuer-die-tage-an-denen-der-prozess-nicht-laeuft
 status: published
 summary: "Build a quick fix where a process keeps sticking and you also learn which steps matter most, and where the automated route needs a safety net."
 ---

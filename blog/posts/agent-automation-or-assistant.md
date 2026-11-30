@@ -2,6 +2,7 @@
 title: "Agent, automation or assistant?"
 date: 2026-10-30
 lang: en
+translation: agent-automatisierung-oder-assistent
 status: published
 summary: "Not every task needs an AI agent. When choosing software, first ask what it decides on its own – and where it stops."
 ---

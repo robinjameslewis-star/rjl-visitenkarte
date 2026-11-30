@@ -2,6 +2,7 @@
 title: "Rules that live in one head"
 date: 2026-11-27
 lang: en
+translation: regeln-im-kopf
 status: published
 summary: "What only one person knows, nobody can check, nobody can take over and no agent can keep to – and a cheap first step towards fixing that."
 ---

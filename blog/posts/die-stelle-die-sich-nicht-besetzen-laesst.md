@@ -2,6 +2,7 @@
 title: "Die Stelle, die sich nicht besetzen lässt"
 date: 2026-10-23
 lang: de
+translation: the-position-that-can-t-be-filled
 status: published
 summary: "Wer die Routine automatisiert, schafft die Lehrzeit ab – gegen den Fachkräftemangel hilft Software nur, wenn Kanzleien das Lernen neu organisieren."
 ---

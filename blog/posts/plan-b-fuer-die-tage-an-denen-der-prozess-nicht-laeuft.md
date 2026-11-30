@@ -2,6 +2,7 @@
 title: "Plan B für die Tage, an denen der Prozess nicht läuft"
 date: 2026-11-20
 lang: de
+translation: a-plan-b-for-the-days-the-process-won-t-run
 status: published
 summary: "Wer dort, wo ein Ablauf hakt, sofort eine Lösung baut, sieht zugleich, welche Schritte unverzichtbar sind und besonders stabil sein müssen."
 ---

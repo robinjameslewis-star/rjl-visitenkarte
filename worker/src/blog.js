@@ -8,7 +8,7 @@
 import { newsletterKasten, NEWSLETTER_ENDPUNKT, NEWSLETTER_SKRIPT, NEWSLETTER_CSS } from "./kasten.js";
 import { renderSitemap } from "./sitemap.js";
 import { ANBIETER, anbieterSeite, anbieterPfad } from "./anbieter.js";
-import { kopf, KOPF_CSS, gochKopf, gochSkript, GOCH_KOPF_CSS, NACHT_CSS, NACHT_START, nachtKopf } from "./kopf.js";
+import { kopf, navigationKopf, KOPF_CSS, gochKopf, gochSkript, GOCH_KOPF_CSS, NACHT_CSS, NACHT_START, nachtKopf } from "./kopf.js";
 import { neuigkeiten } from "./neuigkeiten.js";
 
 export const POSTS_DIR = "blog/posts";
@@ -47,6 +47,7 @@ export function parsePost(md, slug) {
   if (m) for (const line of m[1].split("\n")) { const k = line.match(/^([a-z]+):\s*(.*)$/); if (k) head[k[1]] = k[2].trim().replace(/^"(.*)"$/, "$1"); }
   return { slug, title: head.title || slug, date: /^\d{4}-\d{2}-\d{2}$/.test(head.date || "") ? head.date : "",
     lang: head.lang === "en" ? "en" : "de", status: head.status === "published" ? "published" : "draft",
+    ...(head.translation && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(head.translation) ? { translation: head.translation } : {}),
     summary: head.summary || "", body: body.replace(/^\n+/, "").replace(/\s+$/, "") };
 }
 
@@ -79,7 +80,7 @@ export function slugify(s) {
 }
 export function composePost(p) {
   const q = v => '"' + String(v).replace(/"/g, "'") + '"';
-  return `---\ntitle: ${q(p.title)}\ndate: ${p.date}\nlang: ${p.lang}\nstatus: ${p.status}\nsummary: ${q(p.summary)}\n---\n\n${p.body}\n`;
+  return `---\ntitle: ${q(p.title)}\ndate: ${p.date}\nlang: ${p.lang}${p.translation ? "\ntranslation: " + p.translation : ""}\nstatus: ${p.status}\nsummary: ${q(p.summary)}\n---\n\n${p.body}\n`;
 }
 
 // ---------- Markdown, kleine sichere Teilmenge ----------
@@ -166,7 +167,17 @@ const T = {
     zeile: "What automation and AI change in accounting – every Friday, with sources." },
 };
 
-function shell({ gochArt = "impulse", lang, title, description, depth, main, siteUrl, canonical, base, og = {}, allHref, newsletter = true, jsonld = "" }) {
+// Veröffentlichte Sprachfassungen verweisen in beiden Quelldateien mit "translation" aufeinander.
+function sprachwechsel(lang, up, slug = "") {
+  const other = lang === "en" ? "de" : "en";
+  const list = other === "en" ? "en/" : "";
+  const label = slug ? (other === "en" ? "English version" : "Deutsche Fassung")
+    : (other === "en" ? "Articles in English" : "Impulse auf Deutsch");
+  return { lang: other, href: up + "blog/" + (slug ? encodeURIComponent(slug) + "/" : list), label };
+}
+const sprachlink = w => `<a href="${esc(w.href)}" lang="${w.lang}" hreflang="${w.lang}">${w.label}</a>`;
+
+function shell({ wechsel, gochArt = "impulse", lang, title, description, depth, main, siteUrl, canonical, base, og = {}, allHref, newsletter = true, jsonld = "" }) {
   const up = base || "../".repeat(depth), t = T[lang];
   // Jede Sprache bleibt unter sich: Startseite, Liste und Feed in der Sprache der Seite
   const homeHref = up + (lang === "en" ? "?lang=en" : ""), feedHref = `${up}blog/${lang === "en" ? EN_DIR + "/" : ""}feed.xml`;
@@ -210,7 +221,7 @@ article h3 { font: 500 19px/1.3 var(--serif); margin: 30px 0 8px; }
 article p, article li { max-width: 68ch; }
 article p { margin: 0 0 18px; }
 @media (min-width: 720px) { article p:not(.meta), article li { text-align: justify; hyphens: auto; } }
-article a { color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
+article a, .meta a { color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
 article blockquote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--copper); color: var(--ink-soft); }
 article blockquote p:last-child { margin-bottom: 0; }
 article .yt { aspect-ratio: 16 / 9; margin: 28px 0; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; gap: 8px; }
@@ -245,11 +256,12 @@ ${NEWSLETTER_CSS}
 .foot a { color: inherit; text-decoration: none; }
 .foot a:hover { color: var(--ink-soft); }
 </style>
+${navigationKopf(up)}
 ${nachtKopf(up)}</head>
 <body${newsletter ? ` data-newsletter-endpoint="${NEWSLETTER_ENDPUNKT}"` : ""}>
-${NACHT_START}${kopf(lang, up, { aktiv: "posts" })}
+${NACHT_START}${kopf(lang, up, { aktiv: "posts", andere: wechsel.href, andereText: wechsel.label })}
 ${gochKopf(up, true, gochArt, lang)}
-<main>
+<main id="hauptinhalt" tabindex="-1">
 ${main}${newsletter ? "\n" + newsletterKasten(lang, up, "impuls") : ""}
 </main>
 <footer class="foot"><a href="${homeHref}#privacy">${t.legal}</a><a href="${up}blog/${lang === "en" ? EN_DIR + "/" : ""}">${t.posts}</a>${newsletter ? '<a href="#newsletter">Newsletter</a>' : ""}<a href="${feedHref}">${t.feed}</a></footer>
@@ -272,11 +284,11 @@ export function shareImage(post, siteUrl, images = []) {
   return firstImage(post.body, siteUrl) || (siteUrl && images.includes(`${CARD_PREFIX}${post.slug}.jpg`) ? `${siteUrl}blog/bilder/${CARD_PREFIX}${post.slug}.jpg` : "");
 }
 
-export function renderPostPage(post, settings, siteUrl, base, images = []) {
-  const t = T[post.lang];
+export function renderPostPage(post, settings, siteUrl, base, images = [], translation = "") {
+  const wechsel = sprachwechsel(post.lang, base || "../../", translation);
   const main = `<article lang="${post.lang}">
 <h1>${esc(post.title)}</h1>
-<p class="meta"><time datetime="${post.date}">${dateText(post.date, post.lang)}</time></p>
+<p class="meta"><time datetime="${post.date}">${dateText(post.date, post.lang)}</time> · ${sprachlink(wechsel)}</p>
 ${renderMarkdown(post.body, base ? base + "blog/" : "../", post.lang)}
 </article>
 <script>
@@ -296,7 +308,7 @@ document.querySelectorAll(".yt-play").forEach(function (b) {
     inLanguage: post.lang, ...(canonical ? { mainEntityOfPage: canonical, url: canonical } : {}), ...(image ? { image } : {}),
     author: { "@type": "Person", name: "Robin James Lewis", ...(siteUrl ? { url: siteUrl } : {}) },
     publisher: { "@type": "Person", name: "Robin James Lewis", ...(siteUrl ? { url: siteUrl } : {}) } }).replace(/</g, "\\u003c");
-  return shell({ gochArt: "impuls", lang: post.lang, title: post.title, description, depth: 2, main,
+  return shell({ wechsel, gochArt: "impuls", lang: post.lang, title: post.title, description, depth: 2, main,
     siteUrl, canonical, base, allHref: post.lang === "en" ? `../${EN_DIR}/` : "../",
     og: { type: "article", image, published: post.date }, jsonld });
 }
@@ -306,12 +318,14 @@ export function renderListPage(posts, settings, siteUrl, lang = "de") {
   const t = T[lang], en = lang === "en", own = posts.filter(p => p.lang === lang);
   const title = settings.title[lang] || settings.title.de, intro = settings.intro[lang] || "";
   const items = own.map(p => `<li lang="${p.lang}"><span class="when"><time datetime="${p.date}">${dateText(p.date, p.lang)}</time></span><a href="${en ? "../" : ""}${p.slug}/">${esc(p.title)}</a>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</li>`).join("\n");
+  const wechsel = sprachwechsel(lang, en ? "../../" : "../");
   const main = `<h1>${esc(title)}</h1>
 ${intro ? `<p class="intro">${esc(intro)}</p>` : ""}
 <p class="intro zeile">${esc(t.zeile)}</p>
+<p class="meta">${sprachlink(wechsel)}</p>
 ${own.length ? `<ul class="list">\n${items}\n</ul>` : `<p class="intro">${t.empty}</p>`}`;
   // Meta-Beschreibung mit Inhalt statt nur dem Leitsatz (Textprüfung, Hebel 10); der Leitsatz bleibt sichtbar
-  return shell({ lang, title, description: t.liste, depth: en ? 2 : 1, main, allHref: "./",
+  return shell({ wechsel, lang, title, description: t.liste, depth: en ? 2 : 1, main, allHref: "./",
     siteUrl, canonical: siteUrl ? `${siteUrl}blog/${en ? EN_DIR + "/" : ""}` : "" });
 }
 
@@ -403,20 +417,24 @@ function between(html, start, end, inner, what) {
   if (i < 0 || j < 0 || j < i) throw new Error("Startseite hat keine Marken für " + what + ".");
   return html.slice(0, i + start.length) + inner + html.slice(j);
 }
-export function updateHomepage(html, settings, posts) {
+export function updateHomepage(html, settings, posts, images = []) {
   const visible = !!posts;
   const langs = visible ? [...new Set(posts.map(p => p.lang))].sort().join(" ") : "";
   // Der Verweis führt auf die Liste der Impulse (Robin, 16.10.2026: Menü führt auf Unterseiten); language.js setzt Ziel und Text je Sprache
   const link = visible ? `<a href="blog/" data-href-de="blog/" data-href-en="blog/${EN_DIR}/" data-langs="${langs}"${langs.includes("de") ? "" : " hidden"} data-title-de="${esc(settings.title.de)}" data-title-en="${esc(settings.title.en)}">${esc(settings.title.de)}</a>` : "";
   let next = between(html, LINK_START, LINK_END, link, "den Blog-Verweis");
-  next = between(next, SECTION_START, SECTION_END, visible ? teaser(settings, posts) : "", "den Blog-Abschnitt");
+  next = between(next, SECTION_START, SECTION_END, visible ? teaser(settings, posts, images) : "", "den Blog-Abschnitt");
   return next === html ? null : next;
 }
 // Abschnitt unter dem Kalender: je Sprache die neuesten Beiträge. Ohne Skript gilt Deutsch; language.js blendet beim
 // Umschalten die Einträge der anderen Sprache aus und setzt „Alle Beiträge“ auf blog/ bzw. blog/en/.
-function teaser(settings, posts) {
+function teaser(settings, posts, images) {
   const langs = [...new Set(posts.map(p => p.lang))].sort().join(" ");
-  const items = ["de", "en"].flatMap(l => posts.filter(p => p.lang === l).slice(0, TEASER_COUNT)).map(p => `      <li lang="${p.lang}"${p.lang === "de" ? "" : " hidden"}><span class="when"><time datetime="${p.date}">${dateText(p.date, p.lang)}</time></span><a href="blog/${p.slug}/">${esc(p.title)}</a>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</li>`).join("\n");
+  const items = ["de", "en"].flatMap(lang => posts.filter(p => p.lang === lang).slice(0, TEASER_COUNT).map((p, index) => {
+    const image = index === 0 && [...imagesUsed(p.body), `${CARD_PREFIX}${p.slug}.jpg`].find(name => images.includes(name));
+    const preview = image ? `<img class="impuls-vorschaubild" src="${IMAGES_DIR}/${esc(image)}" alt="" loading="lazy" decoding="async">` : "";
+    return `      <li lang="${lang}"${lang === "de" ? "" : " hidden"}${image ? ' class="impuls-mit-bild"' : ""}><span class="when"><time datetime="${p.date}">${dateText(p.date, lang)}</time></span><a href="blog/${p.slug}/">${preview}${esc(p.title)}</a>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</li>`;
+  })).join("\n");
   const intro = settings.intro.de || settings.intro.en ? `\n    <p class="lead" data-title-de="${esc(settings.intro.de || settings.intro.en)}" data-title-en="${esc(settings.intro.en || settings.intro.de)}">${esc(settings.intro.de || settings.intro.en)}</p>` : "";
   // Was die Impulse bringen, sichtbar unter dem Leitsatz (Textprüfung, Hebel 10)
   const zeile = `\n    <p class="lead zeile" data-title-de="${esc(T.de.zeile)}" data-title-en="${esc(T.en.zeile)}">${esc(T.de.zeile)}</p>`;
@@ -455,13 +473,17 @@ export function buildBlog({ settings, posts, homepage, existingDirs = [], existi
     for (const a of ANBIETER) for (const lang of ["de", "en"]) changes.push({ path: anbieterPfad(a.id, lang), content: anbieterSeite(a, lang, shown) });
     for (const lang of ["de", "en"]) changes.push({ path: `${NEWSLETTER_DIR}/${lang === "en" ? EN_DIR + "/" : ""}feed.xml`, content: renderNewsletterFeed({ posts: shown, siteUrl, lang, werkzeuge: mitFeldern }) });
   }
-  const keep = new Set(shown.map(p => p.slug));
-  for (const p of shown) changes.push({ path: `blog/${p.slug}/index.html`, content: renderPostPage(p, settings, siteUrl, undefined, images) });
+  const bySlug = new Map(shown.map(p => [p.slug, p]));
+  for (const p of shown) {
+    const match = bySlug.get(p.translation);
+    const translation = match && match.lang !== p.lang && match.translation === p.slug ? match.slug : "";
+    changes.push({ path: `blog/${p.slug}/index.html`, content: renderPostPage(p, settings, siteUrl, undefined, images, translation) });
+  }
   // Quellordner (Beiträge, Bilder) sind keine Beitragsseiten – nie deren index.html löschen wollen, die es nicht gibt
   // (GitHub lehnt das Löschen einer fehlenden Datei mit „GitRPC::BadObjectState“ ab).
   const sourceDirs = new Set([...[POSTS_DIR, IMAGES_DIR].map(d => d.split("/").pop()), EN_DIR]);
-  for (const dir of existingDirs) if (!sourceDirs.has(dir) && !keep.has(dir)) changes.push({ path: `blog/${dir}/index.html`, delete: true });
-  const home = updateHomepage(homepage, settings, visible ? published : null);
+  for (const dir of existingDirs) if (!sourceDirs.has(dir) && !bySlug.has(dir)) changes.push({ path: `blog/${dir}/index.html`, delete: true });
+  const home = updateHomepage(homepage, settings, visible ? published : null, images);
   if (home) changes.push({ path: "index.html", content: home });
   return { changes, visible, publishedCount: published.length };
 }

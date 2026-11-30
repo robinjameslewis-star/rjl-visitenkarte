@@ -2,6 +2,7 @@
 title: "E-invoicing: when the data becomes the invoice"
 date: 2026-09-25
 lang: en
+translation: e-rechnung-vom-belegbild-zum-datensatz
 status: published
 summary: "Since the changes to Section 14 of the German VAT Act and the GoBD, the structured data is the invoice – and the picture of it has lost its raison d'être."
 ---
