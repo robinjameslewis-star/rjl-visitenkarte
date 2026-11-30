@@ -23,7 +23,8 @@ check(/<nav class="hauptnav" aria-label="Seiten"><a href="\.\.\/werkzeuge\/" ari
 check(en.includes('<a href="../../werkzeuge/en/">Tools</a><a href="../../individuelle-loesung/en/">Custom solution</a><a href="../../workshops/en/">Workshops</a><a href="../../about/" aria-current="page">About</a>') && !/blog\//.test(de + en), "englische Ziele; kein Menüpunkt Impulse");
 check(de.includes('<a class="termin" href="../#kontakt">Termin</a>') && en.includes('<a class="termin" href="../../?lang=en#kontakt">Appointment</a>'), "Termin bleibt und führt zum Termin-Abschnitt der Startseite");
 check(de.includes('<details class="menue"><summary aria-label="Menü">') && de.includes('<a href="../#nachricht">Nachricht</a><a href="../?lang=en" lang="en" hreflang="en">English</a>') && en.includes('<a href="https://robin.vision/ueber-mich/" lang="de" hreflang="de">Deutsch</a>'), "Menü mit Nachricht und der anderen Sprache (Gegenstück, sonst Startseite)");
-check(!/href="#/.test(de.replace(/#kontakt|#nachricht/g, "")), "keine weiteren Sprungmarken");
+check(de.includes('href="#hauptinhalt">Zum Inhalt springen</a>') && en.includes('href="#hauptinhalt">Skip to content</a>'), "Sprung zum Inhalt in beiden Sprachen");
+check(!/href="#/.test(de.replace(/#kontakt|#nachricht|#hauptinhalt/g, "")), "keine weiteren Sprungmarken");
 
 console.log("\nUnterseiten");
 const seiten = [...WERKZEUGE.filter(w => !w.umgezogen).map(w => [werkzeugPfad(w.id), w.lang, "tools"]), ...Object.entries(UEBERSICHT_PFAD).map(([l, p]) => [p, l, "tools"]), ...ANBIETER.flatMap(a => ["de", "en"].map(l => [anbieterPfad(a.id, l), l, "tools"])),
@@ -38,6 +39,7 @@ for (const [pfad, lang, aktiv] of seiten) {
     : html.includes(`<a href="${up}${ziel[lang][aktiv]}" aria-current="page">`);
   const ok = html.includes('<header class="kopf">') && html.includes(`<a class="marke" href="${up}${lang === "en" ? "?lang=en" : ""}">${MARKE}</a>`)
     && aktivOk && html.includes(`<a class="termin" href="${up}${lang === "en" ? "?lang=en" : ""}#kontakt">`)
+    && html.includes('id="hauptinhalt" tabindex="-1"') && html.includes('class="hauptinhalt-link"') && html.includes('assets/navigation.js" defer')
     && html.includes(KOPF_CSS) && !html.includes('class="top"');
   check(ok, `${pfad}: Kopf mit Wortmarke, aktivem Menüpunkt „${aktiv}“, Termin und Stilen`);
 }

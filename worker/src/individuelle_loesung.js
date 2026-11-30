@@ -4,6 +4,7 @@
 // passendem formular, das lust auf die dienstleistung macht und nicht nur email anbieten“) nach dem Muster „Software vorschlagen“
 // (uebersicht.js): an Gochs /contact wie das Kontaktformular der Startseite (Datenschutz: Abschnitt Kontaktformular), Falle und
 // Ladezeitpunkt, art: "loesung" setzt im Worker den Betreff „Website · Individuelle Lösung: …“. Termin und E-Mail klein darunter. Text fest im Code (keine Redaktion); tools/individuelle-loesung-bauen.mjs schreibt beide Seiten.
+import { ANFRAGE_CSS, ANFRAGE_FELDER, ANFRAGE_TEXTE } from "./anfrage_felder.js";
 import { rahmen } from "./werkzeug.js";
 import { newsletterKasten } from "./kasten.js";
 import { SEITEN } from "./sitemap.js";
@@ -30,7 +31,7 @@ const TEXT = {
       ["Sie bekommen die geprüfte Lösung", "Nach Ihrer Zusage erstelle ich die Lösung mit KI und prüfe sie selbst. Sie erhalten das Ergebnis und eine Änderungsrunde."],
     ],
     produktTitel: "Marktreifes Produkt",
-    produkt: "Für den freien Markt oder für Ihr Team und Unternehmen: Aus Ihrer Idee oder Ihrem Problem wird ein eigenes Produkt mit allem, was dazugehört.",
+    produkt: "Sie können ein Produkt für den freien Markt oder eine Anwendung für Ihr Team und Unternehmen anfragen. Welche der folgenden Bausteine Sie dafür brauchen und wann ich sie umsetzen kann, klären wir vor einem Angebot.",
     bausteineTitel: "Die Bausteine",
     ab2027: "ab Januar 2027",
     // Leistungsbeschreibung der Skill-Sitzung (22.11.2026) wörtlich. Bausteine 5–7 (drittes Feld true) trugen bis 22.11.2026 „ab Januar 2027“; Robin: „mach das mal weg … sowie die ab januar 2027 batches“
@@ -47,6 +48,8 @@ const TEXT = {
     eigentum: "Alles gehört von Anfang an Ihnen: eigene Domain, eigene Konten, übergabefähig.",
     // belegt: eigene Marken SmartFormular (smartformular.ai, live seit 20.11.2026) und Webhain (webhain.com, live seit 22.11.2026), Betriebsjournal im Vault
     herkunft: "So sind schon eigene Marken mit eigener Website entstanden.",
+    beispiel: "Im Webhain-Atelier entsteht aus ein paar Angaben zu Ihrem Unternehmen eine erste Website-Skizze. Webhain bietet einen Einblick in das geplante Website-Abo.",
+    beispielLink: "Im Webhain-Atelier ausprobieren",
     produktAngebot: "Auch hier beginnt es mit Ihrer Beschreibung, und Sie erhalten vorab ein Angebot.",
     fuerTitel: "Für wen",
     fuer: "Für kleine Unternehmen, Selbstständige und Privatpersonen mit einem einmaligen Problem rund um Dokumente, Daten oder Gestaltung. Auch Kanzleien können anfragen, solange es nicht um Daten ihrer Mandanten geht.",
@@ -59,7 +62,7 @@ const TEXT = {
       "keine Steuerberatung im Baustein Buchhaltung: Er erstellt Rechnungen und den Export für Ihren Steuerberater",
     ],
     vermerk: "Jede Lösung ist mit KI erstellt und von mir geprüft. Sie ist nicht amtlich und ersetzt keine Beratung. Bitte prüfen Sie sie vor der Verwendung.",
-    anfrageTitel: "Erzählen Sie mir von Ihrer Aufgabe",
+    direkt: "Aufgabe beschreiben", anfrageTitel: "Erzählen Sie mir von Ihrer Aufgabe",
     anfrage: "Was hält Sie im Büro immer wieder auf, oder welche Idee möchten Sie auf den Markt bringen? Beschreiben Sie es in ein paar Sätzen.",
     ideen: ["Aus einem Stapel Bestandspläne eine durchsuchbare Übersicht", "Ein Formular, das Angaben prüft, bevor sie ins System gehen", "Eine Auftragsannahme, die prüft, ob alles da ist, den Auftrag an die richtige Stelle gibt und dort die Bearbeitung vorbereitet", "Eine Vorlage, die aus Ihren Daten einen fertigen Bericht macht"],
     felder: { name: "Name", email: "E-Mail-Adresse", firma: "Unternehmen oder Kanzlei", art: "Worum geht es?", budget: "Ihr Budget", text: "Was soll die Lösung tun?", optional: "(freiwillig)", waehlen: "Bitte wählen" },
@@ -70,9 +73,7 @@ const TEXT = {
     textHinweis: "Bitte beschreiben Sie die Aufgabe, nicht die Inhalte: keine Mandanten- oder Gesundheitsdaten und keine echten personenbezogenen Daten mitschicken.",
     senden: "Anfrage senden", sendet: "Wird gesendet …",
     gesendet: "Danke, Ihre Anfrage ist angekommen. Ich melde mich persönlich mit einer Einschätzung.",
-    ungueltig: "Bitte Name, eine gültige E-Mail-Adresse und ein paar Sätze zur Aufgabe angeben.",
     fehler: "Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision.",
-    datenschutz: "Ihre Angaben gehen per E-Mail an mich und werden nur für die Antwort verwendet. Einzelheiten stehen unter Impressum · Datenschutz.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision",
     lieber: "Lieber im Gespräch?", termin: "Termin vereinbaren",
     andere: "This page in English",
@@ -93,7 +94,7 @@ const TEXT = {
       ["You get the checked solution", "Once you accept, I create the solution with AI and check it myself. You receive the result and one round of changes."],
     ],
     produktTitel: "Market-ready product",
-    produkt: "For the open market or for your team and business: your idea or problem becomes a product of its own, with everything that goes with it.",
+    produkt: "Tell me about your idea for the open market or for a specific task within your team and business. Before I quote, we’ll work out which of the following elements you need and when I could deliver them.",
     bausteineTitel: "The building blocks",
     ab2027: "from January 2027",
     bausteine: [
@@ -108,6 +109,8 @@ const TEXT = {
     ],
     eigentum: "Everything belongs to you from the start: your own domain, your own accounts, ready to hand over.",
     herkunft: "This is how my own brands, each with its own website, came about.",
+    beispiel: "The Webhain studio turns a few details about your business into a first sketch of your website. You can try it as a preview of the planned website subscription.",
+    beispielLink: "Try the Webhain studio",
     produktAngebot: "Here too, it starts with your description, and you receive a quote first.",
     fuerTitel: "Who it is for",
     fuer: "For small businesses, the self-employed and private individuals with a one-off problem involving documents, data or design. Accounting firms are welcome to ask too, as long as no client data is involved.",
@@ -120,7 +123,7 @@ const TEXT = {
       "no tax advice in the accounting module: it creates invoices and the export for your tax adviser",
     ],
     vermerk: "Every solution is created with AI and checked by me. It is not an official document and does not replace professional advice. Please check it before you use it.",
-    anfrageTitel: "Tell me about your task",
+    direkt: "Describe your task", anfrageTitel: "Tell me about your task",
     anfrage: "What keeps holding you up at work, or which idea would you like to bring to market? Describe it in a few sentences.",
     ideen: ["A searchable overview from a stack of as-built plans", "A form that checks entries before they go into your system", "An order intake that checks everything is there, passes the job to the right person and prepares the work for them", "A template that turns your data into a finished report"],
     felder: { name: "Name", email: "Email address", firma: "Company or firm", art: "What is it about?", budget: "Your budget", text: "What should the solution do?", optional: "(optional)", waehlen: "Please choose" },
@@ -130,9 +133,7 @@ const TEXT = {
     textHinweis: "Please describe the task, not the contents: don't send client data, health data or any real personal data.",
     senden: "Send enquiry", sendet: "Sending …",
     gesendet: "Thank you, your enquiry has arrived. I'll get back to you personally with my assessment.",
-    ungueltig: "Please give your name, a valid email address and a few sentences about the task.",
     fehler: "Sending did not work. Please email me directly at robin@robin.vision.",
-    datenschutz: "Your details are emailed to me and used only to reply. Details are under Legal notice · Privacy.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision (English)",
     lieber: "Prefer to talk?", termin: "Book an appointment",
     andere: "Diese Seite auf Deutsch",
@@ -154,7 +155,9 @@ const CSS = `.loesung .beispiele { list-style: none; margin: 0 0 8px; padding: 0
 .schritte span { color: var(--ink-soft); }
 .stufen-nav { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .stufen-nav li { margin: 0; max-width: none; }
-.stufen-nav a { display: inline-block; padding: 8px 12px; border: 1px solid var(--copper); border-radius: 3px; background: var(--surface); color: var(--ink); font: 400 15px/1.2 var(--sans); text-decoration: none; }
+.stufen-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--copper); border-radius: 3px; background: var(--surface); color: var(--ink); font: 400 15px/1.2 var(--sans); text-decoration: none; }
+.stufen-nav .anfrage-link { background: var(--green); color: var(--paper); border-color: var(--green); }
+.stufen-nav a:hover, .stufen-nav a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
 .stufen-nav a span { color: var(--copper); margin-right: 4px; }
 .stufe { margin-top: 34px; padding-top: 6px; border-top: 2px solid var(--copper); }
 .stufe-marke { margin: 12px 0 0; font: 500 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--copper); }
@@ -183,10 +186,10 @@ const CSS = `.loesung .beispiele { list-style: none; margin: 0 0 8px; padding: 0
 .lo-form input:focus-visible, .lo-form select:focus-visible, .lo-form textarea:focus-visible { outline: 1px solid var(--copper); outline-offset: 1px; border-color: var(--copper); }
 .lo-form .feldhinweis { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
 .lo-form button { margin-top: 18px; padding: 11px 20px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: var(--paper); font: inherit; font-size: 15px; cursor: pointer; }
-.lo-form button:hover { background: #082d22; }
+.lo-form button:hover { text-decoration: underline; }
 .lo-form button:disabled { opacity: .6; cursor: default; }
 .lo-form .status { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; }
-.lo-form .status.ok { color: var(--green); } .lo-form .status.warn { color: #A63D2F; }
+.lo-form .status.ok { color: var(--green); } .lo-form .status.warn { color: var(--ink); }
 .lo-form .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .lo-form .hinweis { margin: 8px 0 0; }
 .lo-weitere { font-size: 15px; color: var(--ink-soft); }
@@ -198,13 +201,14 @@ const SKRIPT = (lang, t) => `<script>
   'use strict';
   const form = document.getElementById('loesung-anfrage'); if (!form) return;
   const status = document.getElementById('loesung-status'), knopf = document.getElementById('loesung-senden'), geladen = Date.now();
-  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, art: t.felder.art, budget: t.felder.budget, sendet: t.sendet, gesendet: t.gesendet, ungueltig: t.ungueltig, fehler: t.fehler })};
+  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, art: t.felder.art, budget: t.felder.budget, sendet: t.sendet, gesendet: t.gesendet, ungueltig: ANFRAGE_TEXTE[lang].ungueltig, fehler: t.fehler })};
   const say = (text, art) => { status.textContent = text; status.className = 'status' + (art ? ' ' + art : ''); };
+${ANFRAGE_FELDER}
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (knopf.disabled || !pruefeFormular()) return;
     const d = Object.fromEntries(new FormData(form));
     const name = (d.name || '').trim(), email = (d.email || '').trim(), text = (d.text || '').trim();
-    if (name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email) || text.length < 20) { say(T.ungueltig, 'warn'); return; }
     const message = [T.betreff, '', d.firma && d.firma.trim() ? T.firma + ': ' + d.firma.trim() : null, d.art ? T.art.replace(/\\?$/, '') + ': ' + d.art : null, d.budget ? T.budget + ': ' + d.budget : null, '', text].filter(x => x !== null).join('\\n').replace(/\\n{3,}/g, '\\n\\n').trim();
     knopf.disabled = true; say(T.sendet);
     try {
@@ -215,6 +219,7 @@ const SKRIPT = (lang, t) => `<script>
     } catch (_) { say(T.fehler, 'warn'); }
     knopf.disabled = false;
   });
+  form.hidden = false;
 })();
 </script>`;
 
@@ -226,7 +231,7 @@ export function loesungSeite(lang) {
   const main = `<article class="loesung">
 <h1>${esc(t.titel)}</h1>
 <p class="untertitel">${esc(t.untertitel)}</p>
-<ol class="stufen-nav">${t.stufen.map(([id, name], i) => `<li><a href="#${id}"><span>${esc(t.stufe)} ${i + 1}</span> ${esc(name)}</a></li>`).join("")}</ol>
+<ul class="stufen-nav"><li><a class="anfrage-link" href="#anfrage">${esc(t.direkt)}</a></li>${t.stufen.map(([id, name], i) => `<li><a href="#${id}"><span>${esc(t.stufe)} ${i + 1}</span> ${esc(name)}</a></li>`).join("")}</ul>
 <section class="stufe" id="${t.stufen[0][0]}" aria-labelledby="${t.stufen[0][0]}-titel">
 <p class="stufe-marke">${esc(t.stufe)} 1</p>
 <h2 id="${t.stufen[0][0]}-titel">${esc(t.stufen[0][1])}</h2>
@@ -251,6 +256,7 @@ ${t.bausteine.map(([titel, text, ab]) => `<li><strong>${esc(titel)}</strong><p>$
 </ol>
 <p class="eigentum">${esc(t.eigentum)}</p>
 <p>${esc(t.herkunft)} ${esc(t.produktAngebot)}</p>
+<p class="produkt-beispiel">${esc(t.beispiel)} <a href="${lang === "en" ? "https://webhain.com/en/#assistent" : "https://webhain.com/#assistent"}">${esc(t.beispielLink)}</a></p>
 </section>
 <h2 id="grenzen">${esc(t.grenzenTitel)}</h2>
 <ul class="grenzen">
@@ -259,20 +265,20 @@ ${t.grenzen.map(g => `<li>${esc(g)}</li>`).join("\n")}
 <p class="vermerk frei">${esc(t.vermerk)}</p>
 <h2 id="anfrage">${esc(t.anfrageTitel)}</h2>
 <p class="frei">${esc(t.anfrage)}</p>
-<form class="lo-form" id="loesung-anfrage" novalidate>
+<form class="lo-form" id="loesung-anfrage" method="post" hidden novalidate>
 <div class="reihe">
-<div><label for="l-name">${esc(t.felder.name)}</label><input type="text" id="l-name" name="name" maxlength="80" required autocomplete="name"></div>
-<div><label for="l-email">${esc(t.felder.email)}</label><input type="email" id="l-email" name="email" maxlength="120" required autocomplete="email"></div>
+<div><label for="l-name">${esc(t.felder.name)}</label><input type="text" id="l-name" name="name" maxlength="80" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].name)}" required autocomplete="name"></div>
+<div><label for="l-email">${esc(t.felder.email)}</label><input type="email" id="l-email" name="email" maxlength="120" pattern=".{1,64}@.+[.].{2,}" data-fehler="${esc(ANFRAGE_TEXTE[lang].email)}" required autocomplete="email"></div>
 <div><label for="l-firma">${esc(t.felder.firma)} <span>${esc(t.felder.optional)}</span></label><input type="text" id="l-firma" name="firma" maxlength="120" autocomplete="organization"></div>
 <div><label for="l-art">${esc(t.felder.art)} <span>${esc(t.felder.optional)}</span></label><select id="l-art" name="art"><option value="">${esc(t.felder.waehlen)}</option>${t.artWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
 <div><label for="l-budget">${esc(t.felder.budget)} <span>${esc(t.felder.optional)}</span></label><select id="l-budget" name="budget"><option value="">${esc(t.felder.waehlen)}</option>${t.budgetWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
 </div>
-<label for="l-text">${esc(t.felder.text)}</label><textarea id="l-text" name="text" maxlength="2500" required aria-describedby="l-text-hinweis" placeholder="${esc(t.platzhalter)}"></textarea>
+<label for="l-text">${esc(t.felder.text)}</label><textarea id="l-text" name="text" maxlength="2500" minlength="20" data-fehler="${esc(ANFRAGE_TEXTE[lang].text)}" required aria-describedby="l-text-hinweis" placeholder="${esc(t.platzhalter)}"></textarea>
 <p class="feldhinweis" id="l-text-hinweis">${esc(t.textHinweis)}</p>
 <div class="falle" aria-hidden="true"><label for="l-website">Website</label><input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="loesung-senden">${esc(t.senden)}</button>
 <p class="status" id="loesung-status" role="status" aria-live="polite"></p>
-<p class="meta hinweis">${esc(t.datenschutz)}</p>
+<p class="meta hinweis">${esc(ANFRAGE_TEXTE[lang].datenschutz)} <a href="${up}${lang === "en" ? "?lang=en" : ""}#privacy">${esc(ANFRAGE_TEXTE[lang].hinweis)}</a></p>
 </form>
 <p class="lo-weitere">${esc(t.lieber)} <a href="${home}#kontakt">${esc(t.termin)}</a> · <a href="mailto:robin@robin.vision">robin@robin.vision</a></p>
 <p class="meta"><a href="${up}${LOESUNG.find(s => s.lang === andere).adresse}" lang="${andere}" hreflang="${andere}">${esc(t.andere)}</a></p>
@@ -280,5 +286,5 @@ ${newsletterKasten(lang, up, "impuls")}
 </article>
 ${SKRIPT(lang, t)}`;
   return rahmen({ goch: "loesung", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
-    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: CSS, main, aktiv: "loesung" });
+    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: CSS + "\n" + ANFRAGE_CSS, main, aktiv: "loesung" });
 }

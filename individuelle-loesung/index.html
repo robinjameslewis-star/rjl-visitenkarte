@@ -48,6 +48,7 @@ html.landscape-on {
   --line: var(--fallback-line); --hover: var(--fallback-hover); --surface: var(--fallback-surface);
   --reply: var(--fallback-reply); --warning: var(--fallback-warning);
 }
+.landscape-on :is(main > section:not(.stage), .goch-kopf + main, footer) { --copper: var(--readable-copper, var(--fallback-copper)); }
 @supports (color: color-mix(in srgb, white, black)) {
   html.landscape-on {
     --paper: color-mix(in srgb, var(--paper-day), var(--paper-night) var(--nacht-prozent));
@@ -111,26 +112,27 @@ article li { margin-bottom: 6px; }
 .download code { font: 12px/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
 .download .hinweis { margin: 0; }
 .download + .newsletter { margin-top: 18px; }
-.newsletter { margin: 40px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: 3px; background: rgba(255,255,255,.4); }
+.newsletter { margin: 40px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: 3px; background: var(--surface, var(--paper)); }
 .newsletter h2 { font: 400 22px/1.25 var(--serif); color: var(--green); margin: 0 0 6px; }
 .newsletter p { margin: 0 0 12px; max-width: 68ch; }
 .newsletter form { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 .newsletter label { position: absolute; left: -9999px; }
 .newsletter .field:not(.hp) { flex: 1 1 260px; min-width: 0; }
-.newsletter input[type=email] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 15px; background: #fff; }
+.newsletter input[type=email] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 16px; background: var(--paper); color: var(--ink); }
 .newsletter button { padding: 10px 18px; border: 1px solid var(--green); border-radius: 3px; color: var(--green); background: transparent; font: inherit; font-size: 15px; cursor: pointer; }
+.newsletter input[aria-invalid="true"] { border: 2px solid var(--copper); }
 .newsletter button:hover { background: var(--green); color: var(--paper); }
 .newsletter .hp { position: absolute; left: -9999px; }
 .newsletter .msg-status { flex-basis: 100%; font-size: 14px; color: var(--ink-soft); }
 .newsletter .msg-status:empty { display: none; }
 .newsletter .msg-status.ok { color: var(--green); }
-.newsletter .msg-status.warn { color: #8a3b12; }
-.newsletter .hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--ink-muted); }
+.newsletter .msg-status.warn { color: var(--ink); font-weight: 500; }
+.newsletter .hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--ink-soft); }
 .newsletter .hint a { color: inherit; }
 .goch-kopf { --gw: clamp(170px, 40vw, 330px); position: relative; height: calc(66px + var(--gw) * .616 + clamp(30px, 6vh, 64px)); margin-top: -66px; overflow: hidden; overflow: clip visible; background: linear-gradient(rgba(176, 204, 218, .5), rgba(176, 204, 218, 0) 88%); background: linear-gradient(rgba(176, 204, 218, calc(.5 - var(--nacht, 0) * .5)), rgba(176, 204, 218, 0) 88%); } /* nachts kein heller Streifen, bevor der Himmel der Landschaft da ist */
 /* Der Inhalt steht als ein Blatt über dem Tal (Schritt 8). Maße gelten immer, damit nichts springt; Fläche, Rand und Schatten
    kommen erst mit dem Tal (html.tal-on setzt landscape.js). */
-.goch-kopf + main { position: relative; z-index: 1; padding-top: clamp(22px, 4vh, 44px); margin-bottom: clamp(40px, 9vh, 90px); border: 1px solid transparent; border-radius: 6px; transition: background-color 1.2s, border-color 1.2s, box-shadow 1.2s; }
+.goch-kopf + main { position: relative; z-index: 1; padding-top: clamp(22px, 4vh, 44px); margin-bottom: clamp(40px, 9vh, 90px); border: 1px solid transparent; border-radius: 6px; transition: border-color 1.2s, box-shadow 1.2s; }
 .tal-on .goch-kopf + main { background: color-mix(in srgb, var(--surface, #F8F5EE) 92%, transparent); border-color: var(--line); box-shadow: 0 26px 50px -24px rgba(40, 32, 20, .28); }
 .tal-on .goch-kopf ~ .foot { position: relative; z-index: 1; width: fit-content; padding: 10px 16px; margin-bottom: 40px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--surface, #F8F5EE) 92%, transparent); }
 @media (max-width: 720px) { .goch-kopf + main { margin-left: 14px; margin-right: 14px; padding-left: calc(7vw - 14px); padding-right: calc(7vw - 14px); } .tal-on .goch-kopf ~ .foot { margin-left: 14px; margin-right: 14px; } }
@@ -160,7 +162,9 @@ article li { margin-bottom: 6px; }
 .schritte span { color: var(--ink-soft); }
 .stufen-nav { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .stufen-nav li { margin: 0; max-width: none; }
-.stufen-nav a { display: inline-block; padding: 8px 12px; border: 1px solid var(--copper); border-radius: 3px; background: var(--surface); color: var(--ink); font: 400 15px/1.2 var(--sans); text-decoration: none; }
+.stufen-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--copper); border-radius: 3px; background: var(--surface); color: var(--ink); font: 400 15px/1.2 var(--sans); text-decoration: none; }
+.stufen-nav .anfrage-link { background: var(--green); color: var(--paper); border-color: var(--green); }
+.stufen-nav a:hover, .stufen-nav a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
 .stufen-nav a span { color: var(--copper); margin-right: 4px; }
 .stufe { margin-top: 34px; padding-top: 6px; border-top: 2px solid var(--copper); }
 .stufe-marke { margin: 12px 0 0; font: 500 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--copper); }
@@ -189,19 +193,25 @@ article li { margin-bottom: 6px; }
 .lo-form input:focus-visible, .lo-form select:focus-visible, .lo-form textarea:focus-visible { outline: 1px solid var(--copper); outline-offset: 1px; border-color: var(--copper); }
 .lo-form .feldhinweis { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
 .lo-form button { margin-top: 18px; padding: 11px 20px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: var(--paper); font: inherit; font-size: 15px; cursor: pointer; }
-.lo-form button:hover { background: #082d22; }
+.lo-form button:hover { text-decoration: underline; }
 .lo-form button:disabled { opacity: .6; cursor: default; }
 .lo-form .status { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; }
-.lo-form .status.ok { color: var(--green); } .lo-form .status.warn { color: #A63D2F; }
+.lo-form .status.ok { color: var(--green); } .lo-form .status.warn { color: var(--ink); }
 .lo-form .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .lo-form .hinweis { margin: 8px 0 0; }
 .lo-weitere { font-size: 15px; color: var(--ink-soft); }
-@media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }</style>
-<script src="../landscape.js?v=20261207"></script>
+@media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }
+.lo-form[hidden], .wz-form[hidden] { display: none; }
+.feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
+:is(.lo-form, .wz-form) [aria-invalid="true"] { border: 2px solid var(--copper); }</style>
+<link rel="stylesheet" href="../assets/navigation.css">
+<script src="../assets/navigation.js" defer></script>
+<script src="../landscape.js?v=20261207b"></script>
 <script>window.RJLLandscape?.prepare();</script>
 </head>
 <body data-newsletter-endpoint="https://goch.robin.vision/newsletter">
 <script>window.RJLLandscape?.prepare();</script>
+<a class="hauptinhalt-link" href="#hauptinhalt">Zum Inhalt springen</a>
 <header class="kopf">
 <a class="marke" href="../">robin<span class="punkt">.</span>vision</a>
 <nav class="hauptnav" aria-label="Seiten"><a href="../werkzeuge/">Werkzeuge</a><a href="../individuelle-loesung/" aria-current="page">Individuelle Lösung</a><a href="../workshops/">Workshops</a><a href="../ueber-mich/">Über mich</a></nav>
@@ -211,11 +221,11 @@ article li { margin-bottom: 6px; }
 </details>
 </header>
 <div class="goch-kopf" id="goch-kopf" data-gruss="Hier geht es um Ihre eigene Lösung. Fragen Sie mich, wie das abläuft." data-fragen="Was ist eine individuelle Lösung?|Wie läuft das ab?|Wie beschreibe ich mein Problem?"></div>
-<main>
+<main id="hauptinhalt" tabindex="-1">
 <article class="loesung">
 <h1>Individuelle Lösung</h1>
 <p class="untertitel">Sie kommen mit einem Problem oder einer Idee. Ich baue daraus die passende Lösung, von der kleinen Hilfe für einen Arbeitsschritt bis zum marktreifen Produkt.</p>
-<ol class="stufen-nav"><li><a href="#kleine-loesung"><span>Stufe 1</span> Kleine Lösung</a></li><li><a href="#marktreifes-produkt"><span>Stufe 2</span> Marktreifes Produkt</a></li></ol>
+<ul class="stufen-nav"><li><a class="anfrage-link" href="#anfrage">Aufgabe beschreiben</a></li><li><a href="#kleine-loesung"><span>Stufe 1</span> Kleine Lösung</a></li><li><a href="#marktreifes-produkt"><span>Stufe 2</span> Marktreifes Produkt</a></li></ul>
 <section class="stufe" id="kleine-loesung" aria-labelledby="kleine-loesung-titel">
 <p class="stufe-marke">Stufe 1</p>
 <h2 id="kleine-loesung-titel">Kleine Lösung</h2>
@@ -235,7 +245,7 @@ article li { margin-bottom: 6px; }
 <section class="stufe" id="marktreifes-produkt" aria-labelledby="marktreifes-produkt-titel">
 <p class="stufe-marke">Stufe 2</p>
 <h2 id="marktreifes-produkt-titel">Marktreifes Produkt</h2>
-<p>Für den freien Markt oder für Ihr Team und Unternehmen: Aus Ihrer Idee oder Ihrem Problem wird ein eigenes Produkt mit allem, was dazugehört.</p>
+<p>Sie können ein Produkt für den freien Markt oder eine Anwendung für Ihr Team und Unternehmen anfragen. Welche der folgenden Bausteine Sie dafür brauchen und wann ich sie umsetzen kann, klären wir vor einem Angebot.</p>
 <h3 id="bausteine">Die Bausteine</h3>
 <ol class="bausteine">
 <li><strong>Idee zum Konzept</strong><p>Wir schärfen Ihre Idee oder Ihr Problem zu einem Steckbrief und Konzept mit gerechneten Kosten und ehrlichen Risiken.</p></li>
@@ -249,6 +259,7 @@ article li { margin-bottom: 6px; }
 </ol>
 <p class="eigentum">Alles gehört von Anfang an Ihnen: eigene Domain, eigene Konten, übergabefähig.</p>
 <p>So sind schon eigene Marken mit eigener Website entstanden. Auch hier beginnt es mit Ihrer Beschreibung, und Sie erhalten vorab ein Angebot.</p>
+<p class="produkt-beispiel">Im Webhain-Atelier entsteht aus ein paar Angaben zu Ihrem Unternehmen eine erste Website-Skizze. Webhain bietet einen Einblick in das geplante Website-Abo. <a href="https://webhain.com/#assistent">Im Webhain-Atelier ausprobieren</a></p>
 </section>
 <h2 id="grenzen">Was ich nicht mache</h2>
 <ul class="grenzen">
@@ -261,27 +272,27 @@ article li { margin-bottom: 6px; }
 <p class="vermerk frei">Jede Lösung ist mit KI erstellt und von mir geprüft. Sie ist nicht amtlich und ersetzt keine Beratung. Bitte prüfen Sie sie vor der Verwendung.</p>
 <h2 id="anfrage">Erzählen Sie mir von Ihrer Aufgabe</h2>
 <p class="frei">Was hält Sie im Büro immer wieder auf, oder welche Idee möchten Sie auf den Markt bringen? Beschreiben Sie es in ein paar Sätzen.</p>
-<form class="lo-form" id="loesung-anfrage" novalidate>
+<form class="lo-form" id="loesung-anfrage" method="post" hidden novalidate>
 <div class="reihe">
-<div><label for="l-name">Name</label><input type="text" id="l-name" name="name" maxlength="80" required autocomplete="name"></div>
-<div><label for="l-email">E-Mail-Adresse</label><input type="email" id="l-email" name="email" maxlength="120" required autocomplete="email"></div>
+<div><label for="l-name">Name</label><input type="text" id="l-name" name="name" maxlength="80" minlength="2" data-fehler="Bitte geben Sie einen Namen mit mindestens zwei Zeichen ein." required autocomplete="name"></div>
+<div><label for="l-email">E-Mail-Adresse</label><input type="email" id="l-email" name="email" maxlength="120" pattern=".{1,64}@.+[.].{2,}" data-fehler="Bitte geben Sie eine vollständige E-Mail-Adresse ein, etwa name@beispiel.de." required autocomplete="email"></div>
 <div><label for="l-firma">Unternehmen oder Kanzlei <span>(freiwillig)</span></label><input type="text" id="l-firma" name="firma" maxlength="120" autocomplete="organization"></div>
 <div><label for="l-art">Worum geht es? <span>(freiwillig)</span></label><select id="l-art" name="art"><option value="">Bitte wählen</option><option>Marktreifes Produkt</option><option>Dokumente und Formulare</option><option>Daten und Tabellen</option><option>Abläufe im Büro</option><option>Gestaltung</option><option>Etwas anderes</option></select></div>
 <div><label for="l-budget">Ihr Budget <span>(freiwillig)</span></label><select id="l-budget" name="budget"><option value="">Bitte wählen</option><option>bis 250 €</option><option>250 bis 1.000 €</option><option>1.000 bis 5.000 €</option><option>mehr als 5.000 €</option><option>Weiß ich noch nicht</option></select></div>
 </div>
-<label for="l-text">Was soll die Lösung tun?</label><textarea id="l-text" name="text" maxlength="2500" required aria-describedby="l-text-hinweis" placeholder="Zum Beispiel: Jeden Monat kommen Lieferscheine als PDF, und wir tippen die Positionen in Excel ab. Ich hätte gern eine Lösung, die das zusammenführt und die Summen prüft."></textarea>
+<label for="l-text">Was soll die Lösung tun?</label><textarea id="l-text" name="text" maxlength="2500" minlength="20" data-fehler="Bitte beschreiben Sie Ihre Aufgabe mit mindestens 20 Zeichen." required aria-describedby="l-text-hinweis" placeholder="Zum Beispiel: Jeden Monat kommen Lieferscheine als PDF, und wir tippen die Positionen in Excel ab. Ich hätte gern eine Lösung, die das zusammenführt und die Summen prüft."></textarea>
 <p class="feldhinweis" id="l-text-hinweis">Bitte beschreiben Sie die Aufgabe, nicht die Inhalte: keine Mandanten- oder Gesundheitsdaten und keine echten personenbezogenen Daten mitschicken.</p>
 <div class="falle" aria-hidden="true"><label for="l-website">Website</label><input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="loesung-senden">Anfrage senden</button>
 <p class="status" id="loesung-status" role="status" aria-live="polite"></p>
-<p class="meta hinweis">Ihre Angaben gehen per E-Mail an mich und werden nur für die Antwort verwendet. Einzelheiten stehen unter Impressum · Datenschutz.</p>
+<p class="meta hinweis">Ihre Angaben gehen per E-Mail an mich. Ich verwende sie nur, um Ihnen zu antworten. <a href="../#privacy">Datenschutz</a></p>
 </form>
 <p class="lo-weitere">Lieber im Gespräch? <a href="../#kontakt">Termin vereinbaren</a> · <a href="mailto:robin@robin.vision">robin@robin.vision</a></p>
 <p class="meta"><a href="../individuelle-loesung/en/" lang="en" hreflang="en">This page in English</a></p>
 <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title" hidden>
 <h2 id="newsletter-title">Impulse, Werkzeuge und Workshops per E-Mail</h2>
 <p>Jeden Freitag der neue Impuls, dazu Neues zu den Werkzeugen und Workshops. Jederzeit abbestellbar.</p>
-<form id="newsletter-form" novalidate>
+<form id="newsletter-form" method="post" novalidate>
 <div class="field"><label for="nl-email">E-Mail-Adresse</label><input id="nl-email" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="E-Mail-Adresse"></div>
 <div class="field hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="nl-send">Anmelden</button><span class="msg-status" id="nl-status" role="status" aria-live="polite"></span>
@@ -294,13 +305,42 @@ article li { margin-bottom: 6px; }
   'use strict';
   const form = document.getElementById('loesung-anfrage'); if (!form) return;
   const status = document.getElementById('loesung-status'), knopf = document.getElementById('loesung-senden'), geladen = Date.now();
-  const T = {"betreff":"Individuelle Lösung: Anfrage über robin.vision","firma":"Unternehmen oder Kanzlei","art":"Worum geht es?","budget":"Ihr Budget","sendet":"Wird gesendet …","gesendet":"Danke, Ihre Anfrage ist angekommen. Ich melde mich persönlich mit einer Einschätzung.","ungueltig":"Bitte Name, eine gültige E-Mail-Adresse und ein paar Sätze zur Aufgabe angeben.","fehler":"Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision."};
+  const T = {"betreff":"Individuelle Lösung: Anfrage über robin.vision","firma":"Unternehmen oder Kanzlei","art":"Worum geht es?","budget":"Ihr Budget","sendet":"Wird gesendet …","gesendet":"Danke, Ihre Anfrage ist angekommen. Ich melde mich persönlich mit einer Einschätzung.","ungueltig":"Bitte prüfen Sie die markierten Felder.","fehler":"Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision."};
   const say = (text, art) => { status.textContent = text; status.className = 'status' + (art ? ' ' + art : ''); };
+
+  const pflicht = Array.from(form.querySelectorAll('[required]'));
+  function pruefeFeld(feld) {
+    const gueltig = feld.validity.valid && feld.value.trim().length >= feld.minLength;
+    const hinweis = document.getElementById(feld.id + '-fehler');
+    hinweis.hidden = gueltig;
+    if (gueltig) feld.removeAttribute('aria-invalid');
+    else feld.setAttribute('aria-invalid', 'true');
+    return gueltig;
+  }
+  for (const feld of pflicht) {
+    const hinweis = document.createElement('span');
+    hinweis.className = 'feldfehler';
+    hinweis.id = feld.id + '-fehler';
+    hinweis.textContent = feld.dataset.fehler;
+    hinweis.hidden = true;
+    feld.after(hinweis);
+    feld.setAttribute('aria-errormessage', hinweis.id);
+    feld.addEventListener('input', () => {
+      if (feld.hasAttribute('aria-invalid') && pruefeFeld(feld) && !form.querySelector('[aria-invalid]')) say('');
+    });
+  }
+  function pruefeFormular() {
+    const fehler = pflicht.filter(feld => !pruefeFeld(feld));
+    if (!fehler.length) return true;
+    say(T.ungueltig, 'warn');
+    fehler[0].focus();
+    return false;
+  }
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (knopf.disabled || !pruefeFormular()) return;
     const d = Object.fromEntries(new FormData(form));
     const name = (d.name || '').trim(), email = (d.email || '').trim(), text = (d.text || '').trim();
-    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || text.length < 20) { say(T.ungueltig, 'warn'); return; }
     const message = [T.betreff, '', d.firma && d.firma.trim() ? T.firma + ': ' + d.firma.trim() : null, d.art ? T.art.replace(/\?$/, '') + ': ' + d.art : null, d.budget ? T.budget + ': ' + d.budget : null, '', text].filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     knopf.disabled = true; say(T.sendet);
     try {
@@ -311,11 +351,12 @@ article li { margin-bottom: 6px; }
     } catch (_) { say(T.fehler, 'warn'); }
     knopf.disabled = false;
   });
+  form.hidden = false;
 })();
 </script>
 </main>
 <footer class="foot"><a href="../#privacy">Impressum · Datenschutz</a><a href="../blog/">Impulse</a><a href="#newsletter">Newsletter</a><a href="../blog/feed.xml">RSS</a></footer>
-<script src="../newsletter.js?v=20261016" defer></script>
-<script src="../goch-seite.js?v=20261202" defer></script>
+<script src="../newsletter.js?v=20261130-form" defer></script>
+<script src="../goch-seite.js?v=20261202b" defer></script>
 </body>
 </html>

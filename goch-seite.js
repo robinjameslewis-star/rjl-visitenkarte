@@ -57,7 +57,8 @@
     if (!teile.length) return;
     const style = document.createElement('style');
     style.id = 'goch-seite-stile';
-    style.textContent = teile.join('\n').replace(/url\((["']?)(?![a-z]+:|\/)/gi, 'url($1' + wurzel);
+    style.textContent = teile.join('\n').replace(/url\((["']?)([^)"']+)\1\)/gi, (treffer, zeichen, url) =>
+      absolut(url) ? treffer : `url(${zeichen}${wurzel}${url}${zeichen})`);
     const eigene = document.createElement('link');
     eigene.rel = 'stylesheet'; eigene.href = wurzel + 'goch-seite.css?v=' + (new URL(skript.src).searchParams.get('v') || '');
     const geladen = new Promise(fertig => { eigene.onload = eigene.onerror = fertig; });
@@ -72,13 +73,13 @@
     if (schalter.gochStimme) body.dataset.gochStimme = schalter.gochStimme;
 
     const uebernehmen = knoten => {
-      const k = document.importNode(knoten, true);
-      [k, ...k.querySelectorAll('*')].forEach(e => ['src', 'data-src', 'data-src-spaet'].forEach(a => {
+      // Die Adressen im inaktiven Dokument setzen. Schon importNode kann sonst Bilder relativ zur Unterseite anfordern.
+      [knoten, ...knoten.querySelectorAll('*')].forEach(e => ['src', 'data-src', 'data-src-spaet'].forEach(a => {
         let v = e.getAttribute && e.getAttribute(a); if (!v || absolut(v)) return;
         if (v === 'assets/ast.webp') v = 'assets/ast-1400.webp'; // halbe Breite genügt hier und spart rund 130 KB
         e.setAttribute(a, wurzel + v);
       }));
-      return k;
+      return document.importNode(knoten, true);
     };
     // Goch fliegt an wie auf der Startseite (Robin, 11.11.2026: bei jedem Auftritt): bird-flight.js lädt die Flugbilder erst
     // jetzt, also nach dem ersten Bild der Seite, und setzt nach der Landung den Zustand „rest“. Bis dahin ist der Ast leer

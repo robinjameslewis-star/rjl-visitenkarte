@@ -430,16 +430,21 @@ async function blogApi(api, request, env, deps, session, url) {
       const f = await readJson(request);
       const post = { slug: "vorschau", title: String(f.title || "Ohne Titel").slice(0, 120), date: /^\d{4}-\d{2}-\d{2}$/.test(f.date || "") ? f.date : new Date().toISOString().slice(0, 10),
         lang: f.lang === "en" ? "en" : "de", status: "draft", summary: String(f.summary || "").slice(0, 300), body: String(f.body || "").slice(0, 40000) };
-      const settings = (await loadBlog(env)).settings;
-      return json({ html: blog.renderPostPage(post, settings, env.SITE_URL || "", env.SITE_URL || "") });
+      const { settings, posts } = await loadBlog(env);
+      const partner = posts.find(p => p.slug === f.translation && p.lang !== post.lang && p.status === "published");
+      return json({ html: blog.renderPostPage(post, settings, env.SITE_URL, env.SITE_URL, [], partner?.slug) });
     }
     if (api === "blog/post" && request.method === "PUT") {
       const body = await readJson(request);
       const current = await loadBlog(env);
       const post = blog.validatePost(body, current.posts.map(p => p.slug));
-      const others = current.posts.filter(p => p.slug !== post.slug);
-      const isNew = !current.posts.some(p => p.slug === post.slug);
-      const r = await rebuild(env, { ...current, posts: [...others, post] }, [{ path: `${blog.POSTS_DIR}/${post.slug}.md`, content: blog.composePost(post) }],
+      const previous = current.posts.find(p => p.slug === post.slug);
+      if ((body.slug && !previous) || (body.expectedTranslation !== undefined && (previous?.translation || "") !== body.expectedTranslation)) {
+        return json({ error: "Der Beitrag oder seine Sprachfassung wurde geändert. Bitte den Beitrag neu öffnen." }, 409);
+      }
+      const isNew = !previous;
+      const translation = body.translation ?? (previous?.lang === post.lang ? previous.translation : "");
+      const r = await rebuildPost(env, current, post.slug, post, translation,
         `Redaktion: Beitrag „${post.title}“ ${post.status === "published" ? "veröffentlicht" : "als Entwurf gespeichert"}`);
       const note = post.status === "published" ? (r.visible ? "Veröffentlicht – auf der Website in etwa einer Minute." : "Veröffentlicht, aber der Blog ist ausgeschaltet – oben einschalten, damit er erscheint.")
         : "Als Entwurf gespeichert – nicht auf der Website." + (isNew ? "" : " Eine frühere veröffentlichte Fassung ist damit offline.");
@@ -450,7 +455,7 @@ async function blogApi(api, request, env, deps, session, url) {
       const current = await loadBlog(env);
       const post = current.posts.find(p => p.slug === slug);
       if (!post) return json({ error: "Beitrag nicht gefunden." }, 404);
-      const r = await rebuild(env, { ...current, posts: current.posts.filter(p => p.slug !== slug) }, [{ path: `${blog.POSTS_DIR}/${slug}.md`, delete: true }],
+      const r = await rebuildPost(env, current, slug, null, "",
         `Redaktion: Beitrag „${post.title}“ gelöscht`);
       return json({ ...(await blogState(env, r)), note: "Gelöscht. Im Verlauf auf GitHub bleibt der Text erhalten." });
     }
@@ -491,8 +496,10 @@ async function blogApi(api, request, env, deps, session, url) {
       if (!prev) return json({ error: "Vorige Fassung nicht lesbar." }, 400);
       const post = blog.parsePost(prev.content, slug);
       const current = await loadBlog(env);
-      const r = await rebuild(env, { ...current, posts: [...current.posts.filter(p => p.slug !== slug), post] }, [{ path, content: prev.content }],
-        `Redaktion: Beitrag „${post.title}“ – vorige Fassung wiederhergestellt`);
+      const currentPost = current.posts.find(p => p.slug === slug);
+      const translation = currentPost?.lang === post.lang ? currentPost.translation : "";
+      const r = await rebuildPost(env, current, slug, post, translation,
+        `Redaktion: Beitrag „${post.title}“ – vorige Fassung wiederhergestellt`, prev.content);
       return json({ ...(await blogState(env, r)), slug, note: "Vorige Fassung ist gespeichert." });
     }
   } catch (e) { return json({ error: e.message }, e.status ? 502 : 400); }
@@ -521,28 +528,44 @@ function checkImage(body) {
 function fail(msg) { throw new Error(msg); }
 
 async function loadBlog(env) {
+  const head = await gh.branchHead(env);
+  const sources = new Map();
   const file = await gh.getFile(env, blog.SETTINGS_PATH);
   const settings = file ? blog.parseSettings(file.content) : { ...blog.DEFAULT_SETTINGS };
   const posts = [];
   for (const e of await gh.listDir(env, blog.POSTS_DIR)) {
     if (e.type !== "file" || !e.name.endsWith(".md")) continue;
     const f = await gh.getFile(env, e.path);
-    if (f) posts.push(blog.parsePost(f.content, e.name.slice(0, -3)));
+    if (f) {
+      const slug = e.name.slice(0, -3);
+      posts.push(blog.parsePost(f.content, slug));
+      sources.set(slug, f.content);
+    }
   }
-  return { settings, posts };
+  return { settings, posts, sources, head };
+}
+
+async function rebuildPost(env, current, slug, post, translation, message, restoredSource) {
+  const { posts, saved, changedPartners } = blog.editPostPair(current.posts, slug, post, translation);
+  const path = `${blog.POSTS_DIR}/${slug}.md`;
+  const changes = saved ? [{ path, content: restoredSource ? blog.translationInSource(restoredSource, saved.translation) : blog.composePost(saved) }] : [{ path, delete: true }];
+  for (const partner of changedPartners) {
+    changes.push({ path: `${blog.POSTS_DIR}/${partner.slug}.md`, content: blog.translationInSource(current.sources.get(partner.slug), partner.translation) });
+  }
+  return rebuild(env, { ...current, posts }, changes, message);
 }
 
 // Aus Einstellungen und Beiträgen alle Seiten neu bauen und zusammen mit den Quelländerungen als ein Commit schreiben.
-async function rebuild(env, { settings, posts }, sourceChanges, message, extraImages = []) {
+async function rebuild(env, { settings, posts, head }, sourceChanges, message, extraImages = []) {
   const home = await gh.getFile(env, "index.html");
   if (!home) throw new Error("Startseite (index.html) nicht im Repository gefunden.");
   const [entries, images, seiten] = await Promise.all([gh.listDir(env, "blog"), listImages(env), Promise.all(WERKZEUGE.map(w => gh.getFile(env, werkzeugPfad(w.id)).catch(() => null)))]);
   // Felder der Werkzeugseiten (Datum der Fassung, „Was ist neu“) für Sitemap und Newsletter-Feeds
   const felder = Object.fromEntries(WERKZEUGE.map((w, i) => [w.id, seiten[i] ? werkzeugFelder(seiten[i].content) : null]));
-  const built = blog.buildBlog({ settings, posts, homepage: home.content, siteUrl: env.SITE_URL || "", images: [...images.map(i => i.name), ...extraImages], werkzeuge: WERKZEUGE, werkzeugFelder: felder,
+  const built = blog.buildBlog({ settings, posts, homepage: home.content, siteUrl: blog.siteRoot(env.SITE_URL), images: [...images.map(i => i.name), ...extraImages], werkzeuge: WERKZEUGE, werkzeugFelder: felder,
     existingDirs: entries.filter(e => e.type === "dir").map(e => e.name), existingFiles: entries.filter(e => e.type === "file").map(e => e.name) });
   const changes = [...sourceChanges, ...built.changes];
-  const commit = changes.length ? await gh.commitFiles(env, changes, message) : null;
+  const commit = changes.length ? await gh.commitFiles(env, changes, message, head) : null;
   return { ...built, commit, settings, posts };
 }
 
@@ -552,9 +575,9 @@ async function blogState(env, r) {
   const visible = settings.enabled && published > 0;
   return { settings, visible, published,
     reason: visible ? "" : !settings.enabled ? "Schalter ist aus." : "Kein Beitrag veröffentlicht.",
-    posts: posts.map(p => ({ slug: p.slug, title: p.title, date: p.date, lang: p.lang, status: p.status, summary: p.summary }))
+    posts: posts.map(p => ({ slug: p.slug, title: p.title, date: p.date, lang: p.lang, status: p.status, summary: p.summary, translation: p.translation || "" }))
       .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0),
-    url: (env.SITE_URL || "") + "blog/", historyUrl: gh.historyUrl(env, blog.POSTS_DIR), commit: r && r.commit ? r.commit.url : null };
+    url: blog.siteRoot(env.SITE_URL) + "blog/", historyUrl: gh.historyUrl(env, blog.POSTS_DIR), commit: r && r.commit ? r.commit.url : null };
 }
 
 // ---------- Goch: Betrieb (an/aus, Anbieter, Modell, Cache, Testfrage) ----------
@@ -818,6 +841,9 @@ export const PAGE = `<!doctype html><html lang="de"><head><meta charset="utf-8">
 <div class="row"><div><label for="ptitle">Titel</label><input id="ptitle" maxlength="120"></div><div><label for="pdate">Datum</label><input id="pdate" type="date" style="max-width:200px"></div></div>
 <div class="row"><div><label for="plang">Sprache</label><select id="plang" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff"><option value="de">Deutsch</option><option value="en">English</option></select></div>
 <div><label for="pstatus">Status</label><select id="pstatus" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff"><option value="draft">Entwurf (nicht auf der Website)</option><option value="published">Veröffentlicht</option></select></div></div>
+<label for="ptranslation">Andere Sprachfassung (optional)</label>
+<select id="ptranslation" aria-describedby="ptranslation-hint"></select>
+<p class="note" id="ptranslation-hint">Speichern Sie zuerst einen Beitrag. Wählen Sie ihn beim zweiten als Sprachfassung aus. Der Link erscheint, sobald beide veröffentlicht sind.</p>
 <label for="psummary">Kurzfassung (ein, zwei Sätze – steht in der Liste und im RSS)</label><input id="psummary" maxlength="300">
 <label for="pbody">Text</label>
 <div class="tools" role="toolbar" aria-label="Formatierung" id="ptools"><button type="button" data-t="h" title="Zwischenüberschrift">Überschrift</button><button type="button" data-t="b" title="Fett (⌘B)"><b>Fett</b></button><button type="button" data-t="i" title="Kursiv (⌘I)"><i>Kursiv</i></button><button type="button" data-t="ul" title="Aufzählung">• Aufzählung</button><button type="button" data-t="ol" title="Nummerierung">1. Nummerierung</button><button type="button" data-t="q" title="Zitat">„ Zitat</button><button type="button" data-t="a" title="Link im Satz (⌘K)">Link</button><button type="button" data-t="hr" title="Trennlinie">— Linie</button><span class="note" id="pcount" style="margin-left:auto"></span></div>
@@ -1191,17 +1217,29 @@ function renderBlog(b){B=b;$('benabled').checked=b.settings.enabled;$('btde').va
  $('bopen').href=b.url;$('bopen').hidden=!b.visible;
  $('bposts').innerHTML=b.posts.map(p=>'<li><span class="note" style="min-width:90px">'+p.date+'</span><span class="lang">'+p.lang+'</span><span style="flex:1">'+esc(p.title)+'</span><span class="note">'+(p.status==='published'?'veröffentlicht':'Entwurf')+'</span>'+(p.status==='published'?'<button class="quiet" data-share="'+esc(p.slug)+'" title="Auf LinkedIn teilen" style="padding:4px 10px;font-size:13px">LinkedIn</button>':'')+'<button class="quiet" data-slug="'+esc(p.slug)+'" style="padding:4px 10px;font-size:13px">Bearbeiten</button></li>').join('');
  $('bnote').textContent=b.posts.length?'':'Noch keine Beiträge. „+ Neuer Beitrag“ legt den ersten an; als Entwurf bleibt er unsichtbar, bis du ihn veröffentlichst.';}
+let savedTranslation = '';
+function translationOptions(selected) {
+ const field = $('ptranslation'), lang = $('plang').value;
+ field.replaceChildren(new Option('Keine Zuordnung', ''));
+ for (const p of B?.posts || []) {
+   if (p.slug === editing || p.lang === lang || (p.translation && p.translation !== editing)) continue;
+   field.add(new Option(p.title + ' · ' + p.date + (p.status === 'draft' ? ' · Entwurf' : ''), p.slug));
+ }
+ field.value = selected || '';
+ if (field.selectedIndex < 0) field.selectedIndex = 0;
+}
 function openEditor(p,meta){editorRun++;editing=p?p.slug:null;savedStatus=p?p.status:null;$('beditor').hidden=false;$('mP').textContent='';
  $('ptitle').value=p?p.title:'';$('pdate').value=p?p.date:new Date().toISOString().slice(0,10);$('plang').value=p?p.lang:'de';$('pstatus').value=p?p.status:'draft';$('psummary').value=p?p.summary:'';$('pbody').value=p?p.body:'';
+ savedTranslation=p?.translation||'';translationOptions(savedTranslation);
  $('pslug').textContent=p?'Adresse: '+B.url+p.slug+'/':'Die Adresse entsteht aus dem Titel und bleibt danach fest.';
  $('bprev').hidden=!p;$('bprev').disabled=!(meta&&meta.hasPrev);$('bdel').hidden=!p;$('bhist').hidden=!p;if(meta)$('bhist').href=meta.historyUrl;
  $('beditor').scrollIntoView({behavior:'smooth',block:'start'});$('ptitle').focus();}
-function postBody(){return {slug:editing||'',title:$('ptitle').value,date:$('pdate').value,lang:$('plang').value,status:$('pstatus').value,summary:$('psummary').value,body:$('pbody').value};}
+function postBody(){return {slug:editing||'',title:$('ptitle').value,date:$('pdate').value,lang:$('plang').value,status:$('pstatus').value,translation:$('ptranslation').value,expectedTranslation:savedTranslation,summary:$('psummary').value,body:$('pbody').value};}
 $('bsave').onclick=async()=>{if(!confirm('Blog-Einstellungen jetzt veröffentlichen?'))return;try{const r=await api('blog/settings','PUT',{enabled:$('benabled').checked,title:{de:$('btde').value,en:$('bten').value},intro:{de:$('bide').value,en:$('bien').value}});renderBlog(r);say('mB',r.note,true);}catch(e){say('mB',e.message);}};
 $('bnew').onclick=()=>openEditor(null);
 $('bposts').onclick=async e=>{const sh=e.target.closest('button[data-share]');if(sh){const p=B.posts.find(x=>x.slug===sh.dataset.share);openLinkedIn(shareText(p.summary,p.title,shareUrlFor(p.slug)),shareUrlFor(p.slug));return;}const b=e.target.closest('button[data-slug]');if(!b)return;try{const d=await api('blog/post?slug='+encodeURIComponent(b.dataset.slug));openEditor(d.post,d);}catch(err){say('mB',err.message);}};
 $('bcancel').onclick=()=>{editorRun++;$('beditor').hidden=true;editing=null;pvLayout();};
-$('bpsave').onclick=async()=>{const st=$('pstatus').value;if(!confirm(st==='published'?'Beitrag jetzt veröffentlichen?':'Beitrag als Entwurf speichern?'))return;const run=editorRun;$('bpsave').disabled=true;try{const r=await api('blog/post','PUT',postBody());renderBlog(r);if(run!==editorRun){say('mB',r.note,true);return;}dropDraft();editing=r.slug;dropDraft();savedStatus=st;shareBox();$('pslug').textContent='Adresse: '+r.url+r.slug+'/';$('bprev').hidden=false;$('bdel').hidden=false;$('bhist').hidden=false;$('bhist').href=r.historyUrl+'/'+r.slug+'.md';say('mP',r.note,true);}catch(e){say('mP',e.message);}finally{$('bpsave').disabled=false;}};
+$('bpsave').onclick=async()=>{const st=$('pstatus').value;if(!confirm(st==='published'?'Beitrag jetzt veröffentlichen?':'Beitrag als Entwurf speichern?'))return;const run=editorRun;$('bpsave').disabled=true;try{const r=await api('blog/post','PUT',postBody());renderBlog(r);if(run!==editorRun){say('mB',r.note,true);return;}dropDraft();editing=r.slug;savedTranslation=r.posts.find(p=>p.slug===editing)?.translation||'';translationOptions(savedTranslation);dropDraft();savedStatus=st;shareBox();$('pslug').textContent='Adresse: '+r.url+r.slug+'/';$('bprev').hidden=false;$('bdel').hidden=false;$('bhist').hidden=false;$('bhist').href=r.historyUrl+'/'+r.slug+'.md';say('mP',r.note,true);}catch(e){say('mP',e.message);}finally{$('bpsave').disabled=false;}};
 $('bdel').onclick=async()=>{if(!editing||!confirm('Diesen Beitrag löschen? Er verschwindet von der Website; im Verlauf auf GitHub bleibt er erhalten.'))return;try{const r=await api('blog/post','DELETE',{slug:editing});renderBlog(r);dropDraft();$('beditor').hidden=true;editing=null;pvLayout();say('mB',r.note,true);}catch(e){say('mP',e.message);}};
 $('bprev').onclick=async()=>{if(!editing||!confirm('Vorige Fassung dieses Beitrags wiederherstellen? (Als neue Änderung, nichts geht verloren.)'))return;try{const r=await api('blog/post/restore','POST',{slug:editing});renderBlog(r);const d=await api('blog/post?slug='+encodeURIComponent(editing));openEditor(d.post,d);say('mP',r.note,true);}catch(e){say('mP',e.message);}};
 // ---- Editor: Werkzeuge ----
@@ -1246,9 +1284,9 @@ function changed(){count();refreshPreview();clearTimeout(draftTimer);draftTimer=
 T.oninput=changed;['ptitle','psummary'].forEach(id=>{$(id).oninput=changed;});
 function dropDraft(){clearTimeout(draftTimer);try{localStorage.removeItem(draftKey());}catch(e){}$('pdraft').hidden=true;}
 function offerDraft(p){$('pdraft').hidden=true;let d=null;try{d=JSON.parse(localStorage.getItem(draftKey()));}catch(e){}if(!d)return;
- const same=d.body===(p?p.body:'')&&d.title===(p?p.title:'')&&d.summary===(p?p.summary:'');if(same){dropDraft();return;}
+ const same=d.body===(p?p.body:'')&&d.title===(p?p.title:'')&&d.summary===(p?p.summary:'')&&(!('translation' in d)||d.translation===(p?.translation||''));if(same){dropDraft();return;}
  $('pdrafttext').textContent='Hier liegt ein nicht gespeicherter Text vom '+fmt(d.at)+(d.title?' („'+d.title+'“)':'')+'.';$('pdraft').hidden=false;
- $('pdraftuse').onclick=()=>{$('ptitle').value=d.title||'';$('psummary').value=d.summary||'';T.value=d.body||'';if(d.date)$('pdate').value=d.date;if(d.lang)$('plang').value=d.lang;if(d.status)$('pstatus').value=d.status;$('pdraft').hidden=true;changed();};
+ $('pdraftuse').onclick=()=>{$('ptitle').value=d.title||'';$('psummary').value=d.summary||'';T.value=d.body||'';if(d.date)$('pdate').value=d.date;if(d.lang)$('plang').value=d.lang;if(d.status)$('pstatus').value=d.status;translationOptions(d.translation??savedTranslation);$('pdraft').hidden=true;changed();};
  $('pdraftdrop').onclick=()=>{if(confirm('Den nicht gespeicherten Text verwerfen?'))dropDraft();};}
 // ---- Einfügen: Bild, Verweis-Karte, YouTube ----
 function renderImages(list){$('pimgs').innerHTML=list.length?list.map(i=>'<span style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px"><img src="'+esc(B.url)+'bilder/'+esc(i.name)+'" alt="" style="height:36px;width:48px;object-fit:cover;border-radius:3px;background:#eee"><span>'+esc(i.name)+'</span><button class="quiet" data-ins="'+esc(i.name)+'" style="padding:2px 8px;font-size:12px">einfügen</button><button class="x" data-del="'+esc(i.name)+'" title="Bild löschen">×</button></span>').join(''):'<span class="note">noch keine</span>';}
@@ -1274,22 +1312,27 @@ $('prurl').oninput=()=>{$('mR').textContent='';};
 // Der Bündler (esbuild) darf hier keine Helfer wie __name einschleusen – wrangler.toml: keep_names = false;
 // zur Sicherheit ein Schutz, damit ein Fehler im Renderer nie das übrige Dashboard lahmlegt.
 window.__name=window.__name||(f=>f);let R=null;try{R=(${blog.makeRenderer.toString()})();}catch(e){console.error('Vorschau-Renderer',e);}
-let pvShell='',pvWin=null,pvTimer=null,pvWatch=null;
+const previewLanguageLink = (${blog.sprachwechsel.toString()});
+let pvShell='',pvWin=null,pvTimer=null,pvWatch=null,previewRun=0;
 const pvOff=()=>{try{return localStorage.getItem('redaktion:vorschau')==='aus';}catch(e){return false;}};
 function pvLayout(){const off=pvOff(),win=!!(pvWin&&!pvWin.closed);$('ed').classList.toggle('nopv',off||win);$('bpvshow').hidden=!off||win;document.body.classList.toggle('editing',!$('beditor').hidden&&!off&&!win);}
 function articleHtml(){if(!R)return '<p class="meta">Live-Vorschau nicht verfügbar – bitte Robin Bescheid geben.</p>';const d=postBody();const lang=d.lang==='en'?'en':'de';const date=/^\\d{4}-\\d{2}-\\d{2}$/.test(d.date)?d.date:new Date().toISOString().slice(0,10);const site=B?B.url.replace(/blog\\/$/,''):'';
- return '<h1>'+R.esc(d.title||'Ohne Titel')+'</h1>\\n<p class="meta"><time datetime="'+date+'">'+R.dateText(date,lang)+'</time></p>\\n'+R.renderMarkdown(d.body,site+'blog/',lang);}
+ const partner=B?.posts.find(p=>p.slug===d.translation&&p.lang!==lang&&p.status==='published');
+ const w=previewLanguageLink(lang,site,partner?.slug);
+ return '<h1>'+R.esc(d.title||'Ohne Titel')+'</h1>\\n<p class="meta"><time datetime="'+date+'">'+R.dateText(date,lang)+'</time> · <a href="'+R.esc(w.href)+'" lang="'+w.lang+'" hreflang="'+w.lang+'">'+R.esc(w.label)+'</a></p>\\n'+R.renderMarkdown(d.body,site+'blog/',lang);}
 function paint(doc){if(!doc)return;const art=doc.querySelector('article');if(!art)return;const lang=$('plang').value==='en'?'en':'de';art.innerHTML=articleHtml();art.lang=lang;doc.documentElement.lang=lang;doc.title=($('ptitle').value||'Ohne Titel')+' – Vorschau';
  doc.querySelectorAll('.yt-play').forEach(b=>{b.onclick=()=>{const box=b.closest('.yt'),f=doc.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.video+'?autoplay=1&rel=0';f.title=box.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;box.replaceChildren(f);box.classList.add('yt-on');};});}
 function refreshPreview(){clearTimeout(pvTimer);pvTimer=setTimeout(()=>{const f=$('bframe');if(pvShell&&f.contentDocument&&f.contentDocument.querySelector('article'))paint(f.contentDocument);if(pvWin&&!pvWin.closed)paint(pvWin.document);if(!$('pshare').hidden)renderCard();},120);}
-async function loadPreview(){pvLayout();$('pvnote').textContent='';try{const d=await api('blog/preview','POST',{...postBody(),body:''});pvShell=d.html;const f=$('bframe');f.onload=()=>paint(f.contentDocument);f.srcdoc=pvShell;if(pvWin&&!pvWin.closed)openPvWin(false);}catch(e){$('pvnote').textContent='Vorschau nicht ladbar: '+e.message;}}
+async function loadPreview(){const run=++previewRun;pvLayout();$('pvnote').textContent='';try{const d=await api('blog/preview','POST',{...postBody(),body:''});if(run!==previewRun)return;pvShell=d.html;const f=$('bframe');f.onload=()=>paint(f.contentDocument);f.srcdoc=pvShell;if(pvWin&&!pvWin.closed)openPvWin(false);}catch(e){$('pvnote').textContent='Vorschau nicht ladbar: '+e.message;}}
 function openPvWin(focus=true){const w=pvWin&&!pvWin.closed?pvWin:window.open('','rjl-vorschau','width=780,height=960');if(!w){say('mP','Der Browser hat das Fenster blockiert – bitte Pop-ups für diese Seite erlauben.');return;}
  pvWin=w;w.document.open();w.document.write(pvShell);w.document.close();paint(w.document);if(focus)w.focus();pvLayout();
  clearInterval(pvWatch);pvWatch=setInterval(()=>{if(!pvWin||pvWin.closed){clearInterval(pvWatch);pvWin=null;pvLayout();refreshPreview();}},800);}
 $('bpvwin').onclick=()=>{if(!pvShell)return say('mP','Die Vorschau lädt noch – gleich noch einmal drücken.');openPvWin();};
 $('bpvhide').onclick=()=>{try{localStorage.setItem('redaktion:vorschau','aus');}catch(e){}pvLayout();};
 $('bpvshow').onclick=()=>{try{localStorage.removeItem('redaktion:vorschau');}catch(e){}pvLayout();refreshPreview();};
-['pdate','plang'].forEach(id=>{$(id).onchange=changed;});
+$('plang').onchange=()=>{translationOptions($('ptranslation').value);changed();loadPreview();};
+$('ptranslation').onchange=()=>{changed();loadPreview();};
+$('pdate').onchange=changed;
 window.addEventListener('beforeunload',()=>{if(pvWin&&!pvWin.closed)pvWin.close();});
 // ---- Teilen: LinkedIn (Stufe 1 – öffnet LinkedIns Teilen-Fenster mit vorbelegtem Text; gepostet wird dort) ----
 let savedStatus=null;

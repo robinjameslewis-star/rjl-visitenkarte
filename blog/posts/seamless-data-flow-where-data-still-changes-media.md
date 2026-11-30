@@ -2,6 +2,7 @@
 title: "Seamless data flow – where data still slips between paper and screen"
 date: 2026-10-02
 lang: en
+translation: medienbruchfreiheit-wo-daten-heute-noch-das-medium-wechseln
 status: published
 summary: "Every time data has to switch format, mistakes creep in – along with extra steps that the procedural documentation required by the GoBD has to explain."
 ---

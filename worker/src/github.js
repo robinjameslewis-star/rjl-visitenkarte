@@ -78,10 +78,13 @@ export async function listDir(env, path) {
 // Mehrere Dateien in einem Commit (Git-Data-API): changes = [{ path, content } | { path, base64 } | { path, delete: true }].
 // Ein Commit statt vieler, damit Liste, Beitrag, Feed und Startseite immer zusammenpassen. Binäres (Bilder)
 // geht als eigener Blob mit Base64.
-export async function commitFiles(env, changes, message) {
+export async function branchHead(env) {
+  const ref = await call(env, "GET", `/repos/${env.GITHUB_REPO}/git/ref/heads/${env.GITHUB_BRANCH || "main"}`);
+  return ref.object.sha;
+}
+export async function commitFiles(env, changes, message, expectedHead) {
   const repo = env.GITHUB_REPO, branch = env.GITHUB_BRANCH || "main";
-  const ref = await call(env, "GET", `/repos/${repo}/git/ref/heads/${branch}`);
-  const head = ref.object.sha;
+  const head = expectedHead || await branchHead(env);
   const base = await call(env, "GET", `/repos/${repo}/git/commits/${head}`);
   const tree = [];
   for (const c of changes) {
@@ -91,6 +94,11 @@ export async function commitFiles(env, changes, message) {
   }
   const newTree = await call(env, "POST", `/repos/${repo}/git/trees`, { base_tree: base.tree.sha, tree });
   const commit = await call(env, "POST", `/repos/${repo}/git/commits`, { message, tree: newTree.sha, parents: [head], author: AUTOR, committer: AUTOR });
-  await call(env, "PATCH", `/repos/${repo}/git/refs/heads/${branch}`, { sha: commit.sha });
+  try {
+    await call(env, "PATCH", `/repos/${repo}/git/refs/heads/${branch}`, { sha: commit.sha, force: false });
+  } catch (error) {
+    if (expectedHead && (error.status === 409 || error.status === 422)) throw new Error("Der Stand im Repository hat sich geändert. Bitte den Beitrag neu öffnen und erneut speichern.");
+    throw error;
+  }
   return { sha: commit.sha, url: `https://github.com/${repo}/commit/${commit.sha}` };
 }

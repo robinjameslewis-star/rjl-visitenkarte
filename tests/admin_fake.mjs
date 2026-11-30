@@ -109,7 +109,7 @@ http.createServer(async (req, res) => {
     if (!images.some(i => i.name === name)) images.push({ name, size: (f.data || "").length });
     return json(res, { name, markdown: `![](bilder/${name})`, images, commit: null }); }
   if (api === "blog/post" && req.method === "PUT") { const f = await readBody(req); saved.push(f);
-    try { const p = blog.validatePost(f, posts.filter(x => x.slug !== f.slug).map(x => x.slug)); const i = posts.findIndex(x => x.slug === p.slug); if (i >= 0) posts[i] = p; else posts.push(p);
+    try { const p = blog.validatePost(f, posts.filter(x => x.slug !== f.slug).map(x => x.slug)); const next = blog.editPostPair(posts, p.slug, p, f.translation); posts.splice(0, posts.length, ...next.posts);
       return json(res, { ...blogState(), slug: p.slug, historyUrl: "", note: "Gespeichert (Attrappe)." }); } catch (e) { return json(res, { error: e.message }, 400); } }
   json(res, { error: "Attrappe kennt " + req.method + " " + api + " nicht." }, 404);
 }).listen(port, () => console.log("Redaktions-Attrappe: http://localhost:" + port + "/admin"));

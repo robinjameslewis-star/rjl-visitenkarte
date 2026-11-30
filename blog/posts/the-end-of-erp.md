@@ -2,6 +2,7 @@
 title: "The end of ERP as we know it – why internal interfaces are only a stopgap"
 date: 2026-10-09
 lang: en
+translation: das-ende-des-erp
 status: published
 summary: "AI is reshaping ERP rather than doing away with it – and internal interfaces are only needed for as long as a company's own systems stay apart."
 ---

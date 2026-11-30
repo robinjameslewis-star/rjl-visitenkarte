@@ -15,6 +15,7 @@
 // Partnerkarte „Ihre Lösung auf robin.vision“ (nur im abgeschalteten Vergleich). Seit 21.11.2026 (neues Konzept, Robin: „offen gemischt“)
 // steht unter der Einleitung der Satz zur Offenheit (offen): eigene und empfohlene Lösungen, eigene als solche gekennzeichnet
 // („Vorgeschlagen · robin.vision“, Robin 21.11.2026).
+import { ANFRAGE_CSS, ANFRAGE_FELDER, ANFRAGE_TEXTE } from "./anfrage_felder.js";
 import { rahmen, UEBERSICHT_PFAD } from "./werkzeug.js";
 import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, ROBIN_VISION, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, anbieterAdresse, wortmarke } from "./partner.js";
 import { newsletterKasten } from "./kasten.js";
@@ -74,9 +75,7 @@ const TEXT = {
     standortWerte: ["Deutschland", "EU", "Schweiz", "Beim Kunden (lokal)", "Anderswo"],
     senden: "Anfrage senden", sendet: "Wird gesendet …",
     gesendet: "Danke – Ihre Anfrage ist angekommen. Ich melde mich per E-Mail.",
-    ungueltig: "Bitte Unternehmen, Ansprechperson und eine gültige E-Mail-Adresse angeben.",
     fehler: "Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision.",
-    datenschutz: "Ihre Angaben gehen per E-Mail an mich und werden nur für die Antwort verwendet. Einzelheiten stehen unter Impressum · Datenschutz.",
     betreff: "Software vorschlagen: Werkzeuge auf robin.vision",
     workshopKicker: "In den Workshops", workshopTitel: "Werkzeuge erleben, bevor Sie entscheiden",
     workshopText: "Im Workshop zeige ich ausgewählte Werkzeuge an Fällen aus Ihrem Alltag und überwinde mit Ihrem Team Hemmschwellen beim Umgang mit KI und neuer Software.",
@@ -126,9 +125,7 @@ const TEXT = {
     standortWerte: ["Germany", "EU", "Switzerland", "With the customer (on premises)", "Elsewhere"],
     senden: "Send enquiry", sendet: "Sending …",
     gesendet: "Thank you – your enquiry has arrived. I will get back to you by email.",
-    ungueltig: "Please give your company, a contact person and a valid email address.",
     fehler: "Sending did not work. Please email me directly at robin@robin.vision.",
-    datenschutz: "Your details are emailed to me and used only to reply. Details are under Legal notice · Privacy.",
     betreff: "Software suggestion: tools on robin.vision",
     workshopKicker: "In the workshops", workshopTitel: "Experience tools before you decide",
     workshopText: "In the workshop I show selected tools using cases from your daily work and help your team overcome any hesitation about AI and new software.",
@@ -181,12 +178,12 @@ const CSS = `.wz .frei { text-align: left; hyphens: manual; }
 .wz-form .reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
 .wz-form label { display: block; font-size: 14px; color: var(--ink-soft); margin: 12px 0 4px; }
 .wz-form label span { color: var(--ink-muted); }
-.wz-form input, .wz-form select, .wz-form textarea { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,.7); color: var(--ink); }
+.wz-form input, .wz-form select, .wz-form textarea { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); color: var(--ink); }
 .wz-form textarea { min-height: 96px; resize: vertical; }
 .wz-form button { margin-top: 18px; padding: 11px 20px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: var(--paper); font: inherit; font-size: 15px; cursor: pointer; }
 .wz-form button:disabled { opacity: .6; cursor: default; }
 .wz-form .status { min-height: 1.4em; margin: 10px 0 0; font-size: 15px; }
-.wz-form .status.ok { color: var(--green); } .wz-form .status.warn { color: #A63D2F; }
+.wz-form .status.ok { color: var(--green); } .wz-form .status.warn { color: var(--ink); }
 .wz-form .falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 720px) {
   .wz-raster, .wz-form .reihe { grid-template-columns: 1fr; }
@@ -226,13 +223,14 @@ const SKRIPT = (lang, t, sfZiel) => `<script>
   if (alt.includes(marke)) { location.replace(${JSON.stringify(sfZiel)} + '#' + (${JSON.stringify(MARKEN_ZIEL)}[marke] || marke)); return; }
   const form = document.getElementById('partner-anfrage'); if (!form) return;
   const status = document.getElementById('partner-status'), knopf = document.getElementById('partner-senden'), geladen = Date.now();
-  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, produkt: t.felder.produkt, fuer: t.felder.fuer, standort: t.felder.standort, sendet: t.sendet, gesendet: t.gesendet, ungueltig: t.ungueltig, fehler: t.fehler })};
+  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, produkt: t.felder.produkt, fuer: t.felder.fuer, standort: t.felder.standort, sendet: t.sendet, gesendet: t.gesendet, ungueltig: ANFRAGE_TEXTE[lang].ungueltig, fehler: t.fehler })};
   const say = (text, art) => { status.textContent = text; status.className = 'status' + (art ? ' ' + art : ''); };
+${ANFRAGE_FELDER}
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (knopf.disabled || !pruefeFormular()) return;
     const d = Object.fromEntries(new FormData(form));
     const firma = (d.firma || '').trim(), name = (d.name || '').trim(), email = (d.email || '').trim();
-    if (firma.length < 2 || name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) { say(T.ungueltig, 'warn'); return; }
     const message = [T.betreff, '', T.firma + ': ' + firma, d.produkt ? T.produkt + ': ' + d.produkt.trim() : null,
       d.fuer ? T.fuer + ': ' + d.fuer : null, d.standort ? T.standort + ': ' + d.standort : null, '', (d.nachricht || '').trim()].filter(x => x !== null).join('\\n').trim();
     knopf.disabled = true; say(T.sendet);
@@ -244,6 +242,7 @@ const SKRIPT = (lang, t, sfZiel) => `<script>
     } catch (_) { say(T.fehler, 'warn'); }
     knopf.disabled = false;
   });
+  form.hidden = false;
 })();
 </script>`;
 
@@ -342,11 +341,11 @@ ${vergleich(lang, t, up)}
 </section>
 <h2 id="partner">${esc(t.formTitel)}</h2>
 <p class="frei">${esc(t.formLead)}</p>
-<form class="wz-form wz-kasten" id="partner-anfrage" novalidate>
+<form class="wz-form wz-kasten" id="partner-anfrage" method="post" hidden novalidate>
 <div class="reihe">
-<div><label for="p-firma">${esc(t.felder.firma)}</label><input type="text" id="p-firma" name="firma" maxlength="120" required autocomplete="organization"></div>
-<div><label for="p-name">${esc(t.felder.name)}</label><input type="text" id="p-name" name="name" maxlength="80" required autocomplete="name"></div>
-<div><label for="p-email">${esc(t.felder.email)}</label><input type="email" id="p-email" name="email" maxlength="120" required autocomplete="email"></div>
+<div><label for="p-firma">${esc(t.felder.firma)}</label><input type="text" id="p-firma" name="firma" maxlength="120" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].firma)}" required autocomplete="organization"></div>
+<div><label for="p-name">${esc(t.felder.name)}</label><input type="text" id="p-name" name="name" maxlength="80" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].name)}" required autocomplete="name"></div>
+<div><label for="p-email">${esc(t.felder.email)}</label><input type="email" id="p-email" name="email" maxlength="120" pattern=".{1,64}@.+[.].{2,}" data-fehler="${esc(ANFRAGE_TEXTE[lang].email)}" required autocomplete="email"></div>
 <div><label for="p-produkt">${esc(t.felder.produkt)} <span>${esc(t.felder.optional)}</span></label><input type="text" id="p-produkt" name="produkt" maxlength="200"></div>
 <div><label for="p-fuer">${esc(t.felder.fuer)} <span>${esc(t.felder.optional)}</span></label><select id="p-fuer" name="fuer"><option value="">${esc(t.felder.waehlen)}</option>${t.fuerWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
 <div><label for="p-standort">${esc(t.felder.standort)} <span>${esc(t.felder.optional)}</span></label><select id="p-standort" name="standort"><option value="">${esc(t.felder.waehlen)}</option>${t.standortWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
@@ -355,12 +354,13 @@ ${vergleich(lang, t, up)}
 <div class="falle" aria-hidden="true"><label for="p-website">Website</label><input type="text" id="p-website" name="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="partner-senden">${esc(t.senden)}</button>
 <p class="status" id="partner-status" role="status" aria-live="polite"></p>
-<p class="meta hinweis">${esc(t.datenschutz)}</p>
+<p class="meta hinweis">${esc(ANFRAGE_TEXTE[lang].datenschutz)} <a href="${up}${lang === "en" ? "?lang=en" : ""}#privacy">${esc(ANFRAGE_TEXTE[lang].hinweis)}</a></p>
 </form>
+<p class="meta"><a href="mailto:robin@robin.vision">${lang === "en" ? "Suggest software by email" : "Software per E-Mail vorschlagen"}</a></p>
 <p class="meta"><a href="${up}${UEBERSICHT_PFAD[andere].replace(/index\.html$/, "")}" lang="${andere}" hreflang="${andere}">${esc(t.andere)}</a></p>
 ${newsletterKasten(lang, up, "werkzeug")}
 </article>
 ${SKRIPT(lang, t, sfZiel)}`;
   return rahmen({ goch: "werkzeuge", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
-    alternates: [{ lang, href: canonical }, { lang: andere, href: uebersichtUrl(andere) }], css: CSS + "\n" + GRUNDSAETZE_CSS, main, aktiv: "tools" });
+    alternates: [{ lang, href: canonical }, { lang: andere, href: uebersichtUrl(andere) }], css: CSS + "\n" + ANFRAGE_CSS + "\n" + GRUNDSAETZE_CSS, main, aktiv: "tools" });
 }

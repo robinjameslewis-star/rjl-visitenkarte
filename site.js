@@ -126,12 +126,19 @@
     var now = Date.now();
     choice = { allowed: allowed, at: now, expires: now + maxAge, version: version };
     try { localStorage.setItem(storeKey, JSON.stringify(choice)); } catch (_) {}
+    returnFocus = null; // Nach einer Entscheidung bleibt der Fokus bei der Buchung.
     hideBanner();
     // Beim Widerruf räumt ein Neuladen Skript und Iframe des Anbieters vollständig ab.
     if (!allowed && started) { location.reload(); return; }
     notice.hidden = allowed;
-    if (allowed) startCalendar();
-    settings.focus();
+    if (allowed) {
+      startCalendar();
+      var title = document.getElementById('kontakt');
+      title.tabIndex = -1;
+      title.focus();
+    } else {
+      document.getElementById('cal-link').focus();
+    }
     checkExpiry();
   }
 

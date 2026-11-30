@@ -27,9 +27,12 @@ for (const [lang, pfad] of [["de", "individuelle-loesung/"], ["en", "individuell
   check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "kein Querscrollen");
   await p.click("#loesung-senden"); await p.waitForTimeout(300);
   check(anfragen === 0 && /warn/.test(await p.getAttribute("#loesung-status", "class")), "leer: nichts gesendet, Hinweis");
+  check(await p.evaluate(() => document.activeElement.id === "l-name" && document.querySelectorAll("#loesung-anfrage [aria-invalid=true]").length === 3
+    && !document.getElementById("l-name-fehler").hidden), "der erste Fehler erhält den Fokus, alle Pflichtfelder haben eigene Hinweise");
   await p.fill("#l-name", "Erika Muster"); await p.fill("#l-email", "keine-adresse"); await p.fill("#l-text", "Wir tippen jeden Monat Lieferscheine ab.");
   await p.click("#loesung-senden"); await p.waitForTimeout(300);
-  check(anfragen === 0, "ungültige E-Mail: nichts gesendet");
+  check(anfragen === 0 && await p.evaluate(() => document.activeElement.id === "l-email" && !document.getElementById("l-email-fehler").hidden
+    && document.getElementById("l-name-fehler").hidden), "ungültige E-Mail: nichts gesendet, nur der verbleibende Fehler sichtbar");
   await p.fill("#l-email", "erika@example.org"); await p.fill("#l-firma", "Muster GmbH");
   await p.selectOption("#l-art", { index: 2 }); await p.selectOption("#l-budget", { index: 2 });
   await p.waitForTimeout(4200); // Menschen brauchen ein paar Sekunden (Ladezeitpunkt)

@@ -199,18 +199,23 @@
     const color = a => '#'+a.map(n => Math.round(n).toString(16).padStart(2,'0')).join('');
     const lum = c => c.map(n => (n/=255)<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
     const contrast = (a,b) => (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-    style.setProperty('--nacht',n); style.setProperty('--nacht-prozent',n*100+'%');
-    const backgrounds = ['paper','surface','hover','reply'].map(k => mix(...palette[k],n));
+    // Die Landschaft folgt der Sonne stufenlos. Leseflächen wechseln gemeinsam zwischen den zwei kontrastreichen Bereichen.
+    const lesegrad = n < .5 ? n * .16 : 1 - (1 - n) * .16;
+    style.setProperty('--nacht',n); style.setProperty('--nacht-prozent',lesegrad*100+'%');
+    const backgrounds = ['paper','surface','hover','reply'].map(k => mix(...palette[k],lesegrad));
+    const button = initial.getPropertyValue('--marke-nacht').trim();
+    if (button) backgrounds.push(mix([255,255,255], rgb(button), lesegrad));
+    const textRoles = ['ink', 'ink-soft', 'ink-muted', 'green', 'warning', 'copper'];
     roles.forEach(k => {
-      let c = mix(...palette[k],n);
-      if (['ink','ink-soft','ink-muted','green','warning'].includes(k)) {
+      let c = mix(...palette[k],lesegrad);
+      if (textRoles.includes(k)) {
         // Bei Dämmerung würden zwei mittlere Töne unlesbar. Nur Textfarben nachführen.
         const target = lum(backgrounds[0])>.18?[20,25,24]:[250,247,239];
         const original = c;
         for (let t=0; t<=1 && Math.min(...backgrounds.map(bg=>contrast(c,bg)))<4.5; t+=.025) c=mix(original,target,t);
         style.setProperty('--readable-'+k,color(c));
       }
-      const fallback = ['ink','ink-soft','ink-muted','green','warning'].includes(k)?c:palette[k][n>=.5?1:0];
+      const fallback = textRoles.includes(k)?c:palette[k][n>=.5?1:0];
       style.setProperty('--fallback-'+k,color(fallback));
     });
   }
@@ -293,6 +298,7 @@ if (typeof window !== 'undefined' && window.RJLLandscape) window.RJLLandscape.in
   const style = root.style;
   function colors(n) {
     api.applyColors(root, n);
+    area.style.setProperty('--nacht-prozent',n*100+'%');
     const r=1-.45*n,g=1-.38*n,b=1-.20*n;
     area.querySelector('feColorMatrix').setAttribute('values',`${r} 0 0 0 0 0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 1 0`);
   }

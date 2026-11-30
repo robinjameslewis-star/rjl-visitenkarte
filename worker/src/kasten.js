@@ -4,7 +4,7 @@
 
 // Wie data-newsletter-endpoint auf der Startseite (index.html)
 export const NEWSLETTER_ENDPUNKT = "https://goch.robin.vision/newsletter";
-export const NEWSLETTER_SKRIPT = "newsletter.js?v=20261016";
+export const NEWSLETTER_SKRIPT = "newsletter.js?v=20261130-form";
 
 const TEXT = {
   de: {
@@ -29,7 +29,7 @@ export function newsletterKasten(lang, up, art = "impuls") {
   return `<section class="newsletter" id="newsletter" aria-labelledby="newsletter-title" hidden>
 <h2 id="newsletter-title">${titel}</h2>
 <p>${text}</p>
-<form id="newsletter-form" novalidate>
+<form id="newsletter-form" method="post" novalidate>
 <div class="field"><label for="nl-email">${t.email}</label><input id="nl-email" name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="${t.email}"></div>
 <div class="field hp" aria-hidden="true"><label for="nl-website">Website</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" id="nl-send">${knopf}</button><span class="msg-status" id="nl-status" role="status" aria-live="polite"></span>
@@ -38,19 +38,20 @@ export function newsletterKasten(lang, up, art = "impuls") {
 </section>`;
 }
 
-export const NEWSLETTER_CSS = `.newsletter { margin: 40px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: 3px; background: rgba(255,255,255,.4); }
+export const NEWSLETTER_CSS = `.newsletter { margin: 40px 0 8px; padding: 18px 22px; border: 1px solid var(--line); border-left: 2px solid var(--green); border-radius: 3px; background: var(--surface, var(--paper)); }
 .newsletter h2 { font: 400 22px/1.25 var(--serif); color: var(--green); margin: 0 0 6px; }
 .newsletter p { margin: 0 0 12px; max-width: 68ch; }
 .newsletter form { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 .newsletter label { position: absolute; left: -9999px; }
 .newsletter .field:not(.hp) { flex: 1 1 260px; min-width: 0; }
-.newsletter input[type=email] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 15px; background: #fff; }
+.newsletter input[type=email] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: 16px; background: var(--paper); color: var(--ink); }
 .newsletter button { padding: 10px 18px; border: 1px solid var(--green); border-radius: 3px; color: var(--green); background: transparent; font: inherit; font-size: 15px; cursor: pointer; }
+.newsletter input[aria-invalid="true"] { border: 2px solid var(--copper); }
 .newsletter button:hover { background: var(--green); color: var(--paper); }
 .newsletter .hp { position: absolute; left: -9999px; }
 .newsletter .msg-status { flex-basis: 100%; font-size: 14px; color: var(--ink-soft); }
 .newsletter .msg-status:empty { display: none; }
 .newsletter .msg-status.ok { color: var(--green); }
-.newsletter .msg-status.warn { color: #8a3b12; }
-.newsletter .hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--ink-muted); }
+.newsletter .msg-status.warn { color: var(--ink); font-weight: 500; }
+.newsletter .hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--ink-soft); }
 .newsletter .hint a { color: inherit; }`;

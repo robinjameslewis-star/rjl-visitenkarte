@@ -1,0 +1,25 @@
+/* The jump link precedes all landmarks and only occupies space when focused. */
+.hauptinhalt-link {
+  position: fixed;
+  z-index: 100;
+  inset: 10px auto auto 12px;
+  transform: translateY(calc(-100% - 16px));
+  padding: 10px 16px;
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--green);
+  font: 600 15px/1.4 var(--sans);
+}
+.hauptinhalt-link:focus { transform: none; }
+.kopf :is(a, summary):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.kopf .menue nav {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 82px);
+  max-height: calc(100dvh - 82px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.kopf .menue nav a { display: flex; align-items: center; min-height: 44px; }
+.kopf .menue nav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
+.kopf .menue nav a:focus-visible { outline-offset: -3px; }

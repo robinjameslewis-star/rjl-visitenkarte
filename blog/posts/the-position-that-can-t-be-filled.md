@@ -2,6 +2,7 @@
 title: "The position that can't be filled"
 date: 2026-10-23
 lang: en
+translation: die-stelle-die-sich-nicht-besetzen-laesst
 status: published
 summary: "Automate the routine and you abolish the apprenticeship – software only eases the skills shortage if firms rethink how people learn the trade."
 ---

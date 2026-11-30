@@ -16,7 +16,7 @@ console.log("Seite „Individuelle Lösung“");
 check(LOESUNG.map(s => s.adresse).join(" ") === "individuelle-loesung/ individuelle-loesung/en/", "Adressen DE und EN aus sitemap.js");
 for (const s of LOESUNG) {
   const html = lesen(s.pfad), gebaut = loesungSeite(s.lang), up = s.lang === "en" ? "../../" : "../";
-  const main = html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
+  const main = html.slice(html.search(/<main\b/), html.indexOf("</main>"));
   check(html === gebaut, `${s.pfad}: gebaut (tools/individuelle-loesung-bauen.mjs)`);
   check(html.includes(`<a href="${up}${s.adresse}" aria-current="page">`), `${s.pfad}: Menüpunkt aktiv`);
   check((main.match(/<ol class="schritte">[\s\S]*?<\/ol>/) || [""])[0].split("<li>").length - 1 === 3, `${s.pfad}: drei Schritte`);

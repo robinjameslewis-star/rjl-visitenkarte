@@ -2,6 +2,7 @@
 title: "Rules an agent can keep"
 date: 2026-11-13
 lang: en
+translation: regeln-die-ein-agent-einhalten-kann
 status: published
 summary: "'Be careful' is not a rule: how SMART helps you write rules an agent can be checked against, and where the system itself needs a lock as well."
 ---

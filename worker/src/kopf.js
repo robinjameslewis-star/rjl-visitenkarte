@@ -17,21 +17,24 @@ export const ZIELE = {
   de: { home: "", tools: "werkzeuge/", loesung: "individuelle-loesung/", posts: "blog/", workshops: "workshops/", about: "ueber-mich/" },
   en: { home: "?lang=en", tools: "werkzeuge/en/", loesung: "individuelle-loesung/en/", posts: "blog/en/", workshops: "workshops/en/", about: "about/" },
 };
+export const navigationKopf = up => `<link rel="stylesheet" href="${up}assets/navigation.css">
+<script src="${up}assets/navigation.js" defer></script>`;
 export const MARKE = `robin<span class="punkt">.</span>vision`;
 
 // lang; up: Weg zur Wurzel („../“); aktiv: "tools" | "loesung" | "posts" | "workshops" | "about" | null; andere: Adresse der anderen Sprachfassung dieser
 // Seite (sonst die Startseite in der anderen Sprache)
-export function kopf(lang, up, { aktiv = null, andere = "" } = {}) {
+export function kopf(lang, up, { aktiv = null, andere = "", andereText = "" } = {}) {
   const l = lang === "en" ? "en" : "de", t = T[l], z = ZIELE[l], andereLang = l === "en" ? "de" : "en";
   const home = up + z.home;
   const link = k => `<a href="${up}${z[k]}"${aktiv === k ? ' aria-current="page"' : ""}>${t[k]}</a>`;
   const seiten = MENUE.map(link).join("");
-  return `<header class="kopf">
+  return `<a class="hauptinhalt-link" href="#hauptinhalt">${l === "en" ? "Skip to content" : "Zum Inhalt springen"}</a>
+<header class="kopf">
 <a class="marke" href="${home}">${MARKE}</a>
 <nav class="hauptnav" aria-label="${t.seiten}">${seiten}</nav>
 <a class="termin" href="${home}#kontakt">${t.termin}</a>
 <details class="menue"><summary aria-label="${t.menue}"><span></span></summary>
-<nav aria-label="${t.seiten}">${seiten}<a href="${home}#nachricht">${t.nachricht}</a><a href="${andere || up + ZIELE[andereLang].home}" lang="${andereLang}" hreflang="${andereLang}">${t.andere}</a></nav>
+<nav aria-label="${t.seiten}">${seiten}<a href="${home}#nachricht">${t.nachricht}</a><a href="${andere || up + ZIELE[andereLang].home}" lang="${andereLang}" hreflang="${andereLang}">${andereText || t.andere}</a></nav>
 </details>
 </header>`;
 }
@@ -39,7 +42,7 @@ export function kopf(lang, up, { aktiv = null, andere = "" } = {}) {
 // Goch im Kopf der Unterseiten („Ein Tal“, Schritt 4, 11.11.2026): ein Himmelsstreifen mit festem Platz unter dem Seitenkopf,
 // damit nichts springt, wenn goch-seite.js nach dem Laden Goch auf seinen Ast setzt. Ist Goch ausgeschaltet, bleibt der
 // Streifen leer. Schalter, Blatt und Stile holt goch-seite.js aus der Startseite – hier steht nur der Platz.
-export const GOCH_SKRIPT = "goch-seite.js?v=20261202";
+export const GOCH_SKRIPT = "goch-seite.js?v=20261202b";
 // Goch kennt die Seite (Schritt 5): Gruß und Einstiegsfragen je Seitenart, in der Sprache der Seite. Der Gruß steht als kleine
 // Blase neben Goch und als erster Satz im Gespräch; er kommt aus der Seite, nicht vom Worker. Die Fragen ersetzen die der
 // Startseite. Alles lässt sich aus den Inhalten der Seite beantworten (Seitenwissen); keine Preise, keine Zusagen.
@@ -78,7 +81,7 @@ export const gochKopf = (up, tal = true, art = "", lang = "de") => {
 // (tests/site_test.mjs vergleicht beide); die Versionsangabe ist die der Startseite, damit der Browser die Datei nur einmal lädt.
 // Ohne landscape.js (Fehler, blockiert) bleibt die Seite in den Tagfarben. Bilder der Landschaft laden weiter erst nach dem
 // Laden der Seite (goch-seite.js).
-export const LANDSCHAFT_SKRIPT = "landscape.js?v=20261207";
+export const LANDSCHAFT_SKRIPT = "landscape.js?v=20261207b";
 export const nachtKopf = up => `<script src="${up}${LANDSCHAFT_SKRIPT}"></script>\n<script>window.RJLLandscape?.prepare();</script>\n`;
 export const NACHT_START = `<script>window.RJLLandscape?.prepare();</script>\n`;
 export const NACHT_CSS = `:root {
@@ -106,6 +109,7 @@ html.landscape-on {
   --line: var(--fallback-line); --hover: var(--fallback-hover); --surface: var(--fallback-surface);
   --reply: var(--fallback-reply); --warning: var(--fallback-warning);
 }
+.landscape-on :is(main > section:not(.stage), .goch-kopf + main, footer) { --copper: var(--readable-copper, var(--fallback-copper)); }
 @supports (color: color-mix(in srgb, white, black)) {
   html.landscape-on {
     --paper: color-mix(in srgb, var(--paper-day), var(--paper-night) var(--nacht-prozent));
@@ -126,7 +130,7 @@ export const gochSkript = up => `<script src="${up}${GOCH_SKRIPT}" defer></scrip
 export const GOCH_KOPF_CSS = `.goch-kopf { --gw: clamp(170px, 40vw, 330px); position: relative; height: calc(66px + var(--gw) * .616 + clamp(30px, 6vh, 64px)); margin-top: -66px; overflow: hidden; overflow: clip visible; background: linear-gradient(rgba(176, 204, 218, .5), rgba(176, 204, 218, 0) 88%); background: linear-gradient(rgba(176, 204, 218, calc(.5 - var(--nacht, 0) * .5)), rgba(176, 204, 218, 0) 88%); } /* nachts kein heller Streifen, bevor der Himmel der Landschaft da ist */
 /* Der Inhalt steht als ein Blatt über dem Tal (Schritt 8). Maße gelten immer, damit nichts springt; Fläche, Rand und Schatten
    kommen erst mit dem Tal (html.tal-on setzt landscape.js). */
-.goch-kopf + main { position: relative; z-index: 1; padding-top: clamp(22px, 4vh, 44px); margin-bottom: clamp(40px, 9vh, 90px); border: 1px solid transparent; border-radius: 6px; transition: background-color 1.2s, border-color 1.2s, box-shadow 1.2s; }
+.goch-kopf + main { position: relative; z-index: 1; padding-top: clamp(22px, 4vh, 44px); margin-bottom: clamp(40px, 9vh, 90px); border: 1px solid transparent; border-radius: 6px; transition: border-color 1.2s, box-shadow 1.2s; }
 .tal-on .goch-kopf + main { background: color-mix(in srgb, var(--surface, #F8F5EE) 92%, transparent); border-color: var(--line); box-shadow: 0 26px 50px -24px rgba(40, 32, 20, .28); }
 .tal-on .goch-kopf ~ .foot { position: relative; z-index: 1; width: fit-content; padding: 10px 16px; margin-bottom: 40px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--surface, #F8F5EE) 92%, transparent); }
 @media (max-width: 720px) { .goch-kopf + main { margin-left: 14px; margin-right: 14px; padding-left: calc(7vw - 14px); padding-right: calc(7vw - 14px); } .tal-on .goch-kopf ~ .foot { margin-left: 14px; margin-right: 14px; } }
