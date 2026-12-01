@@ -51,6 +51,15 @@ export const VORGESCHLAGEN = [
     bereich: { de: "KI-Skills", en: "AI skills" },
     text: { de: "SEO und GEO mit Claude: Andreas Schoba arbeitet mit selbst gebauten SEO-Skills und Grounding Pages, damit Unternehmen bei Google und in den Antworten von ChatGPT, Gemini und Perplexity auftauchen. Newsletter, Beratung und monatliche Betreuung. Angaben des Anbieters, Stand 19.11.2026.",
       en: "SEO and GEO with Claude: Andreas Schoba works with self-built SEO skills and grounding pages so that businesses show up on Google and in answers from ChatGPT, Gemini and Perplexity. Newsletter, consulting and monthly support. Provider's information as of 19 Nov 2026." } },
+  { id: "diffcraft", name: "diffcraft", anbieter: "diffcraft UG (haftungsbeschränkt)", url: "https://diffcraft.io/", seit: "2026-12-01",
+    quelle: "https://diffcraft.io/ und https://diffcraft.io/impressum/, abgerufen 01.12.2026",
+    logo: "assets/partner/diffcraft.png", logoBreite: 108,
+    bereich: { de: "Individuelle Lösung", en: "Custom solution" },
+    text: { de: "diffcraft entwickelt Software für die Abläufe eines Unternehmens. So können aus Excel-Listen E-Rechnungen entstehen oder Eigentümer ihre Abrechnungen in einem Portal abrufen.",
+      en: "diffcraft builds software around the way a business works. It can turn spreadsheet data into electronic invoices or give property owners a portal to view their statements." },
+    mehr: { de: "Bei Baugrundgutachten kann die Software Angaben aus PDFs und Geodatenbanken in die Word-Vorlage des Ingenieurbüros übernehmen. Die Ingenieure prüfen den Entwurf und ergänzen ihre fachliche Bewertung.",
+      en: "For geotechnical reports, the software can pull information from PDFs and geospatial databases into an engineering firm’s Word template. The engineers review the draft and add their assessment." },
+    knopf: { de: "Zu diffcraft", en: "Visit diffcraft" } },
 ];
 // Eigene Lösungen von robin.vision (Robin, 20.11.2026, nach dem Live-Gang von smartformular.ai: „smartformular ist lvie jetzt robin.vision so
 // umbauen wie besprochen, samrtformular taucht dort wie jede andere ki lösung auf,“): ein Eintrag wie jede andere Lösung – eine Karte, eine
