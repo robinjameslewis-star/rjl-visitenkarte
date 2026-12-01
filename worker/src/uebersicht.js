@@ -151,7 +151,8 @@ const CSS = `.wz .frei { text-align: left; hyphens: manual; }
 .wz-logo { box-sizing: border-box; width: 196px; max-width: 100%; height: 50px; padding: 0 14px; display: flex; align-items: center; justify-content: center; margin: 0 0 14px; border: 1px dashed var(--line); border-radius: 4px; font: 500 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); background: rgba(255,255,255,.6); }
 .wz-logo img { display: block; height: auto; max-width: 100%; }
 .wz-logo-bild { border: 1px solid #E4E1D8; background: #fff; padding: 0 14px; }
-.wz-karte .wz-kennz { margin: 0 0 8px; font: 400 11.5px/1.5 var(--sans); color: #767676; }
+.wz-karte .wz-kennz { margin: 0 0 8px; font: 400 11.5px/1.5 var(--sans); color: #767676; text-align: start !important; }
+.wz-kennz span { display: inline-block; max-width: 100%; }
 .wz-th-kennz { display: block; margin: 0 0 6px; font: 400 11px/1.45 var(--sans); color: #767676; hyphens: manual; }
 .wz-kennz a, .wz-th-kennz a { color: inherit; text-decoration: none; } .wz-kennz a:hover, .wz-th-kennz a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .wz-th-kennz span { white-space: nowrap; }
