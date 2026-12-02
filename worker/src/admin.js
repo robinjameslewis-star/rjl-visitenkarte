@@ -6,6 +6,7 @@
 // Speicher ist das GitHub-Repository (Historie, GitHub Pages baut daraus); der KV des Workers
 // hält nur eine Kopie, damit Goch sofort die neue Fassung kennt. Neue Inhaltsarten (Blog, Textstellen
 // der Seite) kommen als weiterer Eintrag in CONTENT dazu.
+import { studioKey, studioFassung, STUDIO_MARKER, STUDIO_VERSION } from "./studiowissen.js";
 import * as gh from "./github.js";
 import * as pk from "./passkey.js";
 import * as blog from "./blog.js";
@@ -244,7 +245,7 @@ function cookie(token, maxAge) {
 export const CONTENT = {
   profile: {
     path: "worker/profile.md", title: "Gochs Profil",
-    split: md => ({ text: md }),
+    split: md => ({ text: studioFassung(md) ? md.slice(md.indexOf("\n") + 1) : md }),
     join(f) {
       const text = String(f.text || "").replace(/\r\n?/g, "\n").replace(/[ \t]+$/gm, "").trim() + "\n";
       const words = text.split(/\s+/).filter(Boolean).length;
@@ -254,12 +255,12 @@ export const CONTENT = {
       // Was nie ins Profil gehört (alles darin darf öffentlich sein): Telefonnummern, Kontonummern. Die E-Mail-Adresse steht drin – Goch nennt sie auf Frage.
       const m = text.match(/(?:\+|00)\d[\d\s/()-]{7,}\d/) || text.match(/\b(?:0\d{2,5}[\s/-]?\d{3,}[\s-]?\d{2,})\b/) || text.match(/\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}\b/);
       if (m) throw new Error("Bitte keine Telefonnummern oder Kontonummern ins Profil („" + m[0].slice(0, 30) + "“).");
-      return text;
+      return STUDIO_MARKER + "\n" + text;
     },
     summary: f => String(f.text || "").split(/\s+/).filter(Boolean).length + " Wörter",
   },
   aktuell: {
-    path: "worker/aktuell.md", title: "Woran Robin gerade arbeitet",
+    path: "worker/aktuell.md", title: "Angebote von robin.vision",
     split: md => ({
       stand: (md.match(/Stand (\d{2}\.\d{2}\.\d{4})/) || [])[1] || "",
       de: ((md.split(/^## Deutsch\s*$/m)[1] || "").split(/^## English\s*$/m)[0] || "").trim(),
@@ -270,7 +271,7 @@ export const CONTENT = {
       if (!/^\d{2}\.\d{2}\.\d{4}$/.test(stand)) throw new Error("Stand bitte als TT.MM.JJJJ.");
       if (de.trim().length < 20 || en.trim().length < 20) throw new Error("Deutsch und Englisch brauchen beide Text.");
       if (de.length > 6000 || en.length > 6000) throw new Error("Zu lang – höchstens 6.000 Zeichen je Sprache.");
-      return `# Woran Robin gerade arbeitet – Stand ${stand}. Von Robin freigegeben (Dashboard); alle 4–6 Wochen erneuern.\n` +
+      return STUDIO_MARKER + "\n" + `# Angebote von robin.vision – Stand ${stand}. Von Robin freigegeben (Dashboard); alle 4–6 Wochen erneuern.\n` +
         `# Wird dem Systemprompt angehängt.\n\n## Deutsch\n\n${de.trim()}\n\n## English\n\n${en.trim()}\n`;
     },
     summary: f => "Stand " + f.stand,
@@ -299,7 +300,7 @@ export const CONTENT = {
         seen.add(id); clean.push({ id, when, de, en, url });
       }
       const cell = v => String(v).replace(/\|/g, "／").replace(/\s+/g, " ").trim();
-      const md = "# Links, die Goch anbieten darf – gepflegt im Dashboard. Nur Adressen, die öffentlich sein dürfen.\n" +
+      const md = STUDIO_MARKER + "\n" + "# Links, die Goch anbieten darf – gepflegt im Dashboard. Nur Adressen, die öffentlich sein dürfen.\n" +
         "# Goch nennt nur die Kennung; die Adresse setzt der Worker ein. „Wann“ ist sein Hinweis, wann der Link passt.\n\n" +
         "| Kennung | Wann passt der Link | Text DE | Text EN | Adresse |\n|---|---|---|---|---|\n" +
         clean.map(r => `| ${cell(r.id)} | ${cell(r.when)} | ${cell(r.de)} | ${cell(r.en)} | ${cell(r.url)} |`).join("\n") + "\n";
@@ -336,6 +337,9 @@ export const CONTENT = {
   },
 };
 
+const studioInhalt = key => ["profile", "aktuell", "links"].includes(key);
+const inhaltKey = key => studioInhalt(key) ? studioKey(key) : "content:" + key;
+
 async function state(env, deps) {
   const github = gh.configured(env);
   const out = { github, repo: env.GITHUB_REPO || "", content: {}, usage: [], unanswered: [], alert: null,
@@ -347,10 +351,13 @@ async function state(env, deps) {
     if (github) {
       try {
         const f = await gh.getFile(env, c.path);
-        if (f) { md = f.content; const h = await gh.history(env, c.path, 2); meta = { last: h[0] || null, hasPrev: h.length > 1 }; }
+        if (f && (!studioInhalt(key) || studioFassung(f.content))) { md = f.content; const h = await gh.history(env, c.path, 2); meta = { last: h[0] || null, hasPrev: h.length > 1 }; }
       } catch (e) { error = e.message; }
     }
-    if (md == null) md = (await env.USAGE.get("content:" + key)) || deps.files[key];
+    if (md == null) {
+      const cached = await env.USAGE.get(inhaltKey(key));
+      md = cached && (!studioInhalt(key) || studioFassung(cached)) ? cached : deps.files[key];
+    }
     out.content[key] = { title: c.title, path: c.path, fields: c.split(md, deps), meta, error, historyUrl: env.GITHUB_REPO ? gh.historyUrl(env, c.path) : "" };
   }
   out.alert = await env.USAGE.get("alert:credit");
@@ -370,6 +377,9 @@ async function save(key, request, env, deps, session) {
   if (!gh.configured(env)) return json({ error: "GitHub-Schlüssel fehlt – Veröffentlichen ist noch nicht eingerichtet." }, 503);
   const c = CONTENT[key];
   const body = await readJson(request);
+  if (studioInhalt(key) && body?.wissen !== STUDIO_VERSION) {
+    return json({ error: "Bitte die Redaktion neu laden, um Gochs Studiowissen zu bearbeiten." }, 409);
+  }
   let md;
   try { md = c.join(body, deps); } catch (e) { return json({ error: e.message }, 400); }
   try {
@@ -393,6 +403,7 @@ async function restore(key, env, deps, session) {
     if (h.length < 2) return json({ error: "Keine vorige Fassung vorhanden." }, 400);
     const prev = await gh.getFile(env, c.path, h[1].sha);
     const current = await gh.getFile(env, c.path);
+    if (prev && studioInhalt(key) && !studioFassung(prev.content)) return json({ error: "Diese Fassung stammt aus Gochs früherer Rolle. Wählen Sie eine Fassung mit Studiowissen." }, 409);
     if (!prev) return json({ error: "Vorige Fassung nicht lesbar." }, 400);
     await gh.putFile(env, c.path, prev.content, `Dashboard: ${c.title} – vorige Fassung wiederhergestellt`, current && current.sha);
     await cache(env, key, prev.content, session.email);
@@ -401,9 +412,9 @@ async function restore(key, env, deps, session) {
 }
 
 async function cache(env, key, md, by) {
-  await env.USAGE.put("content:" + key, md);
-  await env.USAGE.put("content:" + key + ":meta", JSON.stringify({ at: new Date().toISOString(), by }));
-  await env.USAGE.delete("content:checked").catch(() => {});
+  await env.USAGE.put(inhaltKey(key), md);
+  await env.USAGE.put(inhaltKey(key) + ":meta", JSON.stringify({ at: new Date().toISOString(), by }));
+  if (studioInhalt(key)) await env.USAGE.delete(studioKey("checked")).catch(() => {});
 }
 
 // ---------- Blog: Beiträge und Schalter, gebaut vom Worker (src/blog.js), gespeichert als ein Commit ----------
@@ -924,7 +935,7 @@ export const PAGE = `<!doctype html><html lang="de"><head><meta charset="utf-8">
 <p class="note">Der Anbieter bekommt denselben Kontext und dieselben Anweisungen wie Claude (Profil, Aktuell, Links, Antwortformat). Funktioniert mit jeder OpenAI-kompatiblen Schnittstelle: OpenAI, Mistral, Groq, DeepSeek, OpenRouter. Der Schlüssel liegt im Speicher des Workers; sicherer ist das Geheimnis <code>CUSTOM_API_KEY</code> per Terminal, das dann Vorrang hat.</p></div>
 <div class="bar"><button id="gsave">Speichern</button><span class="msg" id="mG"></span></div>
 <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><label for="gq">Testfrage an das eingestellte Modell (kostet einen Cent, zählt nicht als Besucher)</label>
-<div class="bar" style="margin:0"><input id="gq" value="Wer ist Robin?" style="flex:1;min-width:200px"><button class="quiet" id="gtest">Fragen</button><span class="msg" id="mT"></span></div>
+<div class="bar" style="margin:0"><input id="gq" value="Welche Werkzeuge bietet robin.vision an?" style="flex:1;min-width:200px"><button class="quiet" id="gtest">Fragen</button><span class="msg" id="mT"></span></div>
 <p id="gout" style="margin:10px 0 0;font-size:14px;white-space:pre-wrap"></p></div></section>
 
 <section id="spsec"><h2>Goch – Stimme und Spracheingabe</h2><p class="src" id="spstat"></p>
@@ -994,11 +1005,11 @@ export const PAGE = `<!doctype html><html lang="de"><head><meta charset="utf-8">
 
 <section><h2>Goch – unbeantwortete Fragen <span class="note">(30 Tage, ohne Personenbezug)</span></h2><ul class="q" id="qs"></ul><p class="note" id="qnote"></p></section>
 
-<section><h2>Goch – Woran Robin gerade arbeitet</h2><p class="src" id="asrc"></p>
+<section><h2>Goch – Angebote von robin.vision</h2><p class="src" id="asrc"></p>
 <label for="stand">Stand (TT.MM.JJJJ)</label><input id="stand" style="max-width:160px">
 <div class="row"><div><label for="de">Deutsch</label><textarea id="de"></textarea></div><div><label for="en">English</label><textarea id="en"></textarea></div></div>
 <div class="bar"><button id="saveA">Veröffentlichen</button><button class="quiet" id="prevA">Vorige Fassung</button><a class="note" id="histA" target="_blank" rel="noopener">Verlauf</a><span class="msg" id="mA"></span></div>
-<p class="note">Nummerierte Punkte, Fettdruck mit ** ** ist erlaubt. Beide Sprachen dieselben Punkte.</p></section>
+<p class="note">Hier stehen aktuelle Angebote, Produktstände und Workshops des Studios auf Deutsch und Englisch.</p></section>
 
 <section><h2>Goch – Links, die er anbieten darf</h2><p class="src" id="lsrc"></p>
 <table><thead><tr><th style="width:12%">Kennung</th><th style="width:30%">Wann passt der Link</th><th style="width:19%">Text DE</th><th style="width:19%">Text EN</th><th>Adresse (https)</th><th></th></tr></thead><tbody id="rows"></tbody></table>
@@ -1015,7 +1026,7 @@ ${[["", "Buchungsstapel-Generator", "buchungsstapel-generator", "Hinweis auf Eng
 <div class="bar"><button id="saveW${x}">Veröffentlichen</button><button class="quiet" id="prevW${x}">Vorige Fassung</button><a class="note" id="histW${x}" target="_blank" rel="noopener">Verlauf</a><span class="msg" id="mW${x}"></span></div>
 <p class="note">Seite: robin.vision/werkzeuge/${pfad}/. Die Datei selbst und ihre Angaben (Fassung, Größe, Prüfsumme) kommen mit einer neuen Fassung über tools/werkzeug-uebernehmen.mjs; hier stehen nur die Texte. Änderungen an den Nutzungsbedingungen vorher rechtlich prüfen lassen.</p></section>`).join("\n")}
 
-<section><h2>Goch – Profil <span class="note">(wer Robin ist, wie Goch spricht, was er nie tut)</span></h2><p class="src" id="psrc"></p>
+<section><h2>Goch – Profil <span class="note">(Auftrag, Ton und beruflicher Kurztext)</span></h2><p class="src" id="psrc"></p>
 <p class="note" style="margin:0 0 6px">Das ist Gochs Systemprompt – jeder Satz hier wird sein Wissen und sein Ton. Alles darin darf öffentlich sein: keine Namen aus der Familie, keine Adresse, nichts zu Finanzen oder Gesundheit, keine Mandanten. Nach dem Veröffentlichen antwortet Goch sofort mit der neuen Fassung; „Vorige Fassung“ holt den Stand davor zurück.</p>
 <textarea id="ptext" style="min-height:460px" spellcheck="true"></textarea>
 <p class="note" id="swstat"></p>
@@ -1408,15 +1419,15 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function addRow(r={}){const tr=document.createElement('tr');tr.innerHTML=['id','when','de','en','url'].map(k=>'<td><input data-k="'+k+'" value="'+esc(r[k]||'')+'"'+(k==='url'?' placeholder="https://…"':'')+'></td>').join('')+'<td><button class="x" title="Zeile entfernen">×</button></td>';tr.querySelector('.x').onclick=()=>tr.remove();$('rows').append(tr);}
 function rows(){return [...$('rows').querySelectorAll('tr')].map(tr=>Object.fromEntries([...tr.querySelectorAll('input')].map(i=>[i.dataset.k,i.value])));}
 $('addRow').onclick=()=>addRow();
-async function publish(key,msgId,body){try{const s=await api('content/'+key,'PUT',body);render(s);say(msgId,s.note||'Veröffentlicht – als Änderung im Repository gespeichert.',true);}catch(e){say(msgId,e.message);}}
+async function publish(key,msgId,body){try{const s=await api('content/'+key,'PUT',{...body,wissen:${JSON.stringify(STUDIO_VERSION)}});render(s);say(msgId,s.note||'Veröffentlicht – als Änderung im Repository gespeichert.',true);}catch(e){say(msgId,e.message);}}
 const WK=[['','werkzeug'],['E','werkzeugEn'],['R','werkzeugEr'],['RE','werkzeugErEn']],WD={};
 for(const [x,key] of WK){
  $('saveW'+x).onclick=()=>{if(confirm('Texte der Werkzeug-Seite jetzt veröffentlichen?'))publish(key,'mW'+x,{beschreibung:$('wbeschr'+x).value,neuigkeiten:$('wneu'+x).value,nutzung:$('wnutz'+x).value,hinweis:$('wen'+x).value,datei:WD[x]});};
  $('prevW'+x).onclick=async()=>{if(!confirm('Vorige Fassung der Werkzeug-Seite wiederherstellen? (Als neue Änderung, nichts geht verloren.)'))return;try{render(await api('content/'+key,'POST'));say('mW'+x,'Vorige Fassung ist live.',true);}catch(e){say('mW'+x,e.message);}};}
-$('saveA').onclick=()=>{if(confirm('„Woran Robin gerade arbeitet“ jetzt veröffentlichen?'))publish('aktuell','mA',{stand:$('stand').value,de:$('de').value,en:$('en').value});};
+$('saveA').onclick=()=>{if(confirm('„Angebote von robin.vision“ jetzt veröffentlichen?'))publish('aktuell','mA',{stand:$('stand').value,de:$('de').value,en:$('en').value});};
 function pwords(){const n=$('ptext').value.split(/\\s+/).filter(Boolean).length;$('pwords').textContent=n+' Wörter (≈ '+Math.round(n*4.4/100)*100+' Tokens)';}
 $('ptext').oninput=pwords;
-function renderSW(w){$('swstat').innerHTML=(w&&w.stand?'Seitenwissen: '+w.seiten.length+' Seiten der Website, '+w.woerter+' Wörter, eingelesen '+fmt(w.stand)+'. Goch kennt sie zusätzlich zu diesem Profil; neu eingelesen wird alle sechs Stunden von selbst. ':'Seitenwissen: noch nicht eingelesen. ')+'<button class="quiet" id="swneu" type="button">Jetzt neu einlesen</button> <span class="msg" id="mSW"></span>';
+function renderSW(w){$('swstat').innerHTML=(w&&w.stand?'Seitenwissen: '+w.seiten.length+' Angebotsseiten, '+w.woerter+' Wörter, eingelesen '+fmt(w.stand)+'. Goch kennt sie zusätzlich zu diesem Profil; neu eingelesen wird alle sechs Stunden von selbst. ':'Seitenwissen: noch nicht eingelesen. ')+'<button class="quiet" id="swneu" type="button">Jetzt neu einlesen</button> <span class="msg" id="mSW"></span>';
  $('swneu').onclick=async()=>{say('mSW','Liest ein …',true);try{renderSW(await api('goch/seitenwissen','POST'));say('mSW','Neu eingelesen.',true);}catch(e){say('mSW',e.message);}};}
 api('goch/seitenwissen').then(renderSW).catch(()=>renderSW(null));
 $('saveP').onclick=()=>{if(confirm('Gochs Profil jetzt veröffentlichen? Goch antwortet danach sofort mit dieser Fassung.'))publish('profile','mP2',{text:$('ptext').value});};

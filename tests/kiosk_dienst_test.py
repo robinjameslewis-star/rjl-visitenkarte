@@ -154,6 +154,21 @@ try:
         start = (0, 'läuft trotzdem')
     check(start[0] != 0 and 'Vortragsordner nicht gefunden' in start[1] and not os.path.exists(os.path.join(tmp, 'daten-2')), 'fehlender Vortragsordner: Abbruch beim Start mit Hinweis', start[1][-120:])
 
+    print('Gochs Offlinepakete')
+    altes_paket = os.path.join(daten, 'offline', 'goch')
+    os.makedirs(altes_paket, exist_ok=True)
+    with open(os.path.join(altes_paket, 'antworten.json'), 'w') as f:
+        json.dump({'antworten': ['alte-fassung']}, f)
+    with open(os.path.join(altes_paket, 'alt.mp3'), 'wb') as f:
+        f.write(b'alte-fassung')
+    check(json.loads(anfrage('GET', '/kiosk/offline')[2]) == {'antworten': [], 'wissen': 'studio-v1'}, 'Goch liest fruehere Offline-Antworten nicht')
+    check(anfrage('GET', '/kiosk/offline/alt.mp3')[0] == 404, 'Goch spielt fruehere Audiodateien nicht ab')
+    studio_paket = os.path.join(altes_paket, 'studio-v1')
+    os.makedirs(studio_paket)
+    with open(os.path.join(studio_paket, 'antworten.json'), 'w') as f:
+        json.dump({'antworten': ['studio-antwort']}, f)
+    check(json.loads(anfrage('GET', '/kiosk/offline')[2]) == {'antworten': ['studio-antwort'], 'wissen': 'studio-v1'}, 'neue Studio-Antworten mit Kennung')
+
     print('Weiterleitung an den Worker mit Gerätenachweis')
     s, h, d = anfrage('POST', '/kiosk/chat', json.dumps({'figur': 'goch', 'lang': 'de', 'messages': [{'role': 'user', 'content': 'Wer ist Robin? Geheimes Anliegen 4711'}]}))
     check(s == 200 and json.loads(d)['reply'].startswith('Robin James Lewis'), 'Antwort kommt durch', s)

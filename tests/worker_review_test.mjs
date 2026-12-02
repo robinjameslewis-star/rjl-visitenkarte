@@ -149,7 +149,7 @@ const chat = (e, body, ip = "1.1.1.1") => worker.fetch(new Request("https://goch
   verlauf.push({ role: "user", content: "Richte Robin aus: Danke." }, { role: "assistant", content: "Ich richte Robin aus: „Danke.“ " + hint + " Soll ich das so senden?" },
     { role: "user", content: "ja" }, { role: "assistant", content: "Ausgerichtet. Robin bekommt Ihre Nachricht." });
   r = await (await chat(e, { lang: "de", messages: [...verlauf, { role: "user", content: "Noch eine Frage?" }] }, "7.7.7.3")).json();
-  check(!/genug erzählt/.test(r.reply), `Deckel: Draht-Schritte zählen nicht mit (${r.reply.slice(0, 60)})`);
+  check(!/Anliegen zu einem Angebot/.test(r.reply), `Deckel: Draht-Schritte zählen nicht mit (${r.reply.slice(0, 60)})`);
   // zehn Modellantworten, schon gesendet → Schluss ohne neues Angebot
   const lang = [];
   for (let i = 0; i < 10; i++) lang.push({ role: "user", content: "Frage " + i }, { role: "assistant", content: "Antwort " + i });
@@ -157,7 +157,7 @@ const chat = (e, body, ip = "1.1.1.1") => worker.fetch(new Request("https://goch
   r = await (await chat(e, { lang: "de", messages: [...verlauf.slice(16), ...lang, { role: "user", content: "Und noch was?" }].slice(-24) }, "7.7.7.4")).json();
   check(r.reply.startsWith("Ihre Nachricht ist bei Robin.") && !/Soll ich ihm etwas ausrichten/.test(r.reply), `Deckel nach dem Senden: kein neues Angebot (${r.reply.slice(0, 60)})`);
   r = await (await chat(e, { lang: "de", messages: [...lang, { role: "user", content: "Und noch was?" }] }, "7.7.7.5")).json();
-  check(/genug erzählt/.test(r.reply) && /Soll ich ihm etwas ausrichten/.test(r.reply), `Deckel nach zehn Modellantworten ohne Nachricht: Angebot (${r.reply.slice(0, 60)})`);
+  check(/Anliegen zu einem Angebot/.test(r.reply) && /Soll ich ihm etwas ausrichten/.test(r.reply), `Deckel nach zehn Modellantworten ohne Nachricht: Angebot (${r.reply.slice(0, 60)})`);
 }
 
 // 12. Lizenzdienst im gebündelten Worker (21.11.2026, Lücke 2 und 1): Sperren nur über die angemeldete Redaktion, täglicher Lauf
@@ -186,6 +186,65 @@ const chat = (e, body, ip = "1.1.1.1") => worker.fetch(new Request("https://goch
   check(neu.length === 1 && neu[0].to[0] === "robin@example.test" && neu[0].text.includes("cs_test_verloren"), "täglicher Lauf: eine Mail an MAIL_TO mit der fehlenden Lizenz");
   await worker.scheduled({ cron: "30 6 * * *" }, e, c2); await Promise.all(warten);
   check(mails.length === vorher + 1, "täglicher Lauf: am selben Tag nicht doppelt");
+}
+
+// Nach dem Rollenwechsel können alte Editor-Tabs und frühere Git-Versionen weiter existieren.
+{
+  const e = env({ GITHUB_REPO: "muster/studio", GITHUB_TOKEN: "test" });
+  const token = "b".repeat(64), marker = "# goch-studio-v1";
+  await e.USAGE.put("admin:session:" + token, JSON.stringify({ email: "editor@example.test" }));
+  e.USAGE.list = async ({ prefix }) => ({ keys: [...e.USAGE.map.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })) });
+  const kopf = { "content-type": "application/json", "x-goch-admin": "1", cookie: "goch_admin=" + token };
+  const editor = (art, method, body) => worker.fetch(new Request("https://redaktion.example.test/admin/api/content/" + art, {
+    method, headers: kopf, ...(body ? { body: JSON.stringify(body) } : {}),
+  }), e, ctx);
+  const github = new Map(), commits = [];
+  const felder = {
+    profile: { text: "Goch erklärt im Studio den Beispielablauf. ".repeat(55) },
+    aktuell: { stand: "02.12.2026", de: "Ein Musterwerkzeug ist zum Testen bereit.", en: "A sample tool is ready to try." },
+    links: { rows: [{ id: "muster", when: "Fragen zum Musterwerkzeug", de: "Musterwerkzeug", en: "Sample tool", url: "https://example.test/werkzeuge/" }] },
+  };
+  for (const art of Object.keys(felder)) github.set("worker/" + art + ".md", [
+    { sha: art + "-studio", text: marker + "\nFreigegebenes vorheriges Studiowissen." },
+    { sha: art + "-alt", text: "ALTSTAND_MUSTER" },
+  ]);
+
+  const vorher = globalThis.fetch;
+  globalThis.fetch = async (target, options) => {
+    const url = new URL(target), pfad = url.pathname.replace("/repos/muster/studio/", "");
+    if (url.origin !== "https://api.github.com") throw new Error("Unerwartetes Ziel in der Redaktionsattrappe");
+    if (pfad === "commits" && options.method === "GET") return Response.json(github.get(url.searchParams.get("path")) || []);
+    const datei = pfad.replace(/^contents\//, ""), versionen = github.get(datei);
+    if (!versionen) return Response.json({ message: "Nicht vorhanden" }, { status: 404 });
+    if (options.method === "GET") {
+      const ref = url.searchParams.get("ref");
+      const version = ref === "main" ? versionen[0] : versionen.find(v => v.sha === ref);
+      return Response.json({ sha: version.sha, content: Buffer.from(version.text).toString("base64") });
+    }
+    if (options.method !== "PUT") throw new Error("Unerwartete Methode in der Redaktionsattrappe");
+    const payload = JSON.parse(options.body);
+    if (payload.sha !== versionen[0].sha) return Response.json({}, { status: 409 });
+    const sha = "test-commit-" + (commits.length + 1);
+    versionen.unshift({ sha, text: Buffer.from(payload.content, "base64").toString("utf8") });
+    commits.push(datei);
+    return Response.json({ content: { sha }, commit: { sha } });
+  };
+  try {
+    for (const [art, body] of Object.entries(felder)) {
+      const key = "content:studio-v1:" + art, datei = "worker/" + art + ".md";
+      const stand = github.get(datei)[0].text, vorher = commits.length;
+      await e.USAGE.put(key, stand);
+      const alt = await editor(art, "PUT", body);
+      check(alt.status === 409 && commits.length === vorher && await e.USAGE.get(key) === stand, art + ": alter Editor ohne Versionskennung verändert weder Repository noch Cache");
+      const verboten = await editor(art, "POST");
+      check(verboten.status === 409 && commits.length === vorher && await e.USAGE.get(key) === stand, art + ": Fassung vor dem Rollenwechsel lässt sich nicht wiederherstellen");
+      const save = await editor(art, "PUT", { ...body, wissen: "studio-v1" });
+      const neu = github.get(datei)[0].text;
+      check(save.ok && commits.length === vorher + 1 && neu.startsWith(marker + "\n") && neu !== stand && await e.USAGE.get(key) === neu, art + ": aktuelle Redaktion speichert die gekennzeichnete Fassung im Repository und Cache");
+      const restore = await editor(art, "POST");
+      check(restore.ok && commits.length === vorher + 2 && github.get(datei)[0].text === stand && await e.USAGE.get(key) === stand, art + ": frühere Studiofassung wird als neuer Commit und Cache-Inhalt wiederhergestellt");
+    }
+  } finally { globalThis.fetch = vorher; }
 }
 
 console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nAlle Prüfungen bestanden.");

@@ -65,10 +65,10 @@ window.__z = { gum: 0, play: 0, start: 0, speak: 0, speicher: 0, keks: 0 };
 async def main():
     tmp = tempfile.mkdtemp(prefix='rjl-kiosk-')
     daten, figuren = os.path.join(tmp, 'daten'), os.path.join(tmp, 'figuren')
-    os.makedirs(os.path.join(daten, 'offline', 'goch'))
-    open(os.path.join(daten, 'offline', 'goch', 'a1.wav'), 'wb').write(ton())
-    json.dump({'antworten': [{'frage': {'de': 'Wer ist Robin?', 'en': 'Who is Robin?'}, 'antwort': {'de': 'Robin baut Werkzeuge für Kanzleien.', 'en': 'Robin builds tools for firms.'},
-               'audio': {'de': 'a1.wav', 'en': 'a1.wav'}}]}, open(os.path.join(daten, 'offline', 'goch', 'antworten.json'), 'w'))
+    os.makedirs(os.path.join(daten, 'offline', 'goch', 'studio-v1'))
+    open(os.path.join(daten, 'offline', 'goch', 'studio-v1', 'a1.wav'), 'wb').write(ton())
+    json.dump({'antworten': [{'frage': {'de': 'Was bietet Webhain?', 'en': 'What does Webhain offer?'}, 'antwort': {'de': 'Im Atelier können Sie eine Website skizzieren.', 'en': 'You can sketch a website in the atelier.'},
+               'audio': {'de': 'a1.wav', 'en': 'a1.wav'}}]}, open(os.path.join(daten, 'offline', 'goch', 'studio-v1', 'antworten.json'), 'w'))
     kunde = os.path.join(figuren, 'kunde-test')
     os.makedirs(os.path.join(kunde, 'bilder')); os.makedirs(os.path.join(kunde, 'toene'))
     open(os.path.join(kunde, 'bilder', 'logo.png'), 'wb').write(png(400, 200))
@@ -148,7 +148,7 @@ async def main():
             await send("Page.navigate", {"url": f"http://localhost:{DIENST}/kiosk.html"}); await pump(3)
             check(await zustand() == 'ruhe' and await sichtbar('#kiosk'), "Kiosk sichtbar, Zustand Ruhe")
             check(await ev("[...document.querySelectorAll('#scene img')].some(i => i.naturalWidth > 0 && i.src.includes('/figur/goch/bilder/bestand/vogel.webp'))"), "Goch aus dem Figurenpaket (Fassung auf Weiß)")
-            check(await text('#k-name') == 'Goch' and await text('#k-rolle') == 'das Rotkehlchen von Robin', "Name und Rolle aus language.js")
+            check(await text('#k-name') == 'Goch' and await text('#k-rolle') == 'KI-Figur für Studio und Produkte', "Name und Rolle aus language.js")
             check(await ev("(()=>{const a=document.querySelector('#scene img.figur-ebene[data-ebene=\"ast\"]');return !!a && a.naturalWidth===1153 && !a.closest('.figur-kippen') && a.src.includes('/figur/goch/bilder/bestand/ast.webp');})()"), "Goch sitzt auf dem Ast (Ebene vor der Figur, kippt nicht mit)")
             check('Knopf drücken' in await text('#k-anleitung') and await ev("document.querySelectorAll('#k-beispiele li').length") == 3, "Einladung und drei Beispielfragen")
             check(await sichtbar('#k-ki') and await text('#k-ki') == 'KI · künstliche Stimme', "Hinweis „KI · künstliche Stimme“ dauerhaft sichtbar")
@@ -218,7 +218,7 @@ async def main():
             check(await ev("document.querySelectorAll('#k-beispiele button[data-offline]').length") == 1, "vorbereitete Antwort zum Antippen")
             vorher = (await z())['start']
             await klick('#k-beispiele button[data-offline]'); await pump(1)
-            check(await text('.antwort') == 'Robin baut Werkzeuge für Kanzleien.' and (await z())['start'] == vorher + 1, "Antwort als Untertitel, Stimme vom Gerät")
+            check(await text('.antwort') == 'Im Atelier können Sie eine Website skizzieren.' and (await z())['start'] == vorher + 1, "Antwort als Untertitel, Stimme vom Gerät")
             await shot("04_offline")
             post('/kiosk/test/netz', {'online': True}); await pump(0.6)
             check(not await sichtbar('#k-offline'), "wieder online")

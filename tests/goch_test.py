@@ -1,4 +1,4 @@
-"""Prüft Goch, das Rotkehlchen von Robin, in einem frischen Headless-Chrome (CDP) gegen die
+"""Prüft Goch, das Rotkehlchen von robin.vision, in einem frischen Headless-Chrome (CDP) gegen die
 Worker-Attrappe (tests/goch_fake_worker.py).
 
 Voraussetzungen: Google Chrome, Python 3 mit `pip install websockets`, laufende Seite und Attrappe:
@@ -128,7 +128,7 @@ async def main():
             check(s['open'] and s['expanded'] == 'true', "Sprechblase offen, aria-expanded")
             check(s['fixed'] == 'absolute', "am Ast (absolut), nicht als Blatt")
             b = await ev(bubbles)
-            check(len(b) == 1 and b[0].startswith('Ich bin Goch, das Rotkehlchen von Robin.'), f"Gruß ({b})")
+            check(len(b) == 1 and b[0].startswith('Ich bin Goch, das Rotkehlchen von robin.vision.'), f"Gruß ({b})")
             check(s['starters'] and s['form'] and not s['consent'], "Einstiegsfragen und Eingabe sichtbar")
             check(s['active'] == 'goch-input', "Fokus im Eingabefeld")
             check(not await ev("document.getElementById('scene').classList.contains('is-flying')"), "kein Anflug beim Klick")
@@ -161,7 +161,7 @@ async def main():
             st = json.loads(s['store'] or 'null')
             check(st and st['allowed'] is True, "Zustimmung gespeichert")
             check(len(posts()) == 1, f"genau eine Anfrage ({len(posts())})")
-            check(b[-2] == 'Wer ist Robin?' and 'Balingen' in b[-1], f"Frage und Antwort im Verlauf ({b[-1][:50]})")
+            check(b[-2] == 'Was kann ich mit SmartFormular machen?' and 'SmartFormular' in b[-1], f"Frage und Antwort im Verlauf ({b[-1][:50]})")
             check(not s['starters'] and s['form'] and s['withdraw'] and s['withdrawText'] == 'Einwilligung widerrufen', "Einstiegsfragen weg, Widerruf sichtbar")
             check(await ev("document.getElementById('goch-log').scrollTop > 0 || document.getElementById('goch-log').scrollHeight <= document.getElementById('goch-log').clientHeight + 1"), "Verlauf am Ende")
             await shot("03_antwort")
@@ -225,12 +225,12 @@ async def main():
             await goto(BASE + f'?lang=en&t=3&goch={urllib.parse.quote(ENDPOINT, safe="")}')
             await click('#consent-deny'); await ev("window.scrollTo(0, 0)"); await click('#scene'); await pump(0.5)
             s = await ev(state); b = await ev(bubbles)
-            check(s['lang'] == 'en' and b[0].startswith("I'm Goch, Robin's robin"), f"englischer Gruß ({b[0][:40]})")
+            check(s['lang'] == 'en' and b[0].startswith("I'm Goch, the robin at robin.vision"), f"englischer Gruß ({b[0][:40]})")
             check("Goch" in s['label'], "englische Beschriftung am Vogel")
-            check(await ev("document.querySelector('.goch-starter').textContent") == 'What is Robin working on?', "englische Einstiegsfrage")
+            check(await ev("document.querySelector('.goch-starter').textContent") == 'What does the studio do?', "englische Einstiegsfrage")
             await click('.goch-starter'); await pump(0.3); await click('#goch-allow'); await pump(2)
             b = await ev(bubbles)
-            check('final exam' in b[-1], f"englische Antwort ({b[-1][:40]})")
+            check('SmartFormular' in b[-1], f"englische Antwort ({b[-1][:40]})")
             check(await ev("document.querySelector('[data-i18n=\"privacyGoch\"]').textContent.startsWith('Conversation with Goch')"), "englischer Datenschutzabsatz")
             await shot("05_englisch")
 
@@ -253,6 +253,21 @@ async def main():
             check((await ev(state))['open'], "Sprechblase offen")
             await send("Emulation.setEmulatedMedia", {"features": []})
 
+            print("13. Verlauf der alten Rolle wird verworfen")
+            await ev("""(() => {
+              const at = Date.now();
+              localStorage.setItem('rjl-goch-consent', JSON.stringify({allowed: true, at, expires: at+180*864e5, version:'2026-10-16.1'}));
+              sessionStorage.setItem('rjl-goch-verlauf', JSON.stringify({v:1,lang:'de',offen:true,verlauf:[{role:'assistant',content:'Frühere Testantwort'}]}));
+            })()""")
+            await goto(BASE + f'?t=alt&goch={urllib.parse.quote(ENDPOINT, safe="")}', 3)
+            check(await ev("sessionStorage.getItem('rjl-goch-verlauf')") is None, "früheres Format aus dem Tab entfernt")
+            await ev("window.Goch.oeffnen()")
+            check('Frühere Testantwort' not in await ev(bubbles), "Altantwort beim Wiederöffnen nicht sichtbar")
+            await say("Was macht das Studio?")
+            last = json.load(urllib.request.urlopen(FAKE + '/_last'))
+            check(last.get('wissen') == 'studio-v1' and len(last['messages']) == 1, "erste Studioanfrage enthält nur die neue Frage")
+            check(await ev("JSON.parse(sessionStorage.getItem('rjl-goch-verlauf')).v") == 2, "neues Gespräch wird im aktuellen Format gemerkt")
+
             print("14. Nachricht schreiben (Kontaktformular)")
             await goto(BASE + '?t=14')
             await ev("document.getElementById('nachricht').scrollIntoView()")
@@ -268,7 +283,7 @@ async def main():
             check(len(got) == before + 1 and got[-1]['email'] == 'anna@example.org' and got[-1]['phone'] == '07433 1234' and got[-1]['lang'] == 'de', f"Attrappe hat die Nachricht mit Telefon erhalten ({got[-1:]})")
             check(await ev("document.getElementById('msg-text').value") == '', "Formular nach dem Senden geleert")
 
-            print("13. Konsole")
+            print("15. Konsole")
             check(console == [], f"keine Konsolenfehler ({console[:3]})")
     finally:
         proc.terminate()

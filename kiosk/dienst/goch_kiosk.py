@@ -406,15 +406,26 @@ def handler(dienst):
                         with open(cache, 'rb') as f:
                             return self.antwort(200, f.read())
                     return self.antwort(503, {'offline': True})
-            if pfad == '/kiosk/offline':
-                datei = os.path.join(dienst.daten, 'offline', dienst.konfig.get('figur', 'goch'), 'antworten.json')
-                if os.path.exists(datei):
-                    with open(datei, 'rb') as f:
-                        return self.antwort(200, f.read())
-                return self.antwort(200, {'antworten': []})
-            m = re.match(r'^/kiosk/offline/([A-Za-z0-9._-]{1,80}\.(?:mp3|ogg|wav))$', pfad)
-            if m:
-                return self.datei(os.path.realpath(os.path.join(dienst.daten, 'offline', dienst.konfig.get('figur', 'goch'))), m.group(1))
+            if pfad == '/kiosk/offline' or pfad.startswith('/kiosk/offline/'):
+                figur = dienst.konfig.get('figur', 'goch')
+                ordner = os.path.join(dienst.daten, 'offline', figur)
+                if figur == 'goch':
+                    ordner = os.path.join(ordner, 'studio-v1')
+                if pfad == '/kiosk/offline':
+                    paket = {'antworten': []}
+                    try:
+                        with open(os.path.join(ordner, 'antworten.json'), encoding='utf-8') as f:
+                            paket = json.load(f)
+                    except (OSError, ValueError):
+                        pass
+                    if not isinstance(paket, dict):
+                        paket = {'antworten': []}
+                    if figur == 'goch':
+                        paket['wissen'] = 'studio-v1'
+                    return self.antwort(200, paket)
+                m = re.fullmatch(r'/kiosk/offline/([A-Za-z0-9._-]{1,80}\.(?:mp3|ogg|wav))', pfad)
+                if m:
+                    return self.datei(os.path.realpath(ordner), m.group(1))
             if pfad == '/kiosk/zustand':  # für den Wächter (waechter.sh)
                 return self.antwort(200, {'puls_s': round(time.time() - dienst.puls), 'online': dienst.online, 'radar': dienst.radar, 'puffer': dienst.puffer_zahl()})
             if pfad == '/ereignisse':

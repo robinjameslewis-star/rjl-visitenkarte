@@ -96,7 +96,7 @@ console.log("Goch am Gerät: Budget statt IP-Grenzen, ohne Links und Newsletter"
   check(r.reply.startsWith("Für heute habe ich genug erzählt") && prompts.length - aufrufeVorher === 15, "16. Antwort: Gerätebudget erreicht, freundlicher Text, kein Modellaufruf", r.reply);
   check(![...e.USAGE.map.keys()].some(k => k.startsWith("usage:")), "Tageszähler der Website unberührt");
   const sys = prompts.at(-1).system[0].text;
-  check(sys.includes("# Am Messegerät") && sys.includes("# Woran Robin gerade arbeitet"), "Gochs Profil plus Hinweis für das Messegerät");
+  check(sys.includes("# Am Messegerät") && sys.includes("# Angebote von robin.vision"), "Gochs Profil plus Hinweis für das Messegerät");
   const e2 = await umgebung(); const t2 = (await speichereGeraet(e2, { id: "messe-3", name: "T", figuren: ["goch"] })).token;
   const a = await (await kiosk(e2, "/kiosk/chat", t2, { lang: "de", messages: frage })).json();
   check(a.link === null && a.link2 === null && a.action === null, "keine Links und keine Newsletter-Anmeldung am Gerät", JSON.stringify(a));
@@ -121,7 +121,7 @@ console.log("Kundenfiguren nur am freigegebenen Gerät");
   const r = await kiosk(e, "/kiosk/chat", alle, { figur: "kunde-muster", lang: "de", messages: [{ role: "user", content: "Was bieten Sie an?" }] });
   const a = await r.json(), sys = prompts.at(-1).system[0].text;
   check(r.status === 200 && a.reply === "Wir bauen Prüfgeräte." && a.action === null && a.link === null, "Antwort der Kundenfigur, ohne Draht und Links", JSON.stringify(a));
-  check(sys.includes("Du bist Muster, der Empfang der Muster GmbH") && sys.includes("Prüfgeräte für Kanzleien") && sys.includes("Freundlich, trocken humorvoll") && !sys.includes("Woran Robin gerade arbeitet"), "eigener Systemprompt mit Wissen und Persönlichkeit, ohne Gochs Profil");
+  check(sys.includes("Du bist Muster, der Empfang der Muster GmbH") && sys.includes("Prüfgeräte für Kanzleien") && sys.includes("Freundlich, trocken humorvoll") && !sys.includes("Angebote von robin.vision"), "eigener Systemprompt mit Wissen und Persönlichkeit, ohne Gochs Profil");
   check(mails.length === mailsVorher && !e.USAGE.map.has("draht:" + new Date().toISOString().slice(0, 10)), "kein Draht für Kundenfiguren");
   // Einsatz (24.10.2026): ohne Angabe Messestand wie bisher; „workshop“ für Schulungen
   check(sys.includes("Messestand") && sys.includes("Standpersonal"), "ohne Einsatz: Rahmen Messestand wie bisher");

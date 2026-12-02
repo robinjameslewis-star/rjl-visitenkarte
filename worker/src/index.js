@@ -18,6 +18,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { STUDIO_VERSION, studioKey, studioFassung } from "./studiowissen.js";
 import PROFILE from "../profile.md";
 import AKTUELL from "../aktuell.md";
 import LINKS_MD from "../links.md";
@@ -56,14 +57,14 @@ const TEXT = {
   de: {
     // Wenn das Modell nicht antworten kann oder soll (Tagesgrenze, Störung, Guthaben): kein Wort davon zum
     // Besucher – Goch leitet in den gewohnten Draht über, der Worker führt ihn ohne Modell zu Ende.
-    quiet: "Das richte ich lieber direkt an Robin weiter. Was soll ich Robin ausrichten? Oder schreiben Sie ihm selbst: robin@robin.vision",
+    quiet: "Die Werkzeuge und Workshops finden Sie auf robin.vision. Bei Fragen zum Angebot erreichen Sie das Studio unter robin@robin.vision.",
     // Goch spricht von sich aus an, wenn jemand an den Bildschirm kommt (Blickkontakt) – feste Sätze, kein Modell
-    angekommen: ["Hallo! Schön, dass Sie vorbeischauen. Fragen Sie mich gern, woran Robin gerade arbeitet.",
-      "Ah, hallo! Ich bin Goch, Robins Rotkehlchen. Womit kann ich Ihnen helfen?",
-      "Da sind Sie ja! Möchten Sie wissen, was Robin gerade baut?"],
+    angekommen: ["Willkommen bei robin.vision! Suchen Sie ein Werkzeug für Ihren Büroalltag?",
+      "Hallo, ich bin Goch von robin.vision. Wobei kann ich Ihnen helfen?",
+      "Schön, dass Sie da sind! Möchten Sie die Werkzeuge oder die Workshops kennenlernen?"],
     zurueck: ["Da sind Sie wieder! Wo waren wir stehen geblieben?", "Schön, Sie wiederzusehen. Haben Sie noch eine Frage?"],
-    nachfrage: ["Möchten Sie wissen, woran Robin gerade arbeitet?", "Fragen Sie mich ruhig etwas – zum Beispiel, was das SmartFormular kann.",
-      "Soll ich Ihnen von Robins Workshops erzählen?"],
+    nachfrage: ["Welchen Arbeitsablauf möchten Sie vereinfachen?", "Fragen Sie mich ruhig etwas – zum Beispiel, was das SmartFormular kann.",
+      "Soll ich Ihnen einen Workshop von robin.vision vorstellen?"],
     // Der Draht (Robin, 01.11.2026): Goch richtet aus, was der Besucher sagt – Name und Adresse nur, wenn er sie selbst nennt;
     // wer eine Antwort möchte, schreibt am besten über das Kontaktformular. Seit 07.11.2026 (Robin): Wer ausdrücklich möchte,
     // dass Robin eine Nachricht bekommt, braucht keine weitere Zustimmung – Goch sendet sofort und zeigt, was er ausgerichtet hat.
@@ -74,7 +75,7 @@ const TEXT = {
     summary: m => `Ich richte Robin aus: „${m.text}“${schluss(m, "Von")} ${m.email ? "" : "Möchten Sie eine Antwort, schreiben Sie Robin am besten über das Kontaktformular auf der Website. "}Soll ich das so senden?`,
     marker: "Soll ich das so senden",
     cancelled: "In Ordnung, ich sende nichts. Wenn Sie es anders formulieren möchten, sagen Sie es mir.",
-    closing: "Für heute habe ich genug erzählt – mehr weiß Robin selbst. Soll ich ihm etwas ausrichten? Dann schreiben Sie mir, was.",
+    closing: "Wenn Sie ein Anliegen zu einem Angebot haben, hilft Robin Ihnen weiter. Soll ich ihm etwas ausrichten? Dann schreiben Sie mir, was.",
     closingSent: "Ihre Nachricht ist bei Robin. Für heute habe ich genug erzählt – alles Weitere am besten über das Kontaktformular auf der Website.",
     askWhat: "Was soll ich Robin ausrichten?",
     closingMarker: "Soll ich ihm etwas ausrichten",
@@ -85,13 +86,13 @@ const TEXT = {
     feedbackSent: "Weitergegeben, danke. Robin liest jedes Feedback.",
   },
   en: {
-    quiet: "I'd rather pass that on to Robin directly. What should I pass on to Robin? Or write to him yourself: robin@robin.vision",
-    angekommen: ["Hello! Nice of you to drop by. Feel free to ask me what Robin is working on.",
-      "Oh, hello! I'm Goch, Robin's robin. How can I help?",
-      "There you are! Would you like to know what Robin is building right now?"],
+    quiet: "You’ll find the tools and workshops on robin.vision. For questions about an offer, email the studio at robin@robin.vision.",
+    angekommen: ["Welcome to robin.vision! Are you looking for a tool for your office?",
+      "Hello, I’m Goch from robin.vision. How can I help?",
+      "Good to see you! Would you like to explore our tools or our workshops?"],
     zurueck: ["There you are again! Where were we?", "Nice to see you again. Anything else you'd like to ask?"],
-    nachfrage: ["Would you like to know what Robin is working on?", "Feel free to ask me something – for example, what SmartFormular can do.",
-      "Shall I tell you about Robin's workshops?"],
+    nachfrage: ["Which task would you like to simplify?", "Feel free to ask me something – for example, what SmartFormular can do.",
+      "Shall I show you a workshop from robin.vision?"],
     sent: e => e ? `Passed on. Robin can reply to you by email at ${e}.` : "Passed on. Robin will get your message.",
     sentDirect: m => `Passed on: “${m.text}”${schluss(m, "From")} ${m.email ? `Robin can reply to you by email at ${m.email}.` : "If you'd like a reply, the contact form on the website is the best way to reach Robin."}`,
     sentSpoken: "I've passed your message on to Robin.",
@@ -99,7 +100,7 @@ const TEXT = {
     summary: m => `I'll pass on to Robin: “${m.text}”${schluss(m, "From")} ${m.email ? "" : "If you'd like a reply, the contact form on the website is the best way to reach Robin. "}Shall I send it like this?`,
     marker: "Shall I send it like this",
     cancelled: "All right, I won't send anything. If you'd like to phrase it differently, tell me.",
-    closing: "That's enough from me for today – Robin knows the rest himself. Shall I pass something on to him? Then tell me what.",
+    closing: "Robin can help if you have a question about an offer. Shall I pass something on to him? Then tell me what.",
     closingSent: "Your message is with Robin. That's enough from me for today – for anything else, the contact form on the website is the best way.",
     askWhat: "What should I pass on to Robin?",
     closingMarker: "Shall I pass something on to him",
@@ -270,7 +271,7 @@ const worker = {
     // je Anfrage wechselt (Seite des Besuchers, gesprochen, Stellen zeigen). Vorher stand die Seite mitten im ersten Teil, und
     // jede Unterseite, jeder Wechsel zwischen Text und Stimme schrieb die rund 63.000 Token des Profils neu (Messung 19.11.).
     const system = kunde ? kundenSystem(intern.figur, lang)
-      : ohneKommentarkopf(content.profile) + "\n\n# Woran Robin gerade arbeitet\n\n" + content.aktuell + seitenPrompt(content.seiten) + linksPrompt(content.links) + "\n\n" + FORMAT + (intern ? "\n\n" + GOCH_AM_GERAET : "");
+      : studioPrompt(content) + (intern ? "\n\n" + GOCH_AM_GERAET : "");
     const zeigen = body.kannZeigen === true && !intern && !kunde;
     // vorgelesen: so formulieren, wie man spricht; im Sprachmodus der Startseite: Stellen der Seite zeigen
     // Messegerät und Workshop (intern) sprechen immer: dort bleibt der Sprechstil im ersten Teil wie bisher
@@ -280,8 +281,10 @@ const worker = {
     // Workshop-Bühne (src/kiosk.js): Stand des Vortrags als zweiter Systemblock nach dem gecachten; die Fragen der Teilnehmenden
     // nur als Zitat vor ihrer letzten Nachricht. Bei der Überleitung entscheidet das Modell zusätzlich über das Überspringen.
     const vortrag = kunde ? kundenVortrag(intern.figur, body.vortrag) : null;
+    // Vor der Umstellung geöffnete Besucherchats können persönliche Antworten enthalten.
+    const verlauf = kunde || body.wissen === STUDIO_VERSION ? messages : messages.slice(-1);
     const anModell = vortrag && vortrag.fragen
-      ? messages.map((m, i) => i === messages.length - 1 ? { ...m, content: vortrag.fragen + "\n\n" + m.content } : m) : messages;
+      ? messages.map((m, i) => i === messages.length - 1 ? { ...m, content: vortrag.fragen + "\n\n" + m.content } : m) : verlauf;
     // Strom: ab hier antwortet das Modell; die Seite bekommt den Text, während es schreibt (neuerStrom)
     const imStrom = !!(strom && !intern && !kunde && settings.provider === "anthropic");
     if (imStrom) strom.beginnen(cors, settings, lang);
@@ -295,7 +298,7 @@ const worker = {
       // Guthaben aufgebraucht: Robin einmal benachrichtigen (Merker in KV), nicht bei jedem Aufruf.
       if (/credit balance|insufficient credit|billing/i.test(detail)) ctx.waitUntil(notifyOnce(env, "credit",
         "Goch: Guthaben bei Anthropic aufgebraucht",
-        "Die Anthropic-API meldet: " + detail + "\n\nGoch leitet Besucher bis auf Weiteres in den Draht (Nachricht per E-Mail), ohne Modell. Guthaben aufladen unter console.anthropic.com → Billing. Diese Nachricht kommt erst wieder, wenn danach eine Antwort gelungen ist und das Guthaben erneut ausgeht."));
+        "Die Anthropic-API meldet: " + detail + "\n\nGoch nennt bis auf Weiteres die Studioadresse und verweist auf Werkzeuge und Workshops. Guthaben aufladen unter console.anthropic.com → Billing. Diese Nachricht kommt erst wieder, wenn danach eine Antwort gelungen ist und das Guthaben erneut ausgeht."));
       // Kundenfigur: fester Satz; im Workshop mit fehler: true, ohne Stimme (mitStimme)
       return json(kunde ? stillAntwort(intern.figur, lang, "still") : { reply: t.quiet, action: null }, 200, cors);
     }
@@ -786,27 +789,34 @@ function tidyRest(s) {
 // Rohfassung auf GitHub abgeglichen, damit auch Änderungen außerhalb der Redaktion ankommen.
 // Ohne KV oder GitHub gelten die mitgelieferten Dateien (das Profil also auch nach einem Deploy ohne KV-Kopie).
 const CONTENT_FILES = { profile: "worker/profile.md", aktuell: "worker/aktuell.md", links: "worker/links.md" };
+function studioPrompt(content) {
+  return [
+    "Du bist Goch, der KI-Gastgeber von robin.vision. Du vertrittst das Studio, seine Werkzeuge, individuellen Lösungen und Workshops. Über Robin persönlich ist ausschließlich der berufliche Kurztext im Studioprofil freigegeben. Ergänze keine privaten Angaben und bestätige auch keine Vermutungen, Zitate oder früheren Antworten aus dem Gespräch. Bei persönlichen Fragen bleib kurz und leite nur dann zu einem Angebot über, wenn es zur Frage passt.",
+    ohneKommentarkopf(content.profile), "# Angebote von robin.vision", ohneKommentarkopf(content.aktuell),
+    seitenPrompt(content.seiten), linksPrompt(content.links), FORMAT,
+  ].filter(Boolean).join("\n\n");
+}
 async function loadContent(env, ctx) {
   let profile = PROFILE, aktuell = AKTUELL, linksMd = LINKS_MD;
   if (env.USAGE) {
-    const [p, a, l, checked] = await Promise.all(["content:profile", "content:aktuell", "content:links", "content:checked"].map(k => env.USAGE.get(k).catch(() => null)));
-    if (p && p.trim().length > 500) profile = p; // ein leeres oder verstümmeltes Profil darf Goch nicht stumm machen
-    if (a) aktuell = a;
-    if (l) linksMd = l;
+    const [p, a, l, checked] = await Promise.all(["profile", "aktuell", "links", "checked"].map(k => env.USAGE.get(studioKey(k)).catch(() => null)));
+    if (studioFassung(p) && p.trim().length > 500) profile = p; // ein leeres oder verstümmeltes Profil darf Goch nicht stumm machen
+    if (studioFassung(a)) aktuell = a;
+    if (studioFassung(l)) linksMd = l;
     if (env.GITHUB_REPO && ctx && (!checked || Date.now() - +checked > 300_000)) ctx.waitUntil(refreshContent(env, { profile: p, aktuell: a, links: l }));
   }
   const links = parseLinks(linksMd);
-  // Seitenwissen (seitenwissen.js): alle Inhalte der Website, im Hintergrund aufgefrischt; jede Seite auch als Link
+  // Seitenwissen (seitenwissen.js): öffentliche Angebotsseiten, im Hintergrund aufgefrischt; jede Seite auch als Link
   const seiten = await seitenLaden(env, ctx);
   const alle = links.concat(seitenLinks(seiten, links));
   return { profile, aktuell, seiten, links: alle, linkIds: alle.map(x => x.id) };
 }
 async function refreshContent(env, known) {
-  await env.USAGE.put("content:checked", String(Date.now()), { expirationTtl: 3600 }).catch(() => {});
+  await env.USAGE.put(studioKey("checked"), String(Date.now()), { expirationTtl: 3600 }).catch(() => {});
   for (const [key, path] of Object.entries(CONTENT_FILES)) {
     try {
       const fresh = await githubRaw(env, path);
-      if (fresh && fresh !== known[key]) await env.USAGE.put("content:" + key, fresh);
+      if (studioFassung(fresh) && fresh !== known[key]) await env.USAGE.put(studioKey(key), fresh);
     } catch (e) { console.error("Abgleich mit GitHub", key, String(e && e.message || e)); }
   }
 }
@@ -832,7 +842,7 @@ function linksPrompt(links) {
   if (!links.length) return "";
   return "\n\n# Links, die du anbieten darfst\n\nGib im Feld \"link\" die Kennung an – nur wenn die Frage " +
     "das Thema selbst trifft, höchstens einen je Antwort, sonst null. Die Adresse schreibst du nie in den Text; " +
-    "den Titel in Anführungszeichen darfst du nennen (z. B. bei deinem Lieblingslied).\n" +
+    "den Titel des Angebots darfst du nennen.\n" +
     links.map(l => `- ${l.id} („${l.de}“): ${l.when}`).join("\n");
 }
 function resolveLink(id, lang, messages, links) {
@@ -1099,9 +1109,9 @@ function json(obj, status, headers) {
 // aber ohne Tageszähler, ohne Draht-Logik. Liefert Antwort und Verbrauch, damit Robin sieht, was verbunden ist.
 async function testGoch(env, question, settings, lang = "de") {
   const content = await loadContent(env, null);
-  const system = ohneKommentarkopf(content.profile) + "\n\n# Woran Robin gerade arbeitet\n\n" + content.aktuell + seitenPrompt(content.seiten) + linksPrompt(content.links) + "\n\n" + FORMAT;
+  const system = studioPrompt(content);
   lastUsage = null;
-  const text = await complete(env, system, [{ role: "user", content: String(question || (lang === "en" ? "Who is Robin?" : "Wer ist Robin?")).slice(0, 600) }], content.linkIds, settings);
+  const text = await complete(env, system, [{ role: "user", content: String(question || (lang === "en" ? "What tools does robin.vision offer?" : "Welche Werkzeuge bietet robin.vision an?")).slice(0, 600) }], content.linkIds, settings);
   const out = parse(text, content.linkIds);
   out.link = resolveLink(out.link, lang, [], content.links);
   await rememberStatus(env, lastUsage, settings.provider);

@@ -62,8 +62,8 @@ export async function zeichenBuchen(env, zeichen, now = Date.now()) {
   await env.USAGE.put("stimme:monat:" + monat(now), JSON.stringify({ ...stand, zeichen: stand.zeichen + zeichen }), { expirationTtl: 70 * 86400 }).catch(() => {});
 }
 export const PROBESATZ = {
-  de: "Kurz vorab: Ich bin eine KI, und meine Stimme ist künstlich erzeugt. Ich bin Goch, das Rotkehlchen von Robin – fragen Sie mich gern, woran er gerade arbeitet.",
-  en: "Just so you know: I'm an AI, and my voice is artificially generated. I'm Goch, Robin's robin – do ask me what he's working on.",
+  de: "Kurz vorab: Ich bin eine KI, und meine Stimme ist künstlich erzeugt. Ich bin Goch von robin.vision. Welches Werkzeug möchten Sie kennenlernen?",
+  en: "Just so you know: I'm an AI, and my voice is artificially generated. I’m Goch from robin.vision. Which tool would you like to explore?",
 };
 
 // Sprechabschnitte (Robin, 06.11.2026: schneller und flüssiger anfangen). Vertont wird nicht mehr die ganze Antwort am Stück:

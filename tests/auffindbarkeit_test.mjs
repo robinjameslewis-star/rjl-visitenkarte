@@ -47,7 +47,7 @@ const worker = lesen("worker/src/index.js");
 const deWorker = worker.slice(worker.indexOf("  de: {"), worker.indexOf("  en: {"));
 check(!/\b(dir|dich|dein|deinen|bist du|schreib mir|sag es)\b/.test(deWorker), "Gochs Draht-Texte: kein Du");
 const profil = lesen("worker/profile.md");
-check(/- Du siezt/.test(profil) && /Fragen Sie mich etwas über ihn/.test(profil) && /Schauen Sie nach oben/.test(profil), "Gochs Profil: siezt, Vorstellung und Formulierungen in der Sie-Form");
+check(/- Du siezt/.test(profil) && /KI-Gastgeber von robin\.vision/.test(profil) && /Welche Aufgabe möchten Sie lösen/.test(profil), "Gochs Profil: siezt, Vorstellung und Formulierungen in der Sie-Form");
 check(/Es ist der 10\./.test(profil) && /außerhalb des perfekten Prozesses/.test(profil), "Gochs Profil kennt die Geschichte vom 10. und die Positionierung");
 
 console.log("Dateien");

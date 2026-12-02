@@ -2,7 +2,7 @@
   "format": 1,
   "id": "goch",
   "name": { "de": "Goch", "en": "Goch" },
-  "rolle": { "de": "das Rotkehlchen von Robin", "en": "Robin's robin" },
+  "rolle": { "de": "KI-Figur für Studio und Produkte", "en": "AI guide to the studio and its products" },
   "sprachen": ["de", "en"],
   "oeffentlich": true,
   "texte": {

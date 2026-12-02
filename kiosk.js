@@ -24,7 +24,7 @@
       bereit: 'Knopf gedrückt halten und sprechen – oder tippen, sprechen, tippen.', hoert: 'Ich höre zu … noch {s} s', denkt: 'Einen Moment …',
       nichts: 'Das habe ich nicht verstanden. Bitte noch einmal.', kurz: 'Bitte etwas länger halten.',
       fehler: 'Gerade klappt es nicht. Bitte fragen Sie das Standpersonal.', grenze: 'Für heute habe ich genug erzählt. Bitte fragen Sie das Standpersonal.',
-      offline: 'offline', offlineHinweis: 'Gerade ohne Netz – tippen Sie eine Frage an.', ki: 'KI · künstliche Stimme',
+      offline: 'offline', offlineHinweis: 'Gerade ohne Netz – tippen Sie eine Frage an.', offlineLeer: 'Gerade ohne Netz. Bitte fragen Sie das Standpersonal.', ki: 'KI · künstliche Stimme',
     },
     en: {
       einladung: 'Ask {name}: press the button or touch the screen.', beispiele: 'For example:',
@@ -34,7 +34,7 @@
       bereit: 'Hold the button and speak – or tap, speak, tap.', hoert: 'Listening … {s} s left', denkt: 'One moment …',
       nichts: "I didn't catch that. Please try again.", kurz: 'Please hold a little longer.',
       fehler: "That isn't working right now. Please ask the staff on the stand.", grenze: "That's enough from me for today. Please ask the staff on the stand.",
-      offline: 'offline', offlineHinweis: 'No connection at the moment – tap a question.', ki: 'AI · synthetic voice',
+      offline: 'offline', offlineHinweis: 'No connection at the moment – tap a question.', offlineLeer: 'No connection at the moment. Please ask the staff on the stand.', ki: 'AI · synthetic voice',
     },
   };
 
@@ -72,7 +72,7 @@
       }
       return;
     }
-    if (zustand !== 'ruhe' || !texte) return;
+    if (!online || zustand !== 'ruhe' || !texte) return;
     for (const f of texte.fragen.slice(0, 3)) { const li = document.createElement('li'); li.textContent = f; ul.append(li); }
   }
   function zeigen() {
@@ -80,8 +80,8 @@
     $('k-pegel').hidden = zustand !== 'hoeren';
     $('k-offline').hidden = online;
     document.body.dataset.zustand = zustand;
-    if (zustand === 'ruhe') anleitung(online ? t('einladung') : t('offlineHinweis'));
-    else if (zustand === 'bereit') anleitung(online ? t('bereit') : t('offlineHinweis'));
+    if (zustand === 'ruhe') anleitung(online ? t('einladung') : t(offlineAntworten.length ? 'offlineHinweis' : 'offlineLeer'));
+    else if (zustand === 'bereit') anleitung(online ? t('bereit') : t(offlineAntworten.length ? 'offlineHinweis' : 'offlineLeer'));
     else if (zustand === 'denken') anleitung(t('denkt'));
     beispiele();
     if (figur) figur.blicken(zustand === 'ruhe' || zustand === 'bereit');
@@ -163,7 +163,7 @@
     let antwort = null;
     try {
       const r = await fetch('/kiosk/chat', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ figur: K.figur, lang: sprache, messages: verlauf.slice(-16), gesprochen: true, stimme: K.stimme === false ? undefined : { erste: !schonGesprochen } }) });
+        body: JSON.stringify({ figur: K.figur, wissen: K.figur === 'goch' ? 'studio-v1' : undefined, lang: sprache, messages: verlauf.slice(-16), gesprochen: true, stimme: K.stimme === false ? undefined : { erste: !schonGesprochen } }) });
       if (r.status === 503) { const d = await r.json().catch(() => ({})); if (d.offline) { verlauf.pop(); return offlineSchalten(false); } }
       if (!r.ok) throw new Error(String(r.status));
       if (/ndjson/.test(r.headers.get('content-type') || '')) {
@@ -267,9 +267,10 @@
     $('scene').style.width = 'min(' + (groesse * 100) + 'vw, ' + (100 * verhaeltnis).toFixed(2) + 'cqh)';
     // Texte: Goch aus language.js, Kundenfiguren aus der Redaktion (über den lokalen Dienst, offline zwischengespeichert).
     // Mit „paket“ (Bilder von Goch, es antwortet eine Workshop-Figur) zählen die Texte der antwortenden Figur.
-    if (daten.texte && daten.texte.quelle === 'language.js' && L && (!K.paket || K.paket === K.figur)) {
-      const k = daten.texte.schluessel;
-      texte = { name: L.t(k.name) || daten.name[sprache], rolle: L.t(k.rolle) || daten.rolle[sprache], begruessung: L.t(k.begruessung), fragen: k.einstiegsfragen.map(x => L.t(x)) };
+    if (K.figur === 'goch') {
+      const goch = daten.id === 'goch' ? daten : await F.laden('/figur/goch/');
+      const k = goch.texte.schluessel;
+      texte = { name: L.t(k.name, sprache) || goch.name[sprache], rolle: L.t(k.rolle, sprache) || goch.rolle[sprache], begruessung: L.t(k.begruessung, sprache), fragen: k.einstiegsfragen.map(x => L.t(x, sprache)) };
     } else {
       let meta = {};
       try { meta = await (await fetch('/kiosk/figur?id=' + encodeURIComponent(K.figur))).json(); } catch (_) {}
@@ -295,7 +296,12 @@
         b.addEventListener('click', e => { e.stopPropagation(); const u = new URL(location.href); u.searchParams.set('lang', b.dataset.lang); location.replace(u); });
       });
     }
-    try { offlineAntworten = (await (await fetch('/kiosk/offline')).json()).antworten || []; } catch (_) { offlineAntworten = []; }
+    try {
+      const paket = await (await fetch('/kiosk/offline', { cache: 'no-store' })).json();
+      // Ein älterer Gerätedienst kann noch Antworten aus Gochs früherer Rolle liefern.
+      const passt = K.figur !== 'goch' || paket.wissen === 'studio-v1';
+      offlineAntworten = passt && Array.isArray(paket.antworten) ? paket.antworten : [];
+    } catch (_) { offlineAntworten = []; }
     $('kiosk').hidden = false;
     zeigen();
 
