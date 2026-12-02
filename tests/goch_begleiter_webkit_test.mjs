@@ -143,7 +143,7 @@ for (const breit of [false, true]) {
   {
     const starts0 = (await stand(p)).starts; // Flüge bis hierher: die Übergabe hin, zurück und wieder hin
     const WEG = [["#workshops", .75, "Werkzeuge"], ["#workshops", .4, "leitet Robin"], ["#workshop-e-rechnung", .4, "führe ich"], ["#blog", .4, "Freitag"], ["#newsletter", .4, "per E-Mail"],
-      ["#ueber-mich", .4, "stellt Robin"], ["section.contact", .4, "Gespräch mit Robin"], ["#nachricht", .4, "antwortet"], ["#anbieter", .4, "vorstellen"]];
+      ["#ueber-mich", .4, "entwickelt Werkzeuge"], ["section.contact", .4, "Gespräch mit Robin"], ["#nachricht", .4, "antwortet"], ["#anbieter", .4, "vorstellen"]];
     const da = await p.evaluate(w => w.map(([z]) => { const e = document.querySelector(z); return !!e && !e.hidden; }), WEG);
     const weg = WEG.filter((_, i) => da[i]);
     check(weg.length >= 8, "die Startseite hat mindestens acht Abschnitte mit Station", weg.length);
@@ -246,7 +246,7 @@ for (const breit of [false, true]) {
   check(p.worker === 0 && p.fehler.length === 0, "keine Anfrage an den Worker, keine Skriptfehler", { worker: p.worker, fehler: p.fehler.slice(0, 2) });
   await ctx.close();
 }
-for (const [pfad, ziel, re, name] of [["workshops/ki-kompetenz/", "#ablauf", "Schritt für Schritt", "Workshop KI-Kompetenz"], ["ueber-mich/", "#rotkehlchen", "Rotkehlchen", "Über mich"], ["workshops/en/ki-kompetenz/", "#ablauf", "step by step", "Workshop KI-Kompetenz (englisch)"]]) {
+for (const [pfad, ziel, re, name] of [["workshops/ki-kompetenz/", "#ablauf", "Schritt für Schritt", "Workshop KI-Kompetenz"], ["ueber-mich/", "#kontakt", "erreichen Sie Robin", "Über mich"], ["workshops/en/ki-kompetenz/", "#ablauf", "step by step", "Workshop KI-Kompetenz (englisch)"]]) {
   console.log("Unterseite " + name + ", Handy");
   const { p, ctx } = await auf(pfad);
   await zu(p, ziel, .3);
@@ -265,7 +265,7 @@ const EIGEN = [
   ["workshops/ki-kompetenz/", "Workshop KI-Kompetenz", [["zusammenarbeit", "unverbindliches Gespräch"], ["plan-b", "Ablauf hakt"], ["teile", "90 Minuten"], ["unterweisung", "Art. 4"], ["fuer-wen", "Vorkenntnisse"], ["inhalt", "Sieben Kapitel"],
     ["werkzeuge", "Beispieldaten"], ["leitung", "Robin James Lewis"], ["formate", "Zwei Formate"], ["nachweis", "keine amtliche"], ["recht", "Fragen zu"], ["newsletter-title", "Newsletter"]]],
   ["workshops/en/ki-kompetenz/", "Workshop KI-Kompetenz (englisch)", [["teile", "90 minutes"], ["nachweis", "not an official"], ["fuer-wen", "No prior knowledge"]]],
-  ["ueber-mich/", "Über mich", [["kenntnisse", "Software"], ["ehrenamt", "Verwaltungsgericht"]]],
+  ["ueber-mich/", "Über mich", [["kontakt", "erreichen Sie Robin"], ["newsletter-title", "Newsletter"]]],
   // „ueberblick“ (erster Abschnitt) fehlt hier bewusst: Am Handy ist schon „Partner“ an der Reihe, wenn der kleine Goch erscheint; oben begrüßt der große
   ["werkzeuge/", "Werkzeuge", [["workshops-hinweis", "Fällen aus Ihrem Alltag"], ["partner", "persönlich per E-Mail"]]],
   ["workshops/e-rechnung/", "Workshop E-Rechnung", [["newsletter-title", "Newsletter"]]],

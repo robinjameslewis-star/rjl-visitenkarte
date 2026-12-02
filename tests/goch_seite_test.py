@@ -206,7 +206,7 @@ async def main():
                     if await sichtbar('#goch-consent'): await klick('#goch-allow')
                     await pump(2.5)
                     ch = fake('/_chats')
-                    check(len(ch) == n0 + 1 and 'kannZeigen' not in ch[-1] and 'anlass' not in ch[-1] and ch[-1].get('lang') == lang and ch[-1].get('seite') == '/' + pfad and ch[-1]['messages'][-1]['content'] == soll[1][0], "eine Frage, eine Anfrage: ohne „Goch zeigt“, ohne Anlass, in der Sprache der Seite", {k: ch[-1].get(k) for k in ('lang', 'kannZeigen', 'anlass')} if ch else '')
+                    check(len(ch) == n0 + 1 and 'kannZeigen' not in ch[-1] and 'anlass' not in ch[-1] and ch[-1].get('wissen') == 'studio-v1' and ch[-1].get('lang') == lang and ch[-1].get('seite') == '/' + pfad and ch[-1]['messages'][-1]['content'] == soll[1][0], "eine Frage, eine Anfrage: ohne „Goch zeigt“, ohne Anlass, in der Sprache der Seite", {k: ch[-1].get(k) for k in ('lang', 'kannZeigen', 'anlass')} if ch else '')
                     check((await ev(bubbles))[-1].startswith('goch: ') and (await ev(frei))['drin'], "Goch antwortet im Blatt")
                     if pfad == 'workshops/':
                         await klick('#goch-mikro-einmal'); await klick('#goch-stimme-allow'); await pump(0.8)
@@ -267,7 +267,7 @@ async def main():
             gum0 = (await z())['gum']
             await goto(BASE + 'ueber-mich/' + q('&merken=1&t=w2')); check(await bereit(), "Seite 2: Goch ist da")
             da = await bis("[!document.getElementById('goch').hidden, " + bubbles + "]", lambda x: x[0], 6)
-            check(da[0] and da[1][1:] == vorher[1:] and da[1][0].startswith('goch: Hier stellt sich Robin vor'), "nach dem Seitenwechsel: Gespräch wieder offen, Verlauf da, Gruß der neuen Seite", [da[0], len(da[1])])
+            check(da[0] and da[1][1:] == vorher[1:] and da[1][0].startswith('goch: Robin James Lewis entwickelt Werkzeuge'), "nach dem Seitenwechsel: Gespräch wieder offen, Verlauf da, Gruß der neuen Seite", [da[0], len(da[1])])
             zz = await z(); stand = await ev("[document.getElementById('goch-mikro').dataset.zustand, document.getElementById('goch-mikro-knopf').textContent, document.getElementById('goch-stimme-consent').hidden]")
             check(zz['gum'] == 0 and zz['offen'] == 0 and await an('goch-mikro-an') == 'true' and stand == ['pause', 'Weiter zuhören', True], "Mikrofon bleibt zu: „Goch hört“ steht auf Pause, keine neue Einwilligung", [zz, stand])
             check(await an('goch-laut') == 'true', "„Goch spricht“ ist noch an")

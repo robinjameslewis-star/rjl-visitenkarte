@@ -1,8 +1,6 @@
-// Seitenwissen (Robin, 24.10.2026): Goch kennt alle Inhalte der Website. Prüft das Einlesen (Sitemap, Text aus <main>,
-// ohne Verborgenes, ohne Regel-Lexikon und englische Doppel, gleiche Absätze nur einmal, Grenzen), das Zwischenspeichern
-// (neu einlesen nur im Hintergrund, höchstens alle zehn Minuten ein Versuch) und den Einbau in Gochs Systemprompt und
-// seine Links. Gebündelter Worker, Sprachmodell abgefangen. Kein Netz.
-//   node tests/goch_seitenwissen_test.mjs
+// Öffentliches Studio-Wissen: ausschließlich Leistungsseiten einlesen. Geprüft werden Sitemap, Inhalt,
+// Grenzen und Cache sowie der wirkliche Modellkontext für Text und Stimme bei alten und neuen KV-Daten.
+// Worker mit abgefangenem Modell und Sprachausgabe, ohne Netz.   node tests/goch_seitenwissen_test.mjs
 import { execSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -14,16 +12,13 @@ let fails = 0;
 const check = (ok, label, info) => { console.log((ok ? "  ok   " : "  FEHLT ") + label + (info !== undefined ? " (" + info + ")" : "")); if (!ok) fails++; };
 const B = "https://robin.vision/";
 
+const angeboten = ["werkzeuge/", "werkzeuge/muster-tool/", "workshops/", "workshops/musterkurs/", "individuelle-loesung/"];
+const ausgeschlossen = ["", "ueber-mich/", "about/", "blog/", "blog/beispiel/", "werkzeuge/en/",
+  "workshops/en/", "workshops/en/musterkurs/", "individuelle-loesung/en/", "werkzeuge/muster-tool/en/",
+  "werkzeuge/muster-tool/regeln/muster/", "werkzeuge/muster-tool/?ansicht=alt", "workshops/#ablauf"];
 const sitemap = `<?xml version="1.0"?><urlset>
-<url><loc>${B}</loc><lastmod>2026-10-23</lastmod><xhtml:link rel="alternate" hreflang="de" href="${B}"/><xhtml:link rel="alternate" hreflang="en" href="${B}?lang=en"/></url>
-<url><loc>${B}workshops/</loc><lastmod>2026-10-20</lastmod><xhtml:link rel="alternate" hreflang="de" href="${B}workshops/"/><xhtml:link rel="alternate" hreflang="en" href="${B}workshops/en/"/></url>
-<url><loc>${B}workshops/en/</loc><xhtml:link rel="alternate" hreflang="de" href="${B}workshops/"/><xhtml:link rel="alternate" hreflang="en" href="${B}workshops/en/"/></url>
-<url><loc>${B}blog/alt/</loc><lastmod>2026-09-25</lastmod></url>
-<url><loc>${B}blog/neu/</loc><lastmod>2026-10-23</lastmod></url>
-<url><loc>${B}blog/neu-en/</loc><lastmod>2026-10-23</lastmod></url>
-<url><loc>${B}werkzeuge/e-rechnung-pruefen/regeln/br-de-15/</loc></url>
-<url><loc>https://fremd.example/</loc></url>
-</urlset>`;
+${[...angeboten, ...ausgeschlossen].map(pfad => `<url><loc>${B + pfad}</loc><lastmod>2026-12-01</lastmod>${pfad === "workshops/" || pfad === "workshops/en/" ? `<xhtml:link rel="alternate" hreflang="de" href="${B}workshops/"/><xhtml:link rel="alternate" hreflang="en" href="${B}workshops/en/"/>` : ""}</url>`).join("\n")}
+<url><loc>https://fremd.example/werkzeuge/</loc></url></urlset>`;
 const seite = (titel, main, lang = "de") => `<!doctype html><html lang="${lang}"><head><title>${titel}</title></head><body>
 <header><nav>Werkzeugkasten Impulse</nav></header><main>${main}
 <aside class="kasten"><p>Neue Impulse und Werkzeuge per E-Mail – einmal im Monat, abbestellbar mit einem Klick.</p></aside></main>
@@ -35,9 +30,10 @@ const SEITEN = {
     <span class="gs-kicker">Klardaten</span><span class="gs-titel">Echte Daten</span><p aria-hidden="true">♪</p>
     <ul><li>FiBu lite</li><li>Deklaration</li></ul><p>Preis: 0&nbsp;€ &amp; offline.</p>`),
   [B + "workshops/"]: seite("Workshops", "<h1>Workshops</h1><p>Unterweisung nach Art. 4 KI-Verordnung.</p>"),
-  [B + "blog/alt/"]: seite("Alter Impuls", "<h1>Alt</h1><p>Text alt.</p>"),
-  [B + "blog/neu/"]: seite("Neuer Impuls", "<h1>Neu</h1><p>Text neu.</p>"),
-  [B + "blog/neu-en/"]: seite("New thought", "<h1>New</h1><p>English text.</p>", "en"),
+  [B + "werkzeuge/"]: seite("Werkzeuge", "<h1>Werkzeuge</h1><p>Werkzeuge für den Musterablauf.</p>"),
+  [B + "werkzeuge/muster-tool/"]: seite("Musterwerkzeug", "<h1>Musterwerkzeug</h1><p>Der Testexport ist verfügbar.</p>"),
+  [B + "workshops/musterkurs/"]: seite("Musterkurs", "<h1>Musterkurs</h1><p>Gemeinsam einen Beispielablauf prüfen.</p>"),
+  [B + "individuelle-loesung/"]: seite("Individuelle Lösung", "<h1>Individuelle Lösung</h1><p>Eine Aufgabe beschreiben.</p>"),
 };
 const geholt = [];
 const holen = async u => { geholt.push(u); return SEITEN[u] ?? null; };
@@ -45,8 +41,7 @@ const holen = async u => { geholt.push(u); return SEITEN[u] ?? null; };
 console.log("1. Sitemap");
 const liste = sw.sitemapLesen(sitemap, B);
 check(liste.some(x => x.url === B + "workshops/" && x.en === B + "workshops/en/"), "deutsche Seite mit englischer Adresse");
-check(!liste.some(x => x.url === B + "workshops/en/"), "englische Fassung übersprungen");
-check(!liste.some(x => /regeln/.test(x.url)) && !liste.some(x => x.url.startsWith("https://fremd")), "kein Regel-Lexikon, keine fremden Adressen");
+check(liste.map(x => x.url).sort().join() === angeboten.map(pfad => B + pfad).sort().join(), "nur die freigegebenen deutschen Angebotspfade aus der Sitemap");
 
 console.log("2. Text einer Seite");
 const s = sw.seiteLesen(SEITEN[B]);
@@ -56,25 +51,25 @@ check(!/Gespräch schließen|verschachtelt|♪|geheim|Impressum|Werkzeugkasten I
 check(/Klardaten Echte Daten/.test(s.text), "nebeneinanderstehende Elemente durch Leerzeichen getrennt");
 check(/- FiBu lite\n- Deklaration/.test(s.text) && /Preis: 0 € & offline\./.test(s.text), "Listen und Zeichen", s.text.match(/Preis.*/)?.[0]);
 
-console.log("3. Alles einlesen");
+console.log("3. Angebote einlesen");
 const w = await sw.aufbauen(B, holen);
 const ids = w.seiten.map(x => x.id);
-check(ids.join() === "seite-start,seite-workshops,seite-blog-neu,seite-blog-alt", "Startseite zuerst, Impulse vom neuesten an, englisches Doppel weg", ids.join());
+check(ids.length === angeboten.length && ids.includes("seite-werkzeuge-muster-tool") && ids.includes("seite-individuelle-loesung"), "Angebotsübersichten und direkte Produktseiten eingelesen", ids.join());
 const kasten = w.seiten.filter(x => x.text.includes("Neue Impulse und Werkzeuge per E-Mail")).length;
 check(kasten === 1, "gleicher Absatz auf mehreren Seiten nur einmal", kasten);
-check(!geholt.some(u => /regeln/.test(u)), "Regel-Lexikon nicht abgerufen");
+check(geholt.length === 1 + angeboten.length && geholt.every(u => u === B + "sitemap.xml" || angeboten.some(pfad => B + pfad === u)), "die übrigen URLs werden gar nicht erst abgerufen");
 const p = sw.prompt(w);
 check(p.includes("# Inhalte der Website robin.vision") && p.includes("Link-Kennung seite-workshops") && p.includes("Unterweisung nach Art. 4"), "Abschnitt für den Systemprompt");
 const ls = sw.links(w, [{ urls: [B + "workshops/"] }]);
-check(!ls.some(l => l.id === "seite-workshops") && ls.some(l => l.id === "seite-blog-neu" && l.urls[0] === B + "blog/neu/"), "Links nur für Seiten, die links.md noch nicht führt");
-check(sw.stand(w).seiten.length === 4 && sw.stand(w).woerter > 10, "Stand für die Redaktion");
+check(!ls.some(l => l.id === "seite-workshops") && ls.some(l => l.id === "seite-werkzeuge-muster-tool" && l.urls[0] === B + "werkzeuge/muster-tool/"), "Links nur für Seiten, die links.md noch nicht führt");
+check(sw.stand(w).seiten.length === angeboten.length && sw.stand(w).woerter > 10, "Stand für die Redaktion");
 
 console.log("4. Grenzen");
-const viele = { [B + "sitemap.xml"]: `<urlset>${Array.from({ length: 30 }, (_, i) => `<url><loc>${B}s${i}/</loc></url>`).join("")}</urlset>` };
-for (let i = 0; i < 30; i++) viele[`${B}s${i}/`] = seite("S" + i, `<p>${("Satz " + i + " mit Inhalt. ").repeat(400)}</p>`);
+const viele = { [B + "sitemap.xml"]: `<urlset>${Array.from({ length: 30 }, (_, i) => `<url><loc>${B}werkzeuge/probe-${i}/</loc></url>`).join("")}</urlset>` };
+for (let i = 0; i < 30; i++) viele[`${B}werkzeuge/probe-${i}/`] = seite("S" + i, `<p>${("Satz " + i + " mit Inhalt. ").repeat(400)}</p>`);
 const gross = await sw.aufbauen(B, async u => viele[u] ?? null);
 const zeichen = gross.seiten.reduce((n, x) => n + x.text.length, 0);
-check(gross.seiten.every(x => x.text.length <= sw.GRENZEN.zeichenSeite) && zeichen <= sw.GRENZEN.zeichen, "je Seite und insgesamt begrenzt", zeichen);
+check(gross.seiten.length > 1 && zeichen > 0 && gross.seiten.every(x => x.text.length <= sw.GRENZEN.zeichenSeite) && zeichen <= sw.GRENZEN.zeichen, "je Seite und insgesamt begrenzt", zeichen);
 
 console.log("5. Zwischenspeicher");
 const kv = () => { const m = new Map(); return { get: async k => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, delete: async k => { m.delete(k); }, map: m }; };
@@ -83,14 +78,14 @@ const ctx = { waitUntil: q => warten.push(q) };
 const e1 = { USAGE: kv(), SITE_URL: B };
 check(await sw.laden(e1, ctx, holen) === null && warten.length === 1, "ohne Stand: Antwort sofort, Einlesen im Hintergrund");
 await Promise.all(warten);
-const gespeichert = JSON.parse(e1.USAGE.map.get("content:seiten"));
-check(gespeichert.seiten.length === 4, "im KV gespeichert");
+const gespeichert = JSON.parse(e1.USAGE.map.get("content:studio-v1:seiten"));
+check(gespeichert.seiten.length === angeboten.length, "im KV gespeichert");
 warten.length = 0;
-check((await sw.laden(e1, ctx, holen)).seiten.length === 4 && warten.length === 0, "frischer Stand: kein neues Einlesen");
-e1.USAGE.map.set("content:seiten", JSON.stringify({ ...gespeichert, stand: "2026-01-01T00:00:00Z" }));
+check((await sw.laden(e1, ctx, holen)).seiten.length === angeboten.length && warten.length === 0, "frischer Stand: kein neues Einlesen");
+e1.USAGE.map.set("content:studio-v1:seiten", JSON.stringify({ ...gespeichert, stand: "2026-01-01T00:00:00Z" }));
 await sw.laden(e1, ctx, holen);
 check(warten.length === 0, "veralteter Stand, aber Versuch vor weniger als zehn Minuten: kein zweiter Versuch");
-e1.USAGE.map.set("content:seiten-versuch", String(Date.now() - 11 * 60_000));
+e1.USAGE.map.set("content:studio-v1:seiten-versuch", String(Date.now() - 11 * 60_000));
 await sw.laden(e1, ctx, holen);
 check(warten.length === 1, "nach zehn Minuten neuer Versuch");
 check(await sw.laden({}, ctx, holen) === null, "ohne KV: kein Seitenwissen, kein Fehler");
@@ -103,10 +98,14 @@ const out = mkdtempSync(join(tmpdir(), "rjl-goch-seitenwissen-"));
 execSync(`npx wrangler deploy --dry-run --outdir "${out}"`, { cwd: join(root, "worker"), stdio: "pipe" });
 writeFileSync(join(out, "test.mjs"), readFileSync(join(out, "index.js"), "utf8").replace(/import (\w+) from "\.\/([^"]+\.md)";/g,
   (_, name, file) => `const ${name} = ${JSON.stringify(readFileSync(join(out, file), "utf8"))};`));
-const prompts = [];
-let modell = { reply: "Dazu gibt es einen Impuls.", action: null, message: null, link: "seite-blog-neu", link2: null, zeigen: null };
+const prompts = [], tts = [];
+const modell = { reply: "Das Musterwerkzeug erstellt den Testexport.", action: null, message: null, link: "seite-werkzeuge-muster-tool", link2: null, zeigen: null };
 globalThis.fetch = async (url, init) => {
   const u = String(url);
+  if (u.startsWith("https://api.elevenlabs.io/")) {
+    tts.push(JSON.parse(init.body));
+    return new Response(new Uint8Array([0x49, 0x44, 0x33]), { headers: { "content-type": "audio/mpeg" } });
+  }
   if (u.startsWith("https://api.anthropic.com")) {
     prompts.push(JSON.parse(init.body));
     return new Response(JSON.stringify({ id: "msg_test", type: "message", role: "assistant", model: "claude-opus-5-5",
@@ -117,21 +116,56 @@ globalThis.fetch = async (url, init) => {
   return new Response("offline", { status: 503 });
 };
 const worker = (await import(pathToFileURL(join(out, "test.mjs")).href)).default;
-const e2 = { USAGE: kv(), ANTHROPIC_API_KEY: "test", ALLOWED_ORIGINS: "https://robin.vision", SITE_URL: B };
-await e2.USAGE.put("content:seiten", JSON.stringify(w));
-const r = await (await worker.fetch(new Request("https://goch.robin.vision/chat", { method: "POST",
-  headers: { "content-type": "application/json", Origin: "https://robin.vision", "CF-Connecting-IP": "9.9.9.1" },
-  body: JSON.stringify({ lang: "de", messages: [{ role: "user", content: "Gibt es etwas Neues?" }] }) }), e2, { waitUntil: () => {} })).json();
-const system = prompts.at(-1)?.system?.[0]?.text || "";
-check(system.includes("# Inhalte der Website robin.vision") && system.includes("Text neu.") && system.indexOf("# Inhalte der Website") > system.indexOf("# Woran Robin gerade arbeitet"), "Seitenwissen im Systemprompt, nach „Woran Robin gerade arbeitet“");
-check(/- seite-blog-neu \(„Neuer Impuls“\)/.test(system), "Impuls als Link angeboten");
-check(r.link && r.link.url === B + "blog/neu/" && r.link.label === "Neuer Impuls", "Link auf den Impuls in der Antwort", JSON.stringify(r.link));
-
-console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nSeitenwissen in Ordnung.");
+const e2 = { USAGE: kv(), ANTHROPIC_API_KEY: "test", ELEVENLABS_API_KEY: "test", ALLOWED_ORIGINS: B.slice(0, -1), SITE_URL: B };
+const alt = "ALT_KONTEXT_TEST";
+const frischerStand = new Date().toISOString();
+await e2.USAGE.put("settings:goch", JSON.stringify({ sprache: { stimme: true, voiceId: "Teststimme123456", ttsModell: "eleven_flash_v2_5" } }));
+await e2.USAGE.put("content:profile", (alt + "_PROFIL ").repeat(40));
+await e2.USAGE.put("content:aktuell", alt + "_AKTUELL");
+await e2.USAGE.put("content:links", `| alter-verweis | ${alt}_LINK | Muster | Example | https://example.org/ |`);
+const alteSeite = { id: "seite-ueber-mich", url: B + "ueber-mich/", en: B + "about/", titel: alt + "_TITEL", text: alt + "_TEXT" };
+await e2.USAGE.put("content:seiten", JSON.stringify({ stand: frischerStand, seiten: [alteSeite] }));
+await e2.USAGE.put("content:checked", String(Date.now()));
+const fragen = { de: "Welches Werkzeug kann einen Testexport vorbereiten?", en: "Which tool can prepare a test export?" };
+for (const stand of ["Altbestand", "Studio"]) {
+  if (stand === "Studio") {
+    await e2.USAGE.put("content:studio-v1:seiten", JSON.stringify({ ...w, seiten: [...w.seiten, alteSeite] }));
+    await e2.USAGE.put("content:studio-v1:profile", "# goch-studio-v1\n" + "Studio-Testprofil mit freigegebenem Angebot. ".repeat(15));
+    await e2.USAGE.put("content:studio-v1:aktuell", "# goch-studio-v1\nSTUDIO_TESTANGEBOT");
+  }
+  for (const lang of ["de", "en"]) {
+    for (const stimme of [false, true]) {
+      const anfragen = prompts.length, vertonungen = tts.length;
+      const body = { lang, seite: lang === "en" ? "/about/" : "/ueber-mich/", messages: [{ role: "user", content: fragen[lang] }] };
+      const aktuell = stand === "Studio";
+      if (aktuell) body.wissen = "studio-v1";
+      body.messages.unshift({ role: "user", content: "Vorherige Musterfrage" }, { role: "assistant", content: aktuell ? "STUDIO_VERLAUF" : alt + "_VERLAUF" });
+      if (stimme) body.stimme = { erste: false };
+      const r = await worker.fetch(new Request(B + "chat", { method: "POST",
+        headers: { "content-type": "application/json", Origin: B.slice(0, -1), "CF-Connecting-IP": "192.0.2.1" },
+        body: JSON.stringify(body) }), e2, ctx);
+      const antworten = (await r.text()).trim().split("\n").map(zeile => JSON.parse(zeile));
+      await Promise.all(warten);
+      const anfrage = prompts.at(-1), system = (anfrage?.system ?? []).map(block => block.text).join("\n");
+      const fall = `${stand}, ${lang}, ${stimme ? "Stimme" : "Text"}`;
+      check(r.ok && prompts.length === anfragen + 1 && anfrage.messages.at(-1).content === fragen[lang], fall + ": fachliche Frage geht ans Modell");
+      check(anfrage?.messages?.length === (aktuell ? 3 : 1) && (!aktuell || anfrage.messages[1].content === "STUDIO_VERLAUF"), fall + ": nur der aktuelle Gesprächsstand wird übernommen");
+      check(system.includes("# Angebote von robin.vision") && !JSON.stringify(anfrage).includes(alt), fall + ": Studiokontext, keine alten KV-Inhalte in Prompt oder Schema");
+      check(antworten[0].reply === modell.reply && !JSON.stringify(antworten).includes(alt), fall + ": erwartete Antwort");
+      if (stand === "Studio") {
+        check(system.includes("STUDIO_TESTANGEBOT") && system.includes("Studio-Testprofil") && system.includes("Der Testexport ist verfügbar.")
+          && system.indexOf("# Inhalte der Website") > system.indexOf("# Angebote von robin.vision"), fall + ": freigegebene Redaktionstexte und Angebotsseite angekommen");
+        check(antworten[0].link?.url === B + "werkzeuge/muster-tool/" && antworten[0].link?.label === "Musterwerkzeug", fall + ": Verweis aus der Angebotsseite");
+      }
+      check(stimme ? tts.length === vertonungen + 1 && tts.at(-1).text === modell.reply && antworten[1]?.stimme?.daten
+        : tts.length === vertonungen, fall + ": Vertonung nur im Sprachmodus und nur für den Antworttext");
+    }
+  }
+}
 
 // Goch kennt die Seite (Schritt 5): nur Seiten, die der Worker selbst eingelesen hat, kommen in den Prompt – nie der gesendete Text
 {
-  const w = { stand: "2026-11-11T00:00:00Z", seiten: [{ id: "seite-workshops", titel: "Workshops", url: B + "workshops/", en: B + "workshops/en/", text: "x" }, { id: "seite-neu", titel: "Neu", url: B + "blog/neu/", text: "y" }] };
+  const w = { stand: "2026-11-11T00:00:00Z", seiten: [{ id: "seite-workshops", titel: "Workshops", url: B + "workshops/", en: B + "workshops/en/", text: "x" }] };
   check(/Seite „Workshops“ geöffnet \(Link-Kennung seite-workshops\)/.test(sw.jetzt(w, "/workshops/")), "bekannte Seite: Titel und Kennung im Prompt");
   check(/„Workshops“/.test(sw.jetzt(w, "/workshops/en/")) && /„Workshops“/.test(sw.jetzt(w, "/workshops/index.html")), "englische Fassung und index.html zählen als dieselbe Seite");
   check(sw.jetzt(w, "/") === "" && sw.jetzt(w, "/gibt-es-nicht/") === "" && sw.jetzt(w, "") === "" && sw.jetzt(w, 7) === "" && sw.jetzt(null, "/workshops/") === "", "Startseite, unbekannte Pfade und Unsinn: nichts");
@@ -139,4 +173,5 @@ console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nSeitenwissen 
   check(!/Ignoriere/.test(boese), "gesendeter Text gelangt nie in den Prompt");
   check(sw.jetzt(w, "/" + "a".repeat(300)) === "", "überlange Pfade: nichts");
 }
+console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nSeitenwissen in Ordnung.");
 process.exit(fails ? 1 : 0);

@@ -42,10 +42,10 @@ export function kopf(lang, up, { aktiv = null, andere = "", andereText = "" } = 
 // Goch im Kopf der Unterseiten („Ein Tal“, Schritt 4, 11.11.2026): ein Himmelsstreifen mit festem Platz unter dem Seitenkopf,
 // damit nichts springt, wenn goch-seite.js nach dem Laden Goch auf seinen Ast setzt. Ist Goch ausgeschaltet, bleibt der
 // Streifen leer. Schalter, Blatt und Stile holt goch-seite.js aus der Startseite – hier steht nur der Platz.
-export const GOCH_SKRIPT = "goch-seite.js?v=20261202b";
+export const GOCH_SKRIPT = "goch-seite.js?v=20261202-studio";
 // Goch kennt die Seite (Schritt 5): Gruß und Einstiegsfragen je Seitenart, in der Sprache der Seite. Der Gruß steht als kleine
 // Blase neben Goch und als erster Satz im Gespräch; er kommt aus der Seite, nicht vom Worker. Die Fragen ersetzen die der
-// Startseite. Alles lässt sich aus den Inhalten der Seite beantworten (Seitenwissen); keine Preise, keine Zusagen.
+// Startseite. Auf Profil- und Blogseiten führt Goch zu Studio und Produkten.
 export const GOCH_SEITEN = {
   de: {
     workshops: ["Willkommen bei den Workshops. Fragen Sie mich, welcher zu Ihnen passt.", ["Welcher Workshop passt zu uns?", "Was ist der Workshop E-Rechnung?", "Wie frage ich einen Workshop an?"]],
@@ -53,9 +53,9 @@ export const GOCH_SEITEN = {
     erechnung: ["Hier geht es um den Workshop E-Rechnung. Fragen Sie mich, was Sie wissen möchten.", ["Was lerne ich im Workshop?", "Wie lange dauert er?", "Wie buche ich den Workshop?"]],
     werkzeuge: ["Hier finden Sie die Werkzeuge. Fragen Sie mich, welches zu Ihnen passt.", ["Welches Werkzeug passt zu mir?", "Was ist SmartFormular?", "Wie probiere ich ein Werkzeug aus?"]],
     loesung: ["Hier geht es um Ihre eigene Lösung. Fragen Sie mich, wie das abläuft.", ["Was ist eine individuelle Lösung?", "Wie läuft das ab?", "Wie beschreibe ich mein Problem?"]],
-    robin: ["Hier stellt sich Robin vor. Fragen Sie mich etwas über ihn.", ["Wer ist Robin?", "Woran arbeitet Robin gerade?", "Ich möchte Robin etwas ausrichten."]],
-    impulse: ["Hier stehen Robins Impulse. Fragen Sie mich, worum es geht.", ["Worum geht es in den Impulsen?", "Was gibt's Neues?", "Wie bekomme ich die Impulse per E-Mail?"]],
-    impuls: ["Fragen Sie mich etwas zu diesem Impuls.", ["Worum geht es in diesem Impuls?", "Was gibt's Neues?", "Ich möchte Robin etwas ausrichten."]],
+    robin: ["Robin James Lewis entwickelt Werkzeuge für Rechnungswesen und Verwaltung. Fragen Sie mich gern nach dem Studio.", ["Was macht das Studio?", "Welche Werkzeuge bietet robin.vision an?", "Wie frage ich eine individuelle Lösung an?"]],
+    impulse: ["Sie können die Impulse per E-Mail lesen. Ich helfe Ihnen beim Newsletter oder bei Fragen zu unseren Werkzeugen.", ["Wie bekomme ich den Newsletter?", "Was kann ich mit SmartFormular machen?", "Welche Workshops gibt es?"]],
+    impuls: ["Sie möchten weitere Impulse erhalten? Ich zeige Ihnen den Newsletter und die Werkzeuge des Studios.", ["Wie bekomme ich den Newsletter?", "Welche Werkzeuge bietet robin.vision an?", "Wie frage ich einen Workshop an?"]],
   },
   en: {
     workshops: ["Welcome to the workshops. Ask me which one suits you.", ["Which workshop suits us?", "What is the e-invoicing workshop?", "How do I request a workshop?"]],
@@ -63,9 +63,9 @@ export const GOCH_SEITEN = {
     erechnung: ["This page is about the e-invoicing workshop. Ask me anything you'd like to know.", ["What will I learn?", "How long does it take?", "How do I book the workshop?"]],
     werkzeuge: ["Here you'll find the tools. Ask me which one suits you.", ["Which tool suits me?", "What is SmartFormular?", "How do I try a tool?"]],
     loesung: ["This page is about a solution built for you. Ask me how it works.", ["What is a custom solution?", "How does it work?", "How do I describe my problem?"]],
-    robin: ["This is where Robin introduces himself. Ask me something about him.", ["Who is Robin?", "What is Robin working on?", "I'd like to leave Robin a message."]],
-    impulse: ["Here are Robin's articles. Ask me what they're about.", ["What are the articles about?", "What's new?", "How do I get the articles by email?"]],
-    impuls: ["Ask me something about this article.", ["What is this article about?", "What's new?", "I'd like to leave Robin a message."]],
+    robin: ["Robin James Lewis develops tools for accounting and administration. You can ask me about the studio.", ["What does the studio do?", "Which tools does robin.vision offer?", "How do I request a custom solution?"]],
+    impulse: ["You can read the articles by email. I can help you with the newsletter or questions about our tools.", ["How do I get the newsletter?", "What can I do with SmartFormular?", "Which workshops are available?"]],
+    impuls: ["Want to receive more articles? I can show you the newsletter and the studio’s tools.", ["How do I get the newsletter?", "Which tools does robin.vision offer?", "How do I request a workshop?"]],
   },
 };
 const attr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

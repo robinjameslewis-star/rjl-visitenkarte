@@ -74,7 +74,7 @@ console.log("\nSitemap und Goch");
 const sitemap = lesen("sitemap.xml");
 check(UEBER_MICH.every(s => sitemap.includes(`<loc>${ueberMichUrl(s.lang)}</loc>`) && sitemap.includes(`hreflang="${s.lang}" href="${ueberMichUrl(s.lang)}"`)), "sitemap.xml nennt beide Fassungen mit hreflang");
 const links = lesen("worker/links.md");
-check(links.includes(`| linkedin |`) && links.includes(`| ${LINKEDIN} |`), "links.md: LinkedIn-Adresse wie auf der Seite");
+check(!links.includes(LINKEDIN), "Goch verweist zum beruflichen Hintergrund auf die Studioseite");
 check(/\| ueber-mich \|[^\n]*\| https:\/\/robin\.vision\/ueber-mich\/ https:\/\/robin\.vision\/about\/ \|/.test(links), "links.md: Seite „Über mich“ in beiden Sprachen");
 check(/Seite „Über mich“/.test(lesen("worker/profile.md")), "Gochs Profil kennt die Seite");
 

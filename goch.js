@@ -1,4 +1,4 @@
-// Goch, das Rotkehlchen von Robin: Sprechblase am Ast.
+// Goch, das Rotkehlchen von robin.vision: Sprechblase am Ast.
 // Ohne Endpunkt (data-chat-endpoint leer, kein ?goch=) bleibt die Seite wie vor Goch:
 // ein Klick auf den Vogel wiederholt den Anflug. Mit Endpunkt öffnet der Klick das Gespräch.
 (() => {
@@ -87,11 +87,12 @@
   // letzten 24 Einträge, die Sprache und ob das Gespräch offen war. Der Deckel je Gespräch (Worker, MAX_TURNS) zählt die
   // Antworten im gesendeten Verlauf und gilt damit über alle Seiten. Ohne Einwilligung ins Gespräch wird nichts gemerkt.
   const merkKey = 'rjl-goch-verlauf';
+  const verlaufVersion = 2; // Ältere Unterhaltungen stammen aus Gochs früherer Rolle.
   const vergessen = () => { try { sessionStorage.removeItem(merkKey); } catch (_) {} };
   function merken() {
     try {
       if (!choice || !choice.allowed || !history.length) { sessionStorage.removeItem(merkKey); return; }
-      sessionStorage.setItem(merkKey, JSON.stringify({ v: 1, lang: language.current, offen: !panel.hidden, verlauf: history.slice(-24) }));
+      sessionStorage.setItem(merkKey, JSON.stringify({ v: verlaufVersion, lang: language.current, offen: !panel.hidden, verlauf: history.slice(-24) }));
     } catch (_) { /* ohne Speicher beginnt das Gespräch auf der nächsten Seite neu */ }
   }
 
@@ -265,7 +266,7 @@
       const r = await fetch(endpoint, {
         method: 'POST', headers: { 'content-type': 'application/json' },
         // Unterseiten nennen ihren Pfad, damit Goch weiß, wo der Besucher ist (der Worker nimmt nur Seiten, die er selbst kennt)
-        body: JSON.stringify({ lang: language.current, messages: history.slice(-24), ...(unterseite ? { seite: location.pathname } : {}), ...zusatz(opts), strom: true })
+        body: JSON.stringify({ wissen: 'studio-v1', lang: language.current, messages: history.slice(-24), ...(unterseite ? { seite: location.pathname } : {}), ...zusatz(opts), strom: true })
       });
       if (r.status === 503) { switchOff(); return; } // in der Redaktion ausgeschaltet: Vogel fliegt wieder statt zu sprechen
       if (!r.ok) throw new Error(String(r.status));
@@ -321,7 +322,7 @@
     let data = null;
     try {
       const r = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lang: language.current, messages: history.slice(-24), anlass, ...zusatz({}) }) });
+        body: JSON.stringify({ wissen: 'studio-v1', lang: language.current, messages: history.slice(-24), anlass, ...zusatz({}) }) });
       if (r.ok) data = /ndjson/.test(r.headers.get('content-type') || '') ? await ersteZeile(r) : await r.json();
     } catch (_) { data = null; }
     busy = false; setAvailability();
@@ -373,7 +374,7 @@
     let m = null;
     try { m = JSON.parse(sessionStorage.getItem(merkKey)); } catch (_) {}
     if (!m) return;
-    if (m.v !== 1 || !Array.isArray(m.verlauf) || !choice || !choice.allowed || m.lang !== language.current) { vergessen(); return; }
+    if (m.v !== verlaufVersion || !Array.isArray(m.verlauf) || !choice || !choice.allowed || m.lang !== language.current) { vergessen(); return; }
     const gut = m.verlauf.filter(e => e && (e.role === 'user' || e.role === 'assistant') && typeof e.content === 'string' && e.content.length <= 4000).slice(-24);
     if (!gut.length) { vergessen(); return; }
     opened = true;

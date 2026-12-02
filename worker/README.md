@@ -137,14 +137,13 @@ ein Passkey eingerichtet ist. Passkeys verwaltet der Abschnitt „Sicherheit“ 
 
 Danach gilt wieder der E-Mail-Code; die alten Passkeys sind verwaist und werden beim nächsten
 Einrichten nicht mehr angeboten. Passkeys hängen an der Adresse (rpId) – bei einem Umzug auf eine
-eigene Domain neu einrichten. Backend der Website („Redaktion“). Robin pflegt dort „Woran Robin
-gerade arbeitet“ (Deutsch/Englisch, Stand) und die Links, sieht Antworten je Tag, die
+eigene Domain neu einrichten. Backend der Website („Redaktion“). Robin pflegt dort „Angebote von robin.vision“ (Deutsch/Englisch, Stand) und die Links, sieht Antworten je Tag, die
 unbeantworteten Fragen (Häkchen = erledigt) und den Guthaben-Alarm.
 
 **Speicher ist das Repository.** Jede Veröffentlichung ist ein Commit auf `main`
 (`worker/aktuell.md`, `worker/links.md`), „Vorige Fassung“ schreibt den Stand des vorletzten
 Commits als neuen Commit, „Verlauf“ öffnet die Historie auf GitHub. Der Worker hält im KV eine
-Kopie (`content:aktuell`, `content:links`) und gleicht sie alle fünf Minuten mit der Rohfassung auf
+Kopie (`content:studio-v1:aktuell`, `content:studio-v1:links`) und gleicht sie alle fünf Minuten mit der Rohfassung auf
 GitHub ab – Änderungen außerhalb des Dashboards kommen so auch an; nach dem Dashboard sofort.
 Nötig: Geheimnis `GITHUB_TOKEN` (fein abgestuft, nur dieses Repository, Contents: Read and write;
 läuft nach höchstens einem Jahr ab – dann erneuern) und die Variablen `GITHUB_REPO`, `GITHUB_BRANCH`.
@@ -157,14 +156,13 @@ Weitere Inhaltsarten (Blogbeiträge, Textstellen der Seite) kommen als Eintrag i
 
 **Gochs Profil in der Redaktion (seit 21.09.2026).** `profile.md` ist der dritte Eintrag in `CONTENT`: Abschnitt
 „Goch – Profil“ mit dem ganzen Text, Wortzahl (≈ Tokens), Veröffentlichen (Commit auf `worker/profile.md` + KV-Kopie
-`content:profile`), „Vorige Fassung“, „Verlauf“. Der Worker nimmt das Profil wie Aktuell und Links aus dem KV
+`content:studio-v1:profile`), „Vorige Fassung“, „Verlauf“. Der Worker nimmt das Profil wie Aktuell und Links aus dem KV
 (Abgleich mit GitHub alle fünf Minuten); die mitgelieferte Datei ist nur noch Rückfall – auch dann, wenn die
 KV-Kopie leer oder kürzer als 500 Zeichen wäre (ein kaputtes Profil darf Goch nicht stumm machen). Prüfung beim
 Speichern: mindestens 300 Wörter, höchstens 60.000 Zeichen, „Goch“ muss vorkommen, keine Telefon- oder
-Kontonummern (die E-Mail-Adresse steht drin, Goch nennt sie auf Frage). Robins Regel bleibt: Alles im Profil darf
-öffentlich sein – keine Namen aus der Familie, keine Adresse, nichts zu Finanzen, Gesundheit, Mandanten.
-Die Links stehen im Prompt jetzt mit Titel (`- song2 („Steve Miller Band – Fly Like An Eagle“): NUR wenn …`),
-damit Goch etwa sein Lieblingslied beim Namen nennen kann; das Profil verweist dafür auf die Links.
+Kontonummern (die E-Mail-Adresse steht drin, Goch nennt sie auf Frage). Gochs Quellen enthalten die Angebote des Studios und einen kurzen beruflichen Hintergrund aus „Über mich“.
+Die Redaktion und der GitHub-Abgleich verwenden nur Quellen mit der ersten Zeile `# goch-studio-v1`.
+Damit kann auch „Vorige Fassung“ keine Version aus der früheren persönlichen Rolle reaktivieren.
 
 **Landschaften** (`site`- und `landschaften`-API in `src/admin.js`, Logik in `src/landscapes.js`): Schalter, Wahl
 des Satzes, Bestand, Editor. „Veröffentlichen“ = Commit auf `index.html`: `applyLandscape(html, wish, satz)` setzt

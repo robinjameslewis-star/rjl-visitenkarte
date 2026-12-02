@@ -46,26 +46,24 @@ console.log("Wissen und Links");
   modell = { reply: "Robin hat einen Buchungsstapel-Generator gebaut.", action: null, message: null, link: "buchungsstapel-generator" };
   let r = await chat(env(), "de", [{ role: "user", content: "Was für Werkzeuge hat Robin?" }]);
   const system = prompts.at(-1)?.system?.[0]?.text || "";
-  check(/## Robins Angebote: Werkzeuge und Workshops \(ab 2027\), Newsletter/.test(system) && /SmartFormular Buchhaltung Start/.test(system) && /Booking Batch Generator/.test(system), "Profil kennt SmartFormular, FiBu lite und Newsletter");
+  check(["Angebote von robin.vision", "SmartFormular", "Buchhaltung Start", "Webhain", "Newsletter"].every(w => system.includes(w)), "Profil erklärt Studiorolle, eigene Produkte und Newsletter");
   check(/- werkzeuge \(/.test(system) && /- buchungsstapel-generator \(/.test(system) && /- newsletter \(/.test(system), "Links im Prompt");
   check(/"newsletter"/.test(system) && /"feedback"/.test(system), "Antwortformat kennt newsletter und feedback");
-  check(r.link && r.link.url === "https://smartformular.ai/buchhaltung-start/" && r.link.label === "SmartFormular Buchhaltung Start (auf smartformular.ai)", "Link auf Deutsch");
+  check(r.link && r.link.url === "https://smartformular.ai/buchhaltung-start/" && r.link.label === "Buchhaltung Start ausprobieren", "Link auf Deutsch");
   r = await chat(env(), "en", [{ role: "user", content: "What tools does Robin offer?" }]);
-  check(r.link && r.link.url === "https://smartformular.ai/en/bookkeeping-start/" && r.link.label === "SmartFormular Bookkeeping Start (on smartformular.ai)", "Link auf Englisch");
+  check(r.link && r.link.url === "https://smartformular.ai/en/bookkeeping-start/" && r.link.label === "Try Bookkeeping Start", "Link auf Englisch");
   modell = { reply: "Hier sind alle Werkzeuge.", action: null, message: null, link: "werkzeuge" };
   r = await chat(env(), "en", [{ role: "user", content: "Show me the tools" }]);
   check(r.link && r.link.url === "https://robin.vision/werkzeuge/en/", "Übersicht auf Englisch");
   modell = { reply: "SmartFormular hat eine eigene Seite.", action: null, message: null, link: "smartformular" };
   r = await chat(env(), "de", [{ role: "user", content: "Was ist SmartFormular?" }]);
-  check(r.link && r.link.url === "https://robin.vision/werkzeuge/smartformular/" && r.link.label === "SmartFormular" && /Link „smartformular“/.test(prompts.at(-1)?.system?.[0]?.text || ""), "Produktseite SmartFormular unter den Werkzeugen");
+  check(r.link && r.link.url === "https://robin.vision/werkzeuge/smartformular/" && r.link.label === "SmartFormular im Überblick" && /smartformular \(„SmartFormular im Überblick“/.test(prompts.at(-1)?.system?.[0]?.text || ""), "Produktseite SmartFormular unter den Werkzeugen");
   modell = { reply: "Dafür gibt es ein kurzes Formular.", action: null, message: null, link: "partner" };
   r = await chat(env(), "en", [{ role: "user", content: "I sell accounting software. Can you present it?" }]);
   check(r.link && r.link.url === "https://robin.vision/werkzeuge/en/#partner" && r.link.label === "Suggest your software", "Software vorschlagen auf Englisch");
   const sys2 = prompts.at(-1)?.system?.[0]?.text || "";
-  check(/Für Anbieter \*\*„Software vorschlagen“\*\*, wenn jemand erzählt, dass er Software oder KI-Lösungen entwickelt/.test(sys2) && /Auftritten auf Fachmessen und Netzwerkveranstaltungen/.test(sys2)
-    && /für einen Softwarevorschlag nach Unternehmen\s+und Produkt oder Website – in einer Frage/.test(sys2) && /\*\*Werkzeuge und vorgeschlagene Software\.\*\*/.test(sys2) && /- partner \(„Software vorschlagen“\): wenn jemand erzählt, dass er Software/.test(sys2), "Profil: „Software vorschlagen“ aktiv anbieten, Zusagen und Draht für Anbieter (Robin, 18.10.2026; Wortlaut 17.11.2026)");
-  // Robin, 04.11.2026 (Commit d00aadf): Im Workshop entsteht für einen Pain Point ein Plan-B-Tool; ersetzt die Regel vom 18.10.2026.
-  check(/baut Robin mit dem Team sofort ein \*\*Plan-B-Tool\*\*/.test(sys2) && /doppeltem Boden/.test(sys2) && !/Dass die Teilnehmenden im\s+Workshop selbst ein Werkzeug bauen, sagst du nicht/.test(sys2), "Profil: Plan-B-Tool im Workshop (Robin, 04.11.2026)");
+  check(/Software vorschlagen/.test(sys2) && /Nach eigenem Test/.test(sys2) && /Fachmessen/.test(sys2) && /garantiert weder Veröffentlichung noch Empfehlung/.test(sys2), "Softwarevorschlag: Einreichung, Prüfung und mögliche Vorstellung");
+  check(/baut Robin mit dem Team für einen konkreten Engpass ein Plan-B-Tool/.test(sys2), "Workshop: gemeinsam ein Werkzeug für den Ausfall bauen");
 }
 
 console.log("Was gibt's Neues?");
@@ -73,9 +71,9 @@ console.log("Was gibt's Neues?");
   modell = { reply: "Neu ist der Buchungsstapel-Generator; jeden Freitag erscheint ein Impuls.", action: null, message: null, link: "buchungsstapel-generator", link2: "impulse" };
   let r = await chat(env(), "de", [{ role: "user", content: "Was gibt's Neues?" }]);
   check(/„Was gibt's Neues\?“/.test(prompts.at(-1)?.system?.[0]?.text || "") && /- impulse \(/.test(prompts.at(-1).system[0].text), "Profil und Links kennen die Frage und die Impulse");
-  check(r.link?.url === "https://smartformular.ai/buchhaltung-start/" && r.link2?.url === "https://robin.vision/blog/" && r.link2.label === "Impulse", "zwei Links auf Deutsch");
+  check(r.link?.url === "https://smartformular.ai/buchhaltung-start/" && r.link2?.url === "https://robin.vision/blog/" && r.link2.label === "Impulse lesen", "zwei Links auf Deutsch");
   r = await chat(env(), "en", [{ role: "user", content: "What's new?" }]);
-  check(r.link?.url === "https://smartformular.ai/en/bookkeeping-start/" && r.link2?.url === "https://robin.vision/blog/en/" && r.link2.label === "Food for Thought", "zwei Links auf Englisch");
+  check(r.link?.url === "https://smartformular.ai/en/bookkeeping-start/" && r.link2?.url === "https://robin.vision/blog/en/" && r.link2.label === "Read Food for Thought", "zwei Links auf Englisch");
   modell = { reply: "Nur ein Link.", action: null, message: null, link: null, link2: "impulse" };
   r = await chat(env(), "de", [{ role: "user", content: "Was gibt's Neues?" }]);
   check(r.link === null && r.link2 === null, "zweiter Link nie ohne ersten");

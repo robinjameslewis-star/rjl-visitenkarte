@@ -6,7 +6,7 @@ bleiben auf dem Gerät – nie im Repository. Erneut ausführen, wenn sich Wisse
 
 Aufruf auf dem Gerät:
     python3 offline_antworten.py fragen.json /var/lib/goch-kiosk/offline/goch [--figur goch] [--dienst http://localhost:8080]
-fragen.json: {"fragen": [{"de": "Wer ist Robin?", "en": "Who is Robin?"}, …]} – Vorlage: kiosk/offline-fragen.beispiel.json"""
+fragen.json: {"fragen": [{"de": "Was bietet Webhain an?", "en": "What does Webhain offer?"}, …]} – Vorlage: kiosk/offline-fragen.beispiel.json"""
 import argparse, base64, hashlib, json, os, sys, urllib.request
 
 
@@ -28,6 +28,8 @@ def main():
     a = p.parse_args()
     with open(a.fragen, encoding='utf-8') as f:
         fragen = json.load(f)['fragen']
+    if a.figur == 'goch':
+        a.ziel = os.path.join(a.ziel, 'studio-v1')
     os.makedirs(a.ziel, exist_ok=True)
     antworten = []
     for frage in fragen:

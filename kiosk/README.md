@@ -37,7 +37,8 @@ Stimme, Pegel) und `figur.js` (Figurenpaket). Der Dienst liefert nur diese Datei
    (`zwitschern.pause_s`), in Ruhe und Pausen schaut sie ab und zu kurz zur Seite und blinzelt (Pose `blinzelnd`); beim
    Sprechen bewegt sie sich mit der Stimme (um die Füße gedreht, der Ast bleibt fest). Blickkontakt per Kamera gibt es am
    Gerät bewusst nicht (öffentlicher Raum, Umstehende) – nur auf der Website, mit eigener Einwilligung.
-7. **Ohne Netz:** Hinweis „offline“, vorbereitete Antworten zum Antippen (mit Stimme, vorab erzeugt). Bestätigte
+7. **Ohne Netz:** Die Studiofassung verwendet für Goch ausschließlich das Unterverzeichnis `offline/goch/studio-v1/`. Nach dem Geräteupdate die Antworten mit dem Befehl unter „Offline-Antworten“ neu erzeugen.
+    Hinweis „offline“, vorbereitete Antworten zum Antippen (mit Stimme, vorab erzeugt). Bestätigte
    Nachrichten an Robin puffert der Dienst und sendet sie, sobald das Netz zurück ist.
 
 ## Einrichten

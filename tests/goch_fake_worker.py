@@ -368,6 +368,9 @@ class Handler(BaseHTTPRequestHandler):
             label = 'Testlied bei YouTube' if lang == 'de' else 'Test song on YouTube'
             offered = any(m['role'] == 'assistant' and '(Link: ' + label + ')' in m['content'] for m in msgs)
             return self.reply({'reply': T['music'], 'action': None, 'link': None if offered else {'label': label, 'url': 'https://www.youtube.com/watch?v=test'}})
+        if 'smartformular' in low or 'studio' in low:
+            reply = 'Das Studio entwickelt Werkzeuge wie SmartFormular.' if lang == 'de' else 'The studio builds tools such as SmartFormular.'
+            return self.reply({'reply': reply, 'action': None})
         if 'woran' in low or 'working' in low: return self.reply({'reply': T['work'], 'action': None})
         if 'wer ist' in low or 'who is' in low: return self.reply({'reply': T['who'], 'action': None})
         if 'termin' in low or 'appointment' in low or 'gespräch' in low: return self.reply({'reply': T['calendar'], 'action': 'calendar'})

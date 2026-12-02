@@ -100,7 +100,7 @@ check(/<h2 id="robin-vision">Was robin.vision ist<\/h2>/.test(lesen("ueber-mich/
 check(!/UG|Gesellschaft|GmbH/.test((lesen("ueber-mich/index.html").match(/<h2 id="robin-vision">[\s\S]*?<\/p>/) || [""])[0]), "Über mich: keine Gesellschaft im Absatz");
 const profil = lesen("worker/profile.md").replace(/\s+/g, " "), links = lesen("worker/links.md");
 check(profil.includes(KERN.de) && /Individuelle Lösung/.test(profil) && /TaxTech/.test(profil) && !/nicht als „eigenes Produkt“/.test(profil), "Gochs Profil: Kernzeile, Individuelle Lösung, TaxTech, offen gemischt");
-check(/zwei Stufen/.test(profil) && /Marktreifes Produkt/.test(profil) && /Zahlung, Portal und Buchhaltung gibt es erst ab Januar 2027/.test(profil) && /Preise und Lieferzeiten nennst du für keine der beiden Stufen/.test(profil), "Gochs Profil: zwei Stufen, Bausteine 5–7 ab Januar 2027, keine Preise");
+check(/zwei Stufen/.test(profil) && /Marktreifes Produkt/.test(profil) && /Zahlung, Portal und Buchhaltung sind mögliche Bausteine im Angebot/.test(profil) && /klärt Verfügbarkeit und Umfang vorab/.test(profil) && /Preise und Lieferzeiten nennst du für keine der beiden Stufen/.test(profil), "Gochs Profil: zwei Stufen, Verfügbarkeit der Bausteine nach Absprache, keine Preise");
 check(/^\| individuelle-loesung \|[^\n]*https:\/\/robin\.vision\/individuelle-loesung\/ https:\/\/robin\.vision\/individuelle-loesung\/en\/ \|$/m.test(links), "Gochs Linkliste: individuelle-loesung mit beiden Adressen");
 
 console.log("\nWorker: Betreff der Anfrage");

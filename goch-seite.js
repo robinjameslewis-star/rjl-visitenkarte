@@ -42,7 +42,7 @@
 
   async function holen() {
     let text;
-    try { const r = await fetch(wurzel + 'index.html'); if (!r.ok) return; text = await r.text(); } catch (_) { return; }
+    try { const r = await fetch(wurzel + 'index.html', { cache: 'no-cache' }); if (!r.ok) return; text = await r.text(); } catch (_) { return; }
     const doc = new DOMParser().parseFromString(text, 'text/html');
     const quelle = { scene: doc.getElementById('scene'), blatt: doc.getElementById('goch'), mini: doc.getElementById('goch-mini'), papier: doc.getElementById('goch-papier') };
     if (!quelle.scene || !quelle.blatt || !quelle.mini || !quelle.papier) return;

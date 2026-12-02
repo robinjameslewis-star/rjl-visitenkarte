@@ -435,7 +435,7 @@
   const unter = !!document.body.dataset.gochSeite;
   const ORTE = unter
     ? { 'k-workshops': 'workshops', 'k-workshop-e-rechnung': 'ws_erechnung', ablauf: 'ablauf', anfrage: 'anfrage', fragen: 'fragen', vergleich: 'vergleich',
-        stationen: 'stationen', rotkehlchen: 'rotkehlchen', kontakt: 'kontakt', neu: 'neu', 'newsletter-title': 'newsletter_seite' }
+        kontakt: 'kontakt', neu: 'neu', 'newsletter-title': 'newsletter_seite' }
     : { werkzeuge: 'werkzeuge', workshops: 'workshops', 'workshop-e-rechnung': 'ws_erechnung', blog: 'blog', newsletter: 'newsletter', 'ueber-mich': 'ueber_mich',
         termin: 'termin', nachricht: 'nachricht', anbieter: 'anbieter' };
   // Eigene Sätze je Unterseite (12.11.2026): Die Kennungen der Überschriften sind allgemein (inhalt, werkzeuge, partner …),
@@ -443,12 +443,14 @@
   const SEITEN = [
     [/\/workshops\/(en\/)?ki-kompetenz\/$/, { zusammenarbeit: 'ki_zusammenarbeit', 'plan-b': 'ki_plan_b', teile: 'ki_teile', unterweisung: 'ki_unterweisung', 'fuer-wen': 'ki_fuer_wen',
       inhalt: 'ki_inhalt', werkzeuge: 'ki_werkzeuge', leitung: 'ki_leitung', formate: 'ki_formate', nachweis: 'ki_nachweis' }],
-    [/\/(ueber-mich|about)\/$/, { kenntnisse: 'um_kenntnisse', ehrenamt: 'um_ehrenamt' }],
     // Individuelle Lösung (21.11.2026): eigene Sätze statt der allgemeinen (sonst hieße „anfrage“ dort „den Workshop anfragen“)
     [/\/individuelle-loesung\/(en\/)?$/, { was: 'il_was', 'fuer-wen': 'il_fuer_wen', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
     [/\/werkzeuge\/(en\/)?$/, { ueberblick: 'wz_ueberblick', 'partner-anzeigen': 'wz_partner_anzeigen', 'workshops-hinweis': 'wz_workshops', partner: 'wz_partner' }],
   ];
-  const EIGEN = unter ? (SEITEN.find(([muster]) => muster.test(location.pathname.replace(/index\.html$/, ''))) || [0, {}])[1] : {};
+  const pfad = location.pathname.replace(/index\.html$/, '');
+  const profilseite = /\/(?:ueber-mich|about)\/$/.test(pfad);
+  const blogseite = /\/blog\//.test(pfad);
+  const EIGEN = unter ? (SEITEN.find(([muster]) => muster.test(pfad)) || [0, {}])[1] : {};
   const TITEL = { 'was es kann': 'kann', 'was er kann': 'kann', 'what it does': 'kann', 'so geht es': 'so_geht_es', 'how it works': 'so_geht_es' };
   const BEDIENBAR = 'button, input, textarea, select, video, summary, a[class*="cta"], .wzs-karte a, .ws-karte a';
   const knopf = mini.querySelector('.goch-mini-knopf'), wort = document.createElement('span');
@@ -462,7 +464,10 @@
     stationen = [];
     const titel = h => (h && h.textContent || '').replace(/\s+/g, ' ').trim();
     if (unter) document.querySelectorAll('main h2').forEach(h => {
-      const key = EIGEN[h.id] || ORTE[h.id] || (!h.id && TITEL[titel(h).toLowerCase()]) || '';
+      // Artikel und persönliche Abschnitte gehören nicht zu Gochs Gesprächswissen.
+      if (profilseite && !['robin-vision', 'kontakt', 'newsletter-title'].includes(h.id)) return;
+      if (blogseite && h.id !== 'newsletter-title') return;
+      const key = (profilseite && h.id === 'robin-vision' ? 'ueber_mich' : '') || EIGEN[h.id] || ORTE[h.id] || (!h.id && TITEL[titel(h).toLowerCase()]) || '';
       if (key || titel(h)) stationen.push({ el: h, key, kopf: true, h });
     });
     else document.querySelectorAll('main > section:not(.stage)').forEach(el => {
