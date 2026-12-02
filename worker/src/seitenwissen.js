@@ -1,4 +1,4 @@
-// Goch liest die öffentlichen Angebotsseiten. Der berufliche Kurztext kommt ausschließlich aus dem Studioprofil.
+// Goch liest die öffentlichen Angebotsseiten. Die freigegebenen Auszüge aus „Über mich“ stehen im Studioprofil.
 import { studioKey } from "./studiowissen.js";
 
 export const GRENZEN = { seiten: 40, zeichenSeite: 8000, zeichen: 70000, alterMs: 6 * 3600_000, pruefMs: 600_000 };

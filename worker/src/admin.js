@@ -1026,7 +1026,7 @@ ${[["", "Buchungsstapel-Generator", "buchungsstapel-generator", "Hinweis auf Eng
 <div class="bar"><button id="saveW${x}">Veröffentlichen</button><button class="quiet" id="prevW${x}">Vorige Fassung</button><a class="note" id="histW${x}" target="_blank" rel="noopener">Verlauf</a><span class="msg" id="mW${x}"></span></div>
 <p class="note">Seite: robin.vision/werkzeuge/${pfad}/. Die Datei selbst und ihre Angaben (Fassung, Größe, Prüfsumme) kommen mit einer neuen Fassung über tools/werkzeug-uebernehmen.mjs; hier stehen nur die Texte. Änderungen an den Nutzungsbedingungen vorher rechtlich prüfen lassen.</p></section>`).join("\n")}
 
-<section><h2>Goch – Profil <span class="note">(Auftrag, Ton und beruflicher Kurztext)</span></h2><p class="src" id="psrc"></p>
+<section><h2>Goch – Profil <span class="note">(Auftrag, Ton und Auszug aus „Über mich“)</span></h2><p class="src" id="psrc"></p>
 <p class="note" style="margin:0 0 6px">Das ist Gochs Systemprompt – jeder Satz hier wird sein Wissen und sein Ton. Alles darin darf öffentlich sein: keine Namen aus der Familie, keine Adresse, nichts zu Finanzen oder Gesundheit, keine Mandanten. Nach dem Veröffentlichen antwortet Goch sofort mit der neuen Fassung; „Vorige Fassung“ holt den Stand davor zurück.</p>
 <textarea id="ptext" style="min-height:460px" spellcheck="true"></textarea>
 <p class="note" id="swstat"></p>

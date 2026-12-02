@@ -987,7 +987,7 @@ wenn die Datenschutztexte freigegeben und Stimme und Spracheingabe in der Redakt
   90 KB beim ersten Laden, die Schnabelköpfe (je 18 KB) erst mit der Stimme; nur `transform` und `opacity`. Ohne
   Skript, bei reduzierter Bewegung und im Flug bleibt alles wie vorher. Das Messegerät nutzt dieselben Teile
   (`figur.js`). Test: `python3 tests/goch_leben_test.py http://localhost:8788/`.
-- **Gochs Studiowissen (02.12.2026).** Goch erklärt Werkzeuge, individuelle Lösungen und Workshops. Der berufliche Kurztext im Studioprofil ist seine einzige Quelle über Robin. Der Worker liest deutsche Angebotsseiten aus der Sitemap und kennt ihre englischen Zieladressen. Die Kopie in `content:studio-v1:seiten` wird nach sechs Stunden im Hintergrund aktualisiert. „Jetzt neu einlesen“ in der Redaktion stößt die Aktualisierung direkt an. Tests in `tests/goch_seitenwissen_test.mjs`.
+- **Gochs Studiowissen (02.12.2026).** Goch erklärt Werkzeuge, individuelle Lösungen und Workshops. Der freigegebene Auszug aus „Über mich“ erklärt Robins beruflichen Hintergrund, Beispiele aus dem Arbeitsalltag und Gochs Namen. Der Worker liest deutsche Angebotsseiten aus der Sitemap und kennt ihre englischen Zieladressen. Die Kopie in `content:studio-v1:seiten` wird nach sechs Stunden im Hintergrund aktualisiert. „Jetzt neu einlesen“ in der Redaktion stößt die Aktualisierung direkt an. Tests in `tests/goch_seitenwissen_test.mjs`.
 - **Clips mit Goch (24.10.2026, `tools/goch-clip.py`):** aus einem Drehbuch (JSON: Sätze, Aussprache, Karten,
   Kopfhaltung) ein MP4 in 4:5 – jeder Satz einzeln vertont über die Attrappe (`POST /_vertonen`, Stimme aus
   `GOCH_VOICE_ID`, Schlüssel bleibt in der Attrappe), zwischengespeichert; Goch Bild für Bild synchron zum Ton auf
