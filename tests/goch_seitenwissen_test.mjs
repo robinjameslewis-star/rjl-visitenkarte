@@ -148,6 +148,10 @@ for (const stand of ["Altbestand", "Studio"]) {
       await Promise.all(warten);
       const anfrage = prompts.at(-1), system = (anfrage?.system ?? []).map(block => block.text).join("\n");
       const fall = `${stand}, ${lang}, ${stimme ? "Stimme" : "Text"}`;
+      if (!aktuell) {
+        check(system.includes("Bankumsätze gelangen über Importe") && system.includes("robin goch") && !/Abschlussprüfung.{0,60}(November|Winter)/i.test(system),
+          fall + ": der freigegebene Über-mich-Auszug enthält Praxisbeispiel und Namensherkunft");
+      }
       check(r.ok && prompts.length === anfragen + 1 && anfrage.messages.at(-1).content === fragen[lang], fall + ": fachliche Frage geht ans Modell");
       check(anfrage?.messages?.length === (aktuell ? 3 : 1) && (!aktuell || anfrage.messages[1].content === "STUDIO_VERLAUF"), fall + ": nur der aktuelle Gesprächsstand wird übernommen");
       check(system.includes("# Angebote von robin.vision") && !JSON.stringify(anfrage).includes(alt), fall + ": Studiokontext, keine alten KV-Inhalte in Prompt oder Schema");
