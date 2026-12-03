@@ -34,7 +34,7 @@
   if (new URLSearchParams(location.search).get('landschaft') === 'aus') document.documentElement.classList.add('landscape-off');
 </script>
 <link rel="preload" as="image" href="figuren/goch/bilder/vogel.webp" fetchpriority="high">
-<!-- Die vier Flugposen lädt bird-flight.js erst nach dem load-Ereignis (03.12.2026), nicht mehr per preload. -->
+<!-- Die vier Flugposen lädt bird-flight.js, sobald der Ast geladen ist, spätestens beim load-Ereignis (03.12.2026), nicht mehr per preload. -->
 <style>
   @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("assets/fonts/eb-garamond-latin.woff2") format("woff2"); }
   [hidden] { display: none !important; }

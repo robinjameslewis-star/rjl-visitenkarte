@@ -338,8 +338,6 @@ export function shareImage(post, siteUrl, images = []) {
   return firstImage(post.body, siteUrl) || (siteUrl && images.includes(`${CARD_PREFIX}${post.slug}.jpg`) ? `${siteUrl}blog/bilder/${CARD_PREFIX}${post.slug}.jpg` : "");
 }
 
-// Steht der Beitrag mit einem Bild an (Titelbild), ist es im ersten Bild das größte Element (LCP): nicht träge laden.
-const titelbildSofort = html => html.startsWith("<figure><img ") ? html.replace(' loading="lazy">', ' fetchpriority="high">') : html;
 export function renderPostPage(post, settings, siteUrl, base, images = [], translation = "", masse = null) {
   siteUrl = siteRoot(siteUrl);
   base = siteRoot(base);
@@ -347,7 +345,7 @@ export function renderPostPage(post, settings, siteUrl, base, images = [], trans
   const main = `<article lang="${post.lang}">
 <h1>${esc(post.title)}</h1>
 <p class="meta"><time datetime="${post.date}">${dateText(post.date, post.lang)}</time> · ${sprachlink(wechsel)}</p>
-${titelbildSofort(renderMarkdown(post.body, base ? base + "blog/" : "../", post.lang, masse))}
+${renderMarkdown(post.body, base ? base + "blog/" : "../", post.lang, masse)}
 </article>
 <script>
 document.querySelectorAll(".yt-play").forEach(function (b) {

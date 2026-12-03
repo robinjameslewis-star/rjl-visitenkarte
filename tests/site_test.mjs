@@ -28,11 +28,11 @@ check(s === "aus" ? bestand === 6 : bestand === 0, `Bildpfade passen zum Schalte
 check(p.filter(x => x.startsWith("figuren/goch/bilder/")).length === 5 && p.filter(x => x.startsWith("assets/")).length === 1, "Vogel aus dem Figurenpaket, Ast aus assets/", p.join(", "));
 check(branchWidth(html) === (s === "aus" ? 1153 : 2800), "Astbreite passt zum Schalter", branchWidth(html));
 const pre = preloads(html);
-// Seit 03.12.2026 lädt der <head> nur noch die Sitzpose vor. Die vier Flugposen fordert bird-flight.js erst nach dem
-// load-Ereignis an (vorher je zwei preload-Zeilen mit media für Handy und Original, rund 290 KB vor dem ersten vollständigen
+// Seit 03.12.2026 lädt der <head> nur noch die Sitzpose vor. Die vier Flugposen fordert bird-flight.js erst an, wenn der Ast
+// geladen ist, spätestens beim load-Ereignis (vorher je zwei preload-Zeilen mit media für Handy und Original, rund 290 KB vor dem ersten vollständigen
 // Bild am Handy); geflogen wird weiter erst, wenn alle vier dekodiert sind (tests/bird-flight.test.cjs).
 check(pre.length >= 1 && pre.every(x => p.includes(x)) && !pre.some(x => /flugpose-/.test(x)), "Vorabladen im <head> nennt nur Bilder der Szene, keine Flugpose", pre.join(", "));
-check(/readyState === 'complete'\) prepare\(\)/.test(readFileSync(root + "bird-flight.js", "utf8")) && /addEventListener\('load', prepare/.test(readFileSync(root + "bird-flight.js", "utf8")), "Flugposen laden erst nach dem load-Ereignis (bird-flight.js)");
+check(/astBild\.addEventListener\('load', beginnen/.test(readFileSync(root + "bird-flight.js", "utf8")) && /window\.addEventListener\('load', beginnen\)/.test(readFileSync(root + "bird-flight.js", "utf8")), "Flugposen laden erst nach dem Ast, spätestens beim load-Ereignis (bird-flight.js)");
 // Ast mit kleineren Fassungen (srcset, 03.12.2026): nur mit Landschaft; ohne ruht die Liste in data-srcset-landschaft
 const srcset = h => ((scene(h).match(/ srcset="([^"]+)"/) || [])[1] || "").split(",").map(x => x.trim().split(" ")[0]).filter(Boolean);
 check(s !== "an" || (srcset(html).length === 3 && srcset(html).every(x => /^assets\/ast(-\d+)?\.webp$/.test(x) && (() => { try { return readFileSync(root + x).length > 1000; } catch { return false; } })())), "Ast: srcset mit drei vorhandenen Fassungen", srcset(html).join(", "));

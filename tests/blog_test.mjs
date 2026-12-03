@@ -97,7 +97,8 @@ check(blog.kurztitel("Regeln im Kopf") === "Regeln im Kopf – robin.vision" && 
   const liste = blog.renderListPage([], blog.DEFAULT_SETTINGS, site, "en");
   check(liste.includes(`<link rel="alternate" hreflang="de" href="${site}blog/">`) && liste.includes(`<link rel="alternate" hreflang="en" href="${site}blog/en/">`) && tags(liste)["og:image"] === site + "assets/teilen.jpg", "Listen: hreflang de/en und Bild zum Teilen"); }
 { const mit = blog.renderPostPage({ ...base, body: "![b](bilder/foto.jpg)\n\nText.\n\n![c](bilder/zwei.jpg)" }, blog.DEFAULT_SETTINGS, site, undefined, [], "", { "foto.jpg": [1600, 838] });
-  check(mit.includes('<figure><img src="../bilder/foto.jpg" alt="b" width="1600" height="838" fetchpriority="high"></figure>') && mit.includes('<img src="../bilder/zwei.jpg" alt="c" loading="lazy">'), "Bilder mit bekannten Maßen tragen width/height; das Titelbild lädt sofort, weitere träge"); }
+  // Das Titelbild bleibt träge geladen: sofort geladen verzögerte es das erste Bild (Slow 4G: 0,73 → 0,94 s, 03.12.2026).
+  check(mit.includes('<figure><img src="../bilder/foto.jpg" alt="b" width="1600" height="838" loading="lazy"></figure>') && mit.includes('<img src="../bilder/zwei.jpg" alt="c" loading="lazy">'), "Bilder mit bekannten Maßen tragen width/height, Bilder ohne bekannte Maße keine"); }
 { // blog/bilder/masse.json (tools/blog-seiten-bauen.mjs) kennt jedes Bild mit seinen echten Maßen
   const { readFileSync } = await import("node:fs"); const { ordnerMasse } = await import("../tools/bildmasse.mjs");
   const root = new URL("..", import.meta.url).pathname, datei = JSON.parse(readFileSync(root + blog.BILD_MASSE_PATH, "utf8"));

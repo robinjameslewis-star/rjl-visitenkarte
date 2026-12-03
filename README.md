@@ -61,7 +61,7 @@ an. Umsetzung: ein Inline-Skript im `<head>` setzt die Klasse `js`, die CSS-Rege
 blendet die Sitzpose aus, `bird-flight.js` startet im Zustand `arriving` und blendet per
 Inline-Stil ein – beim Flugstart, bei reduzierter Bewegung, Bildfehler, Zeitüberschreitung oder
 verborgenem Tab. Lädt `bird-flight.js` nicht, entfernt `onerror` die Klasse; ohne Skript sitzt der
-Vogel von Anfang an. Die Flugbilder fordert `bird-flight.js` seit 03.12.2026 erst nach dem `load`-Ereignis an (vorher
+Vogel von Anfang an. Die Flugbilder fordert `bird-flight.js` seit 03.12.2026 erst an, wenn der Ast geladen ist, spätestens beim `load`-Ereignis (vorher
 `<link rel=preload>` im `<head>`, rund 290 KB vor dem ersten vollständigen Bild am Handy); hat der Anflug 10 s nach dem
 Skriptstart nicht begonnen, sitzt Goch; die Sitzpose ist WebP statt PNG (66 statt 830 KB), der Ast
 verlustfreies WebP (48 statt 193 KB). Geprüft mit gedrosseltem Netz (1,5 Mbit/s): Ast leer →

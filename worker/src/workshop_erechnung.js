@@ -109,7 +109,8 @@ ${newsletterKasten(lang, up, "impuls")}
     hasCourseInstance: [{ "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT45M" }] }).replace(/</g, "\\u003c");
   return rahmen({ goch: "erechnung", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
     alternates: [{ lang, href: canonical }, { lang: andere, href: workshopErechnungUrl(andere) }],
-    // Das Standbild des Videos ist am Handy das größte Element im ersten Bild (LCP): früh und mit Vorrang laden (03.12.2026).
+    // Standbild des Videos früh und mit Vorrang laden (03.12.2026, Lighthouse mobil: LCP 4,0 s). Lokal gemessen ist das größte
+    // Element im ersten Bild allerdings der Himmelsstreifen, den goch-seite.js nach dem Laden einsetzt; dort liegt der größere Hebel.
     // Adresse genau wie poster in workshopVideo, sonst lädt der Browser es zweimal.
     head: `<link rel="preload" as="image" href="${up}assets/videos/workshop-e-rechnung-ausschnitt.jpg" fetchpriority="high">\n<script type="application/ld+json">${kurs}</script>\n`, css: CSS, main, aktiv: "workshops" });
 }
