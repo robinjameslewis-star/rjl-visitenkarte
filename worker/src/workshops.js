@@ -26,9 +26,9 @@ const TEXT = {
   de: {
     titel: "Workshop KI-Kompetenz für Ihr Team",
     abzeichen: "Mit Unterweisung nach EU AI Act",
-    seitentitel: "Workshop KI-Kompetenz mit Unterweisung nach EU AI Act für Kanzleien und Unternehmen | robin.vision",
+    seitentitel: "Workshop KI-Kompetenz mit Unterweisung nach EU AI Act",
     // Kein „Zertifikat nach Art. 4“: Art. 4 schreibt kein Zertifikat vor, das Zertifikat belegt die Maßnahme (Textprüfung 23.10.2026)
-    beschr: "KI-Kompetenz für Ihr Team: ein Workshop, der Hemmschwellen überwindet, ein Online-Lehrgang, der Ihre Mitarbeitenden schult und weiterentwickelt, und ein Test mit Zertifikat als Nachweis Ihrer Maßnahme nach Art. 4 KI-Verordnung. Für Kanzleien und Unternehmen, online oder vor Ort, auf Deutsch oder Englisch.",
+    beschr: "KI-Kompetenz für Ihr Team: Workshop, Online-Lehrgang und Test mit Zertifikat als Nachweis nach Art. 4 KI-Verordnung. Für Kanzleien und Unternehmen.",
     untertitel: "Ein Workshop, der Hemmschwellen überwindet. Ein Online-Lehrgang, der Ihr Team schult und weiterentwickelt. Ein Zertifikat, das Ihre Maßnahme nach Art. 4 KI-Verordnung belegt.",
     meta: "Für Kanzleien und Unternehmen · online oder vor Ort, europaweit · auf Deutsch oder Englisch · Termine ab Januar 2027",
     intro: [
@@ -143,8 +143,8 @@ const TEXT = {
   en: {
     titel: "AI literacy workshop for your team",
     abzeichen: "With EU AI Act training",
-    seitentitel: "AI literacy workshop with EU AI Act training for accounting firms and companies | robin.vision",
-    beschr: "AI literacy for your team: a workshop that breaks down barriers, an online course that trains your staff and builds their skills, and a test with a certificate that documents your measures under Article 4 of the EU AI Act. For accounting firms and companies, online or on site, in German or English.",
+    seitentitel: "AI literacy workshop with EU AI Act training | robin.vision",
+    beschr: "AI literacy for your team: workshop, online course and a test with certificate as evidence under Article 4 of the EU AI Act. For firms and companies.",
     untertitel: "A workshop that breaks down barriers. An online course that trains your team and builds their skills. A certificate that documents your measure under Article 4 of the EU AI Act.",
     meta: "For accounting firms and companies · online or on site, across Europe · in German or English · dates from January 2027",
     intro: [

@@ -573,7 +573,9 @@ async function rebuild(env, { settings, posts, head }, sourceChanges, message, e
   const [entries, images, seiten] = await Promise.all([gh.listDir(env, "blog"), listImages(env), Promise.all(WERKZEUGE.map(w => gh.getFile(env, werkzeugPfad(w.id)).catch(() => null)))]);
   // Felder der Werkzeugseiten (Datum der Fassung, „Was ist neu“) für Sitemap und Newsletter-Feeds
   const felder = Object.fromEntries(WERKZEUGE.map((w, i) => [w.id, seiten[i] ? werkzeugFelder(seiten[i].content) : null]));
-  const built = blog.buildBlog({ settings, posts, homepage: home.content, siteUrl: blog.siteRoot(env.SITE_URL), images: [...images.map(i => i.name), ...extraImages], werkzeuge: WERKZEUGE, werkzeugFelder: felder,
+  // Maße der Bilder für width/height (blog/bilder/masse.json, tools/blog-seiten-bauen.mjs); fehlt die Datei, bleiben die Bilder ohne Maße
+  const bildMasse = await gh.getFile(env, blog.BILD_MASSE_PATH).then(f => f ? JSON.parse(f.content) : null).catch(() => null);
+  const built = blog.buildBlog({ settings, posts, homepage: home.content, siteUrl: blog.siteRoot(env.SITE_URL), images: [...images.map(i => i.name), ...extraImages], werkzeuge: WERKZEUGE, werkzeugFelder: felder, bildMasse,
     existingDirs: entries.filter(e => e.type === "dir").map(e => e.name), existingFiles: entries.filter(e => e.type === "file").map(e => e.name) });
   const changes = [...sourceChanges, ...built.changes];
   const commit = changes.length ? await gh.commitFiles(env, changes, message, head) : null;
@@ -667,7 +669,10 @@ export function applyLandscape(html, wish, satz) {
     .replace(/(<link rel="preload" as="image" href=")((?:assets|figuren\/[a-z0-9-]+\/bilder)\/)(?:bestand\/)?((?:vogel|flugpose-[^"]+|ast)\.webp")/g, `$1$2${bestand}$3`) // Vorabladen im <head>
     .replace(SCENE, scene => scene
       .replace(/(src|data-src|data-src-spaet)="((?:assets|figuren\/[a-z0-9-]+\/bilder)\/)(?:bestand\/)?([^"]+)"/g, (_, attr, dir, name) => `${attr}="${dir}${bestand}${name}"`)
-      .replace(/(<img src="assets\/(?:bestand\/)?ast\.webp"[^>]*?width=")\d+"/, `$1${on ? 2800 : 1153}"`));
+      .replace(/(<img src="assets\/(?:bestand\/)?ast\.webp"[^>]*?width=")\d+"/, `$1${on ? 2800 : 1153}"`)
+      // Kleinere Fassungen des langen Asts (srcset, 03.12.2026) gibt es nur mit Landschaft; ohne sie ruht die Liste in
+      // data-srcset-landschaft, damit der kurze Bestandsast gilt und das Zurückschalten sie unverändert wiederherstellt.
+      .replace(on ? / data-srcset-landschaft="/g : / srcset="/g, on ? ` srcset="` : ` data-srcset-landschaft="`));
 }
 async function siteState(env) {
   let landschaft = null, satz = null;

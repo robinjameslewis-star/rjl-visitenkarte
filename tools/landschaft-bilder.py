@@ -447,9 +447,24 @@ def build_branch(path: Path, repo: Path, output: Path) -> dict:
             'file': report_label(destination), 'size': [width, height],
             'bytes': destination.stat().st_size, 'sha256': digest(destination.read_bytes()),
             'lossless': True, 'exact': True, **alpha_stats(decoded),
-        }],
+        }, *build_branch_sizes(output)],
     })
     return report
+
+
+# Kleinere Fassungen des langen Asts für srcset auf der Startseite (03.12.2026): Am Rechner mit einfacher Pixeldichte und am Handy
+# bis etwa 1,75-facher Dichte genügen 1677 px; ast.webp (2800 px) bleibt größte Fassung für dichte Bildschirme. Gleiches
+# Seitenverhältnis wie 2800 × 167 (height: auto), Verkleinerung vormultipliziert, damit kein heller Saum an der Kante entsteht.
+BRANCH_SIZES = ((1677, 100), (838, 50))
+
+
+def build_branch_sizes(output: Path) -> list[dict]:
+    source = Image.open(output/'ast.webp').convert('RGBa')
+    entries = []
+    for width, height in BRANCH_SIZES:
+        small = source.resize((width, height), Image.Resampling.LANCZOS).convert('RGBA')
+        entries.append(export(small, output/f'ast-{width}.webp', 90))
+    return entries
 
 
 def main() -> None:

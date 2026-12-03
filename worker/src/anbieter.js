@@ -14,7 +14,7 @@
 // Eigene Lösungen (Robin, 20.11.2026: SmartFormular „wie jede andere ki lösung“; partner.js, EIGENE): dieselbe Seite, Kennzeichen
 // seit 21.11.2026 „Vorgeschlagen · robin.vision“ (Robin), Wortmarke statt Bilddatei, dazu die Verweise auf die eigenen Werkzeuge (Sprungmarken #produkte, #fibu-lite,
 // #e-rechnung, #abschluss, #beta – Ziele der Verweise von den Werkzeugseiten, aus Gochs Linkliste und der alten Marken der Übersicht).
-import { rahmen, WERKZEUGE, ALTE_ADRESSEN } from "./werkzeug.js";
+import { rahmen, WERKZEUGE, ALTE_ADRESSEN, kuerzen } from "./werkzeug.js";
 import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, wortmarke, loesungUrl, KENNZ_CSS } from "./partner.js";
 
 const SITE = "https://robin.vision/";
@@ -81,6 +81,12 @@ const CSS = `${KENNZ_CSS}
 export const anbieterBeitraege = (p, lang, posts = []) => posts.filter(b => b.status === "published" && b.date && b.lang === lang
   && [b.title, b.summary, b.body].join("\n").includes(p.name)).sort((a, b) => b.date.localeCompare(a.date));
 
+// Meta-Beschreibung höchstens 160 Zeichen (03.12.2026): passt der lange Satz mit Bereich nicht, Name und Text des Anbieters,
+// gekürzt auf ganze Sätze (kuerzen in werkzeug.js). Der Text auf der Seite bleibt vollständig.
+function metaBeschr(p, lang, voll) {
+  const text = (lang === "en" && p.text.en) || p.text.de;
+  return voll.length <= 160 ? voll : kuerzen(text.toLowerCase().startsWith(p.name.toLowerCase()) ? text : `${p.name}: ${text}`);
+}
 export function anbieterSeite(p, lang, posts = []) {
   const t = T[lang];
   if (!t) throw new Error("Unbekannte Sprache: " + lang);
@@ -123,7 +129,7 @@ ${bereich ? `<ul class="an-chips wz-chips"><li>${esc(bereich)}</li></ul>` : ""}
 <p class="intro">${esc(text)}</p>
 ${p.mehr ? `<p class="an-mehr">${esc(p.mehr[lang] || p.mehr.de)}</p>\n` : ""}${eigeneWerkzeuge}${videos}${beitraege}<p><a class="an-knopf" href="${esc(url)}" rel="${rel}" target="_blank">${p.knopf && p.knopf[lang] ? esc(p.knopf[lang]) : t.zumAnbieter}</a></p>
 ${t.art[p.art] ? `<p class="an-art">${t.art[p.art]}</p>\n` : ""}</article>`;
-  return rahmen({ lang, up, titel: p.name, seitentitel: (p.seitentitel && p.seitentitel[lang]) || `${p.name}${bereich ? " – " + bereich : ""} | robin.vision`, beschr: t.beschr(p, bereich).slice(0, 300),
+  return rahmen({ lang, up, titel: p.name, seitentitel: (p.seitentitel && p.seitentitel[lang]) || `${p.name}${bereich ? " – " + bereich : ""} | robin.vision`, beschr: metaBeschr(p, lang, t.beschr(p, bereich)),
     canonical: SITE + anbieterAdresse(p.id, lang), alternates: [{ lang: "de", href: SITE + anbieterAdresse(p.id, "de") }, { lang: "en", href: SITE + anbieterAdresse(p.id, "en") }],
     css: CSS, main, aktiv: "tools", goch: "werkzeuge" });
 }

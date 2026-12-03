@@ -92,5 +92,20 @@ for (const p of published) {
   check(d && d["@type"] === "BlogPosting" && d.datePublished === p.date && d.inLanguage === p.lang, `blog/${p.slug}/: BlogPosting`);
 }
 
+console.log("\nSuchergebnisse und Vorschauen (03.12.2026)");
+// Jede Seite der sitemap.xml: <title> höchstens 60 und Beschreibung höchstens 160 Zeichen (sonst kürzen Google und Bing selbst),
+// dazu og:image und twitter:image. Ausnahme: der Titel der Startseite (68 Zeichen) bleibt, wie Robin ihn festgelegt hat (oben).
+{ const ent = s => s.replace(/&(amp|lt|gt|quot|#39);/g, (m, e) => ({ amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'" }[e]));
+  const zuLang = [];
+  for (const loc of [...lesen("sitemap.xml").matchAll(/<loc>https:\/\/robin\.vision\/([^<]*)<\/loc>/g)].map(m => m[1])) {
+    const h = lesen(loc + "index.html"), titel = ent((h.match(/<title>([^<]*)<\/title>/) || [, ""])[1]), beschr = ent((h.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    if (titel.length > 60 && loc !== "") zuLang.push(`/${loc}: Titel ${titel.length}`);
+    if (!beschr || beschr.length > 160) zuLang.push(`/${loc}: Beschreibung ${beschr.length}`);
+    if (!/property="og:image" content="https:\/\//.test(h) || !/name="twitter:image" content="https:\/\//.test(h)) zuLang.push(`/${loc}: og:image/twitter:image fehlt`);
+  }
+  check(!zuLang.length, "Titel ≤ 60, Beschreibung ≤ 160, Bild zum Teilen auf allen Seiten der sitemap.xml", zuLang.join("; ")); }
+{ const lang = readFileSync(root + "language.js", "utf8"), d = [...lang.matchAll(/^\s+(description|title): '([^']*)',/gm)].map(m => [m[1], m[2]]);
+  check(d.length === 4 && d.every(([k, v]) => k === "description" ? v.length <= 160 : (v.length <= 60 || v === "robin.vision – Werkzeuge und Workshops für Unternehmen und Kanzleien")), "Startseite auf Englisch (language.js): Titel ≤ 60, Beschreibung ≤ 160", d.map(([k, v]) => k + " " + v.length).join(", ")); }
+
 console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nAuffindbarkeit, Dateien und Anrede in Ordnung.");
 process.exit(fails ? 1 : 0);

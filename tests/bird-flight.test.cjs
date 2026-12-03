@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const source = fs.readFileSync(process.argv[2] || require('node:path').join(__dirname, '../bird-flight.js'), 'utf8');
 
-function environment({ reduced = false, failed = false } = {}) {
+function environment({ reduced = false, failed = false, readyState = 'complete' } = {}) {
   let now = 0, id = 0;
   const pending = new Map();
   const events = {};
@@ -25,17 +25,21 @@ function environment({ reduced = false, failed = false } = {}) {
     getBoundingClientRect: () => ({ left: 28, top: 120, bottom: 375, width: 410 })
   };
   const media = { matches: reduced, addEventListener: (_, fn) => { events.motion = fn; } };
-  const document = { hidden: false, getElementById: () => scene, addEventListener: (name, fn) => { events[name] = fn; } };
+  // readyState 'complete' wie auf den Unterseiten (goch-seite.js lädt das Skript nach dem Laden); 'loading' wie auf der Startseite.
+  const document = { hidden: false, readyState, getElementById: () => scene, addEventListener: (name, fn) => { events[name] = fn; } };
+  const timers = [];
   const context = {
     document, matchMedia: () => media, innerHeight: 850,
-    performance: { now: () => now }, setTimeout, clearTimeout,
-    window: { addEventListener: (name, fn) => { events[name] = fn; } },
+    performance: { now: () => now }, clearTimeout,
+    // Die Obergrenze ab Skriptstart (10 s) wird nur vorgemerkt; der Test löst sie bei Bedarf selbst aus.
+    setTimeout: (fn, ms) => ms === 10000 ? (timers.push(fn), 0) : setTimeout(fn, ms),
+    window: { addEventListener: (name, fn) => { events[name] = fn; }, removeEventListener: (name, fn) => { if (events[name] === fn) delete events[name]; } },
     requestAnimationFrame: fn => { pending.set(++id, fn); return id; },
     cancelAnimationFrame: key => pending.delete(key)
   };
   vm.runInNewContext(source, context);
   return {
-    scene, frames, bird, branch, document, media, events, pending, classes,
+    scene, frames, bird, branch, document, media, events, pending, classes, timers,
     async ready() { await new Promise(resolve => setImmediate(resolve)); },
     step(time) {
       now = time;
@@ -136,4 +140,26 @@ test('landscape flight enters below the branch and returns to the unchanged land
   assert.equal(e.scene.dataset.state, 'rest');
   assert.equal(e.bird.style.transform, '');
   assert.equal(e.branch.style.transform, '');
+});
+
+// 03.12.2026: Die Flugposen werden auf der Startseite erst nach dem load-Ereignis angefordert (vorher per <link rel=preload>
+// im <head>), damit sie Ast, Landschaft und Schrift nicht die Leitung nehmen. Geflogen wird weiter erst nach dem Dekodieren.
+test('on the homepage the flight poses are requested only after the load event', async () => {
+  const e = environment({ readyState: 'loading' }); await e.ready();
+  assert.equal(e.scene.dataset.state, 'arriving');
+  assert.ok(e.frames.filter(f => f.dataset.pose !== 'rest').every(f => !f.src), 'no pose requested before load');
+  assert.equal(typeof e.events.load, 'function');
+  e.events.load(); await e.ready();
+  assert.ok(e.frames.filter(f => f.dataset.pose !== 'rest').every(f => f.src.endsWith('.webp')));
+  assert.equal(e.scene.dataset.ready, 'true');
+  assert.equal(e.scene.dataset.pose, 'up');
+});
+
+test('if the page has not loaded after 10 s, Goch sits and does not take off later', async () => {
+  const e = environment({ readyState: 'loading' }); await e.ready();
+  assert.equal(e.timers.length, 1);
+  e.timers[0](); await e.ready();
+  assert.equal(e.scene.dataset.state, 'rest');
+  assert.equal(e.frames[0].style.opacity, '1');
+  assert.equal(e.events.load, undefined, 'load listener removed');
 });

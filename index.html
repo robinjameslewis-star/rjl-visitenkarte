@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>robin.vision – Werkzeuge und Workshops für Unternehmen und Kanzleien</title>
-<meta name="description" content="Werkzeuge fürs Rechnungswesen: E-Rechnungen kostenlos prüfen und bezahlen, Kontoauszüge zu Buchungsstapeln – kostenlos testen bis 31.12.2026. Workshops zur KI-Kompetenz mit Unterweisung nach EU AI Act. Jeden Freitag ein Impuls.">
+<meta name="description" content="Werkzeuge: E-Rechnungen kostenlos prüfen, Kontoauszüge zu Buchungsstapeln – kostenlos testen bis 31.12.2026. Workshops zur KI-Kompetenz nach EU AI Act.">
 <link rel="canonical" href="https://robin.vision/">
 <link rel="alternate" hreflang="de" href="https://robin.vision/">
 <link rel="alternate" hreflang="en" href="https://robin.vision/?lang=en">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="robin.vision">
 <meta property="og:type" content="website">
 <meta property="og:title" content="robin.vision – Werkzeuge und Workshops für Unternehmen und Kanzleien">
-<meta property="og:description" content="Werkzeuge fürs Rechnungswesen: E-Rechnungen kostenlos prüfen und bezahlen, Kontoauszüge zu Buchungsstapeln – kostenlos testen bis 31.12.2026. Workshops zur KI-Kompetenz mit Unterweisung nach EU AI Act. Jeden Freitag ein Impuls.">
+<meta property="og:description" content="Werkzeuge: E-Rechnungen kostenlos prüfen, Kontoauszüge zu Buchungsstapeln – kostenlos testen bis 31.12.2026. Workshops zur KI-Kompetenz nach EU AI Act.">
 <meta property="og:url" content="https://robin.vision/">
 <meta property="og:image" content="https://robin.vision/assets/teilen.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://robin.vision/assets/teilen.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://robin.vision/#person","name":"Robin James Lewis","url":"https://robin.vision/","image":"https://robin.vision/assets/robin-james-lewis.jpg","sameAs":["https://www.linkedin.com/in/robin-james-lewis-688945283/"],"email":"mailto:robin@robin.vision","address":{"@type":"PostalAddress","addressLocality":"Balingen","postalCode":"72336","addressCountry":"DE"},"knowsAbout":["Rechnungswesen","Finanzbuchhaltung","DATEV","Automatisierung im Rechnungswesen"]},{"@type":"WebSite","@id":"https://robin.vision/#website","url":"https://robin.vision/","name":"Robin James Lewis","inLanguage":["de","en"],"publisher":{"@id":"https://robin.vision/#person"}}]}</script>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -33,14 +34,7 @@
   if (new URLSearchParams(location.search).get('landschaft') === 'aus') document.documentElement.classList.add('landscape-off');
 </script>
 <link rel="preload" as="image" href="figuren/goch/bilder/vogel.webp" fetchpriority="high">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-1-aufschlag-1024.webp" media="(prefers-reduced-motion: no-preference) and (max-width: 720px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-1-aufschlag.webp" media="(prefers-reduced-motion: no-preference) and (min-width: 721px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-2-gleiten-1024.webp" media="(prefers-reduced-motion: no-preference) and (max-width: 720px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-2-gleiten.webp" media="(prefers-reduced-motion: no-preference) and (min-width: 721px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-3-abschlag-1024.webp" media="(prefers-reduced-motion: no-preference) and (max-width: 720px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-3-abschlag.webp" media="(prefers-reduced-motion: no-preference) and (min-width: 721px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-4-landeanflug-1024.webp" media="(prefers-reduced-motion: no-preference) and (max-width: 720px)">
-<link rel="preload" as="image" href="figuren/goch/bilder/flugpose-4-landeanflug.webp" media="(prefers-reduced-motion: no-preference) and (min-width: 721px)">
+<!-- Die vier Flugposen lädt bird-flight.js erst nach dem load-Ereignis (03.12.2026), nicht mehr per preload. -->
 <style>
   @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("assets/fonts/eb-garamond-latin.woff2") format("woff2"); }
   [hidden] { display: none !important; }
@@ -938,7 +932,7 @@
 <link rel="stylesheet" href="assets/navigation.css">
 <script src="assets/navigation.js" defer></script>
 <!-- Die Anfangspalette muss vor dem ersten Seitenbild bekannt sein. Nur einmal laden. -->
-<script src="landscape.js?v=20261207b"></script>
+<script src="landscape.js?v=20261207c"></script>
 </head>
 <body data-chat-endpoint="https://goch.robin.vision/chat" data-contact-endpoint="https://goch.robin.vision/contact" data-newsletter-endpoint="https://goch.robin.vision/newsletter" data-landschaft="an" data-landschaft-satz="burgberg-herbst" data-tal="an" data-goch-signalton="figuren/goch/toene/zwitschern" data-goch-stimme="an" data-version="20261010">
 <script>window.RJLLandscape?.prepare();</script>
@@ -986,7 +980,7 @@
            Der Vogel liegt seit 23.10.2026 im Figurenpaket figuren/goch/bilder/, der Ast als Teil der Szene in assets/.
            Die Redaktion schreibt beim Umschalten beide Pfade und data-landschaft am <body> um (worker/src/admin.js, applyLandscape); ?landschaft=an|aus tauscht nur zur Laufzeit. -->
       <span class="goch-noten" id="goch-noten" aria-hidden="true" hidden><span>♪</span><span>♫</span></span>
-      <span class="branch" aria-hidden="true"><img src="assets/ast.webp" alt="" width="2800" height="167" fetchpriority="high"></span>
+      <span class="branch" aria-hidden="true"><img src="assets/ast.webp" srcset="assets/ast-838.webp 838w, assets/ast-1677.webp 1677w, assets/ast.webp 2800w" sizes="(max-width: 720px) 214vw, (max-width: 1100px) 123vw, (max-width: 2300px) 1340px, 58vw" alt="" width="2800" height="167" fetchpriority="high"></span>
     </button>
 
     <!-- Goch, das Rotkehlchen von robin.vision: Sprechblase am Ast (goch.js). Aktiv, solange data-chat-endpoint am <body> gesetzt ist. -->
@@ -1308,7 +1302,7 @@
 
 
 <script>window.RJLLandscape?.init();</script>
-<script src="bird-flight.js?v=20261119" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="bird-flight.js?v=20261203" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script>
   document.querySelectorAll('.wzs').forEach(box => {
     const spur = box.querySelector('.wzs-spur');
@@ -1365,7 +1359,7 @@
 <script src="goch-leben.js?v=20261112" defer></script>
 <script src="goch-stimme.js?v=20261120" defer></script>
 <script src="goch-zwitschern.js?v=20261111" defer></script>
-<script src="goch-gespraech.js?v=20261202-studio" defer></script>
+<script src="goch-gespraech.js?v=20261203-ast" defer></script>
 <script src="goch-blick.js?v=20261023" defer></script>
 <script src="contact.js?v=20261130-form" defer></script>
 <script src="newsletter.js?v=20261130-form" defer></script>

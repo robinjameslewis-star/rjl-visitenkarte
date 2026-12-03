@@ -78,7 +78,7 @@ export const EIGENE = [
       en: "Forms that work with you – for the days when the process stalls. E-Invoice Start checks e-invoices free of charge, Bookkeeping Start is free to try until 31 December 2026; Declaration is coming as a beta." },
     mehr: { de: "Ein SmartFormular sieht aus wie ein gewohntes Formular – und arbeitet mit. Es hilft beim Ausfüllen, sichert die Vollständigkeit und erledigt die ersten Schritte der Sachbearbeitung, während Sie noch tippen. Prüfen, entscheiden und festschreiben bleibt bei Ihnen.",
       en: "A SmartFormular looks like a familiar form – and works with you. It helps you fill it in, checks for completeness and takes the first steps of the casework while you are still typing. Checking, deciding and finalising stay with you." },
-    seitentitel: { de: "SmartFormular: Werkzeuge für Buchhaltung und Jahresabschluss | robin.vision", en: "SmartFormular: tools for bookkeeping and year-end accounts | robin.vision" },
+    seitentitel: { de: "SmartFormular: Buchhaltung und Abschluss | robin.vision", en: "SmartFormular: bookkeeping and year-end | robin.vision" },
     knopf: { de: "Zu smartformular.ai", en: "To smartformular.ai" },
     werkzeuge: {
       de: [

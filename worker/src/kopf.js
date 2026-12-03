@@ -42,7 +42,7 @@ export function kopf(lang, up, { aktiv = null, andere = "", andereText = "" } = 
 // Goch im Kopf der Unterseiten („Ein Tal“, Schritt 4, 11.11.2026): ein Himmelsstreifen mit festem Platz unter dem Seitenkopf,
 // damit nichts springt, wenn goch-seite.js nach dem Laden Goch auf seinen Ast setzt. Ist Goch ausgeschaltet, bleibt der
 // Streifen leer. Schalter, Blatt und Stile holt goch-seite.js aus der Startseite – hier steht nur der Platz.
-export const GOCH_SKRIPT = "goch-seite.js?v=20261202-studio";
+export const GOCH_SKRIPT = "goch-seite.js?v=20261203-ast";
 // Goch kennt die Seite (Schritt 5): Gruß und Einstiegsfragen je Seitenart, in der Sprache der Seite. Der Gruß steht als kleine
 // Blase neben Goch und als erster Satz im Gespräch; er kommt aus der Seite, nicht vom Worker. Die Fragen ersetzen die der
 // Startseite. Auf Profil- und Blogseiten führt Goch zu Studio und Produkten.
@@ -81,7 +81,7 @@ export const gochKopf = (up, tal = true, art = "", lang = "de") => {
 // (tests/site_test.mjs vergleicht beide); die Versionsangabe ist die der Startseite, damit der Browser die Datei nur einmal lädt.
 // Ohne landscape.js (Fehler, blockiert) bleibt die Seite in den Tagfarben. Bilder der Landschaft laden weiter erst nach dem
 // Laden der Seite (goch-seite.js).
-export const LANDSCHAFT_SKRIPT = "landscape.js?v=20261207b";
+export const LANDSCHAFT_SKRIPT = "landscape.js?v=20261207c";
 export const nachtKopf = up => `<script src="${up}${LANDSCHAFT_SKRIPT}"></script>\n<script>window.RJLLandscape?.prepare();</script>\n`;
 export const NACHT_START = `<script>window.RJLLandscape?.prepare();</script>\n`;
 export const NACHT_CSS = `:root {

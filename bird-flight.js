@@ -164,5 +164,13 @@
   // finish() die Sitzpose.
   if (motion.matches) finish();
   else { pose('arriving', true); scene.dataset.state = 'arriving'; }
-  prepare();
+  // Flugbilder erst nach dem load-Ereignis anfordern (03.12.2026): Vorher teilten sie sich die Leitung mit Ast, Landschaft
+  // und Schrift (rund 290 KB am Handy) und verzögerten das erste vollständige Bild. Geflogen wird weiter erst, wenn alle
+  // vier Posen dekodiert sind. Auf den Unterseiten lädt goch-seite.js dieses Skript nach dem Laden: dann sofort.
+  // Obergrenze ab Skriptstart wie bisher: Hat der Anflug nach 10 s nicht begonnen (sehr langsames Laden), sitzt Goch.
+  if (document.readyState === 'complete') prepare();
+  else {
+    window.addEventListener('load', prepare, { once: true });
+    setTimeout(() => { if (!ready && !request && scene.dataset.state === 'arriving') { window.removeEventListener('load', prepare); generation++; finish(); } }, 10000);
+  }
 })();

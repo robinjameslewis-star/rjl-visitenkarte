@@ -215,6 +215,19 @@ const datumText = (iso, lang) => {
 
 // Gemeinsamer Rahmen der Werkzeugseiten und der Seite „Über mich“ (ueber_mich.js): Seitenkopf (kopf.js) mit Wortmarke, Seiten,
 // Termin und Menü, Fuß, Newsletter-Skript; css ergänzt die Stile der Seite, aktiv markiert den Menüpunkt dieser Seite
+// Bild zum Teilen (1200 × 630), wenn eine Seite kein eigenes hat (03.12.2026): dasselbe wie auf der Startseite, damit jede
+// Seite in LinkedIn, Messengern und Suchvorschauen ein Bild zeigt.
+export const TEILEN_STANDARD = "assets/teilen.jpg";
+// Meta-Beschreibung höchstens max Zeichen (03.12.2026): ganze Sätze, solange sie passen; sonst bis zur letzten Wortgrenze mit „…“.
+export function kuerzen(text, max = 160) {
+  text = String(text).replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  let out = "";
+  for (const s of text.split(/(?<=[.!?])\s+/)) { const mit = out ? out + " " + s : s; if (mit.length > max) break; out = mit; }
+  if (out) return out;
+  const schnitt = text.slice(0, max - 1);
+  return schnitt.slice(0, schnitt.lastIndexOf(" ")).replace(/[\s,;:–-]+$/, "") + "…";
+}
 export function rahmen({ lang, up, titel, seitentitel = "", beschr, canonical, alternates = [], head = "", css = "", main, aktiv = null, bild = "", goch = false }) {
   const andere = (alternates.find(a => a.lang !== lang) || {}).href || "";
   const t = T[lang];
@@ -235,7 +248,11 @@ ${alternates.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${a.href
 <meta property="og:description" content="${esc(beschr)}">
 <meta property="og:locale" content="${lang === "en" ? "en_GB" : "de_DE"}">
 <meta property="og:url" content="${canonical}">
-${bild ? `<meta property="og:image" content="${SITE}${bild}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`}
+<meta property="og:image" content="${SITE}${bild || TEILEN_STANDARD}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}${bild || TEILEN_STANDARD}">
 <style>
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("${up}assets/fonts/eb-garamond-latin.woff2") format("woff2"); }
 :root { --green: #0B3D2E; --copper: #B8724F; --ink: #1F1F1F; --ink-soft: #5C5C5C; --ink-muted: #9A9A9A; --line: #D6D9D6; --paper: #F3EFE5;

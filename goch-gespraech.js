@@ -84,7 +84,9 @@
   let miniLeben = null, miniBaut = false;
   const schnabel = () => { if (miniLeben) { const s = scene.dataset.schnabel; miniLeben.kopf(s === 'halb' || s === 'offen' ? s : 'rest'); mini.dataset.schnabel = s || 'zu'; } };
   function miniLaden() {
-    mini.querySelectorAll('.goch-mini-vogel, .goch-mini-ast').forEach(img => { if (!img.getAttribute('src')) img.src = img.dataset.src; });
+    // Der kleine Ast nimmt die Fassung, die der große Ast schon geladen hat (srcset, 03.12.2026) – sonst käme ast.webp (2800 px) neu dazu.
+    const gross = scene.querySelector('.branch img'), schon = gross && /\/assets\/ast(-\d+)?\.webp$/.test(gross.currentSrc || '') ? gross.currentSrc : '';
+    mini.querySelectorAll('.goch-mini-vogel, .goch-mini-ast').forEach(img => { if (!img.getAttribute('src')) img.src = (img.classList.contains('goch-mini-ast') && schon) || img.dataset.src; });
     if (miniBaut || ruhig.matches || !window.GochLeben) return;
     miniBaut = true;
     const basis = (window.RJLWurzel || '') + 'figuren/goch/';

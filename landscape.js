@@ -261,6 +261,9 @@ if (typeof window !== 'undefined' && window.RJLLandscape) window.RJLLandscape.in
       const want = m && m[1] + (bestand ? 'bestand/' : '') + m[2];
       if (m && src !== want) img.setAttribute(attr, want);
     });
+    // Kleinere Fassungen des langen Asts (srcset) gelten nur mit Landschaft; ohne sie ruhen sie wie in applyLandscape (admin.js).
+    const [weg, hin] = bestand ? ['srcset', 'data-srcset-landschaft'] : ['data-srcset-landschaft', 'srcset'];
+    if (img.hasAttribute(weg)) { img.setAttribute(hin, img.getAttribute(weg)); img.removeAttribute(weg); }
   });
   if (!wantOn && (root.classList.contains('landscape-off') || document.body.dataset.landschaft === 'aus')) {
     root.classList.add('landscape-off');

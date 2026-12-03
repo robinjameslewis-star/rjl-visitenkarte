@@ -28,11 +28,14 @@ check(s === "aus" ? bestand === 6 : bestand === 0, `Bildpfade passen zum Schalte
 check(p.filter(x => x.startsWith("figuren/goch/bilder/")).length === 5 && p.filter(x => x.startsWith("assets/")).length === 1, "Vogel aus dem Figurenpaket, Ast aus assets/", p.join(", "));
 check(branchWidth(html) === (s === "aus" ? 1153 : 2800), "Astbreite passt zum Schalter", branchWidth(html));
 const pre = preloads(html);
-// Flugposen stehen zweimal im <head>: die 1024er-Fassung fürs Handy (bis 720 px) und das Original (ab 721 px), je mit media.
-const gross = x => x.replace(/(flugpose-[^/]+?)-1024\.webp$/, "$1.webp");
-check(pre.length >= 9 && pre.every(x => p.includes(gross(x))) && pre.filter(x => x !== gross(x)).length === 4, "Vorabladen im <head> nennt genau die Bilder der Szene (Flugposen in Handy- und Originalfassung)", pre.join(", "));
-const medien = [...html.matchAll(/<link rel="preload" as="image" href="[^"]*flugpose-[^"]+?(-1024)?\.webp" media="([^"]+)"/g)].map(m => [!!m[1], m[2]]);
-check(medien.length === 8 && medien.every(([klein, m]) => m.includes(klein ? "(max-width: 720px)" : "(min-width: 721px)")), "jede Flugpose lädt nur in einer Fassung vor (Handy oder Original)", JSON.stringify(medien.slice(0, 2)));
+// Seit 03.12.2026 lädt der <head> nur noch die Sitzpose vor. Die vier Flugposen fordert bird-flight.js erst nach dem
+// load-Ereignis an (vorher je zwei preload-Zeilen mit media für Handy und Original, rund 290 KB vor dem ersten vollständigen
+// Bild am Handy); geflogen wird weiter erst, wenn alle vier dekodiert sind (tests/bird-flight.test.cjs).
+check(pre.length >= 1 && pre.every(x => p.includes(x)) && !pre.some(x => /flugpose-/.test(x)), "Vorabladen im <head> nennt nur Bilder der Szene, keine Flugpose", pre.join(", "));
+check(/readyState === 'complete'\) prepare\(\)/.test(readFileSync(root + "bird-flight.js", "utf8")) && /addEventListener\('load', prepare/.test(readFileSync(root + "bird-flight.js", "utf8")), "Flugposen laden erst nach dem load-Ereignis (bird-flight.js)");
+// Ast mit kleineren Fassungen (srcset, 03.12.2026): nur mit Landschaft; ohne ruht die Liste in data-srcset-landschaft
+const srcset = h => ((scene(h).match(/ srcset="([^"]+)"/) || [])[1] || "").split(",").map(x => x.trim().split(" ")[0]).filter(Boolean);
+check(s !== "an" || (srcset(html).length === 3 && srcset(html).every(x => /^assets\/ast(-\d+)?\.webp$/.test(x) && (() => { try { return readFileSync(root + x).length > 1000; } catch { return false; } })())), "Ast: srcset mit drei vorhandenen Fassungen", srcset(html).join(", "));
 
 // 2. Umschalten in beide Richtungen
 const on = applyLandscape(html, "an"), off = applyLandscape(on, "aus");
@@ -43,6 +46,7 @@ check(spaet(html).length === 3 && spaet(on).every(isLive) && spaet(off).every(is
 check(/'data-src-spaet'/.test(readFileSync(root + "landscape.js", "utf8")), "landscape.js tauscht auch die Schnabelposen");
 check(applyLandscape(html, s) === html && applyLandscape(on, "an") === on, "Umschalten auf den bestehenden Zustand ändert nichts");
 check((s === "aus" ? off : on) === html, "Rundreise an → aus liefert die Datei unverändert zurück");
+check(!/ srcset="/.test(scene(off)) && / data-srcset-landschaft="/.test(scene(off)) && srcset(on).length === 3, "aus: srcset des langen Asts ruht in data-srcset-landschaft, an: wieder da");
 const rest = h => h.replace(scene(h), "").replace(/<link rel="preload" as="image"[^>]*>/g, "").replace(/data-landschaft="(an|aus)"/, "").replace(/ data-landschaft-satz="[a-z0-9-]*"/, "");
 check(rest(on) === rest(html), "außerhalb von Szene, Vorabladen und Schalter bleibt alles unberührt");
 // Übergang: Die neue Redaktion schaltet auch eine Startseite mit den alten Pfaden (alles in assets/) richtig um –

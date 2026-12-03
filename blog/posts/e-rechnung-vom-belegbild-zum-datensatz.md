@@ -4,7 +4,7 @@ date: 2026-09-25
 lang: de
 translation: e-invoicing-from-invoice-image-to-data-record
 status: published
-summary: "Die letzte Daseinsberechtigung für das Belegbild ist mit der Neufassung von § 14 Abs. 1 UStG zum 01.01.2025 und der Anpassung der GoBD (Rz. 76, 118 und 119) durch das BMF-Schreiben vom 14.07.2025 entfallen."
+summary: "Mit § 14 Abs. 1 UStG in der Fassung ab 01.01.2025 und der Anpassung der GoBD durch das BMF-Schreiben vom 14.07.2025 ist das Belegbild überflüssig geworden."
 ---
 
 ![Grafik: Papierrechnungen, deren Zeilen als Datenstrom nach rechts fließen; darüber gleitet ein Rotkehlchen.](bilder/e-rechnung-belegbild-datensatz.jpg)

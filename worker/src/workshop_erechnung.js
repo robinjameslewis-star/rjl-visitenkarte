@@ -43,7 +43,7 @@ const TEXT = {
   en: {
     titel: "E-invoicing workshop (in German)",
     seitentitel: "E-invoicing workshop, self-study – robin.vision",
-    beschr: "E-invoicing workshop in your own browser: in about 45 minutes, receive, read and check e-invoices, what applies when, your own roadmap to 2028. Free until 7 January 2027.",
+    beschr: "E-invoicing workshop in your browser: about 45 minutes to receive, read and check e-invoices, what applies when, a roadmap to 2028. Free until 7 January 2027.",
     untertitel: "Self-study, about 45 minutes, in your own browser",
     text: "Since 2025, businesses in Germany must be able to receive e-invoices; from 2027 and 2028 they must also issue them. In about 45 minutes, this workshop shows what an e-invoice is, how to receive, read and check one, and what applies to your business and when. You finish with your own roadmap to 2028.",
     punkte: [
@@ -109,5 +109,7 @@ ${newsletterKasten(lang, up, "impuls")}
     hasCourseInstance: [{ "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT45M" }] }).replace(/</g, "\\u003c");
   return rahmen({ goch: "erechnung", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
     alternates: [{ lang, href: canonical }, { lang: andere, href: workshopErechnungUrl(andere) }],
-    head: `<script type="application/ld+json">${kurs}</script>\n`, css: CSS, main, aktiv: "workshops" });
+    // Das Standbild des Videos ist am Handy das größte Element im ersten Bild (LCP): früh und mit Vorrang laden (03.12.2026).
+    // Adresse genau wie poster in workshopVideo, sonst lädt der Browser es zweimal.
+    head: `<link rel="preload" as="image" href="${up}assets/videos/workshop-e-rechnung-ausschnitt.jpg" fetchpriority="high">\n<script type="application/ld+json">${kurs}</script>\n`, css: CSS, main, aktiv: "workshops" });
 }
