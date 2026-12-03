@@ -4,7 +4,8 @@
 // Schreibt nur Seiten; Löschungen meldet es, führt sie aber nicht aus. Danach: Tests, committen, PR.
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { parseSettings, parsePost, buildBlog, POSTS_DIR, SETTINGS_PATH, IMAGES_DIR } from "../worker/src/blog.js";
+import { parseSettings, parsePost, buildBlog, POSTS_DIR, SETTINGS_PATH, IMAGES_DIR, BILD_MASSE_PATH } from "../worker/src/blog.js";
+import { ordnerMasse } from "./bildmasse.mjs";
 import { WERKZEUGE, werkzeugPfad, werkzeugFelder } from "../worker/src/werkzeug.js";
 
 const SITE_URL = "https://robin.vision/"; // wie SITE_URL in worker/wrangler.toml
@@ -18,7 +19,10 @@ const eintraege = readdirSync("blog");
 const UMZUG_FELDER = JSON.parse(readFileSync("tools/umzug-felder.json", "utf8")).felder;
 const felder = Object.fromEntries(WERKZEUGE.map(w => { if (w.umgezogen && UMZUG_FELDER[w.id]) return [w.id, UMZUG_FELDER[w.id]]; try { return [w.id, werkzeugFelder(readFileSync(werkzeugPfad(w.id), "utf8"))]; } catch { return [w.id, null]; } }));
 const werkzeuge = WERKZEUGE.map(w => ({ ...w, datum: (felder[w.id] && felder[w.id].datei || {}).datum }));
-const { changes } = buildBlog({
+// Maße der Bilder (width/height in den Beiträgen, 03.12.2026): aus den Dateien gelesen und für die Redaktion abgelegt
+const bildMasse = ordnerMasse(IMAGES_DIR), masseText = JSON.stringify(bildMasse, null, 1) + "\n";
+if ((() => { try { return readFileSync(BILD_MASSE_PATH, "utf8"); } catch { return null; } })() !== masseText) { writeFileSync(BILD_MASSE_PATH, masseText); console.log("  geändert    ", BILD_MASSE_PATH); }
+const { changes } = buildBlog({ bildMasse,
   settings, posts, homepage: readFileSync("index.html", "utf8"), siteUrl: SITE_URL, images: readdirSync(IMAGES_DIR), werkzeuge, werkzeugFelder: felder,
   existingDirs: eintraege.filter(n => statSync(join("blog", n)).isDirectory()), existingFiles: eintraege.filter(n => statSync(join("blog", n)).isFile()),
 });

@@ -16,6 +16,8 @@ export const SETTINGS_PATH = "blog/blog.json";
 const LINK_START = "<!-- redaktion:blog-link -->", LINK_END = "<!-- /redaktion:blog-link -->";
 const SECTION_START = "<!-- redaktion:blog-section -->", SECTION_END = "<!-- /redaktion:blog-section -->";
 export const IMAGES_DIR = "blog/bilder";
+// Maße der Bilder in IMAGES_DIR (03.12.2026), gepflegt von tools/blog-seiten-bauen.mjs; die Redaktion liest sie beim Veröffentlichen.
+export const BILD_MASSE_PATH = "blog/bilder/masse.json";
 export const EN_DIR = "en"; // englische Beitragsliste und englischer Feed: blog/en/
 const RESERVED_SLUGS = ["posts", "bilder", EN_DIR];
 const TEASER_COUNT = 5;
@@ -132,9 +134,12 @@ export function makeRenderer() {
   // von der jeweiligen Seite aus (Beitrag: ../, Vorschau: absolute Adresse); sonst nur https.
   const imageUrl = (u, imgBase) => /^bilder\/[a-z0-9._-]+$/i.test(u) ? (imgBase || "") + u : safeUrl(u);
 
-  function inline(text, imgBase) {
+  // masse (03.12.2026): Name im Ordner bilder/ → [Breite, Höhe] aus blog/bilder/masse.json. Mit Maßen reserviert der Browser den
+  // Platz, bevor das Bild geladen ist; der Text darunter springt nicht mehr (CLS).
+  function inline(text, imgBase, masse) {
     let s = esc(text);
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => { const src = imageUrl(url, imgBase); return src ? `<img src="${esc(src)}" alt="${alt}" loading="lazy">` : alt; });
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => { const src = imageUrl(url, imgBase), wh = masse && url.startsWith("bilder/") && masse[url.slice(7)];
+      return src ? `<img src="${esc(src)}" alt="${alt}"${wh ? ` width="${+wh[0]}" height="${+wh[1]}"` : ""} loading="lazy">` : alt; });
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => safeUrl(url) ? `<a href="${esc(url)}"${/^https?:/i.test(url) ? ' rel="noopener"' : ""}>${label}</a>` : label);
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -149,12 +154,12 @@ export function makeRenderer() {
     en: { kicker: "Video · YouTube", load: "Load video", note: "Clicking loads content from YouTube (Google).", privacy: "Privacy" },
   };
 
-  function renderMarkdown(md, imgBase, lang = "de") {
+  function renderMarkdown(md, imgBase, lang = "de", masse = null) {
     const blocks = String(md).replace(/\r\n?/g, "\n").split(/\n{2,}/).map(b => b.replace(/^\n+|\n+$/g, "")).filter(Boolean);
     const out = [];
     for (const block of blocks) {
       const lines = block.split("\n");
-      const il = t => inline(t, imgBase);
+      const il = t => inline(t, imgBase, masse);
       const yt = lines[0].trim().match(YT);
       if (yt && lines.length <= 2) {
         const t = YT_TEXT[lang] || YT_TEXT.de, title = lines[1] ? il(lines[1].trim()) : "";
@@ -172,7 +177,7 @@ export function makeRenderer() {
           out.push(`<a class="ref" href="${esc(card[2])}" rel="noopener"><span class="ref-host">${esc(host)}</span><span class="ref-title">${inline(card[1], imgBase)}</span>${rest ? `<span class="ref-text">${inline(rest, imgBase).replace(/\n/g, "<br>")}</span>` : ""}</a>`);
           continue;
         }
-        out.push(`<blockquote>${renderMarkdown(inner.join("\n"), imgBase, lang)}</blockquote>`); continue;
+        out.push(`<blockquote>${renderMarkdown(inner.join("\n"), imgBase, lang, masse)}</blockquote>`); continue;
       }
       if (lines.every(l => /^[-*]\s+/.test(l))) { out.push("<ul>" + lines.map(l => `<li>${il(l.replace(/^[-*]\s+/, ""))}</li>`).join("") + "</ul>"); continue; }
       if (lines.every(l => /^\d+\.\s+/.test(l))) { out.push("<ol>" + lines.map(l => `<li>${il(l.replace(/^\d+\.\s+/, ""))}</li>`).join("") + "</ol>"); continue; }
@@ -215,8 +220,18 @@ export function sprachwechsel(lang, up, slug = "") {
 }
 const sprachlink = w => `<a href="${esc(w.href)}" lang="${w.lang}" hreflang="${w.lang}">${w.label}</a>`;
 
-function shell({ wechsel, gochArt = "impulse", lang, title, description, depth, main, siteUrl, canonical, base, og = {}, allHref, newsletter = true, jsonld = "" }) {
+// <title> höchstens 60 Zeichen (Suchergebnisse kürzen sonst selbst, 03.12.2026): Überschrift mit „ – robin.vision“; ist das zu
+// lang, nur der Haupttitel vor „ – “ mit Zusatz, sonst die Überschrift allein. og:title und <h1> tragen weiter die ganze Überschrift.
+export function kurztitel(title) {
+  const voll = `${title} – robin.vision`, haupt = String(title).split(" – ")[0];
+  if (voll.length <= 60) return voll;
+  if (haupt !== title && `${haupt} – robin.vision`.length <= 60) return `${haupt} – robin.vision`;
+  return title;
+}
+function shell({ wechsel, gochArt = "impulse", lang, title, description, depth, main, siteUrl, canonical, base, og = {}, allHref, newsletter = true, jsonld = "", alternates = [] }) {
   const up = base || "../".repeat(depth), t = T[lang];
+  // Ohne eigenes Bild das allgemeine Bild zum Teilen der Startseite (1200 × 630, 03.12.2026)
+  const teilen = og.image || (siteUrl ? `${siteRoot(siteUrl)}assets/teilen.jpg` : "");
   // Jede Sprache bleibt unter sich: Startseite, Liste und Feed in der Sprache der Seite
   const homeHref = up + (lang === "en" ? "?lang=en" : ""), feedHref = `${up}blog/${lang === "en" ? EN_DIR + "/" : ""}feed.xml`;
   allHref = allHref || (depth > 1 ? "../" : "./");
@@ -225,21 +240,22 @@ function shell({ wechsel, gochArt = "impulse", lang, title, description, depth, 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} – robin.vision</title>
+<title>${esc(kurztitel(title))}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="${up}assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="robin.vision – ${lang === "en" ? "Food for Thought" : "Impulse"}" href="${feedHref}">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ""}
-<meta property="og:site_name" content="robin.vision">
+${alternates.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${esc(a.href)}">\n`).join("")}<meta property="og:site_name" content="robin.vision">
 <meta property="og:type" content="${og.type || "website"}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:locale" content="${lang === "en" ? "en_GB" : "de_DE"}">
 ${canonical ? `<meta property="og:url" content="${esc(canonical)}">` : ""}
-${og.image ? `<meta property="og:image" content="${esc(og.image)}">` : ""}
+${teilen ? `<meta property="og:image" content="${esc(teilen)}">` : ""}
 ${og.published ? `<meta property="article:published_time" content="${og.published}">` : ""}
-<meta name="twitter:card" content="${og.image ? "summary_large_image" : "summary"}">
+<meta name="twitter:card" content="${teilen ? "summary_large_image" : "summary"}">
+${teilen ? `<meta name="twitter:image" content="${esc(teilen)}">` : ""}
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>\n` : ""}<style>
 @font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("${up}assets/fonts/eb-garamond-latin.woff2") format("woff2"); }
 :root { --green: #0B3D2E; --copper: #B8724F; --ink: #1F1F1F; --ink-soft: #5C5C5C; --ink-muted: #9A9A9A; --line: #D6D9D6; --paper: #F3EFE5;
@@ -322,14 +338,14 @@ export function shareImage(post, siteUrl, images = []) {
   return firstImage(post.body, siteUrl) || (siteUrl && images.includes(`${CARD_PREFIX}${post.slug}.jpg`) ? `${siteUrl}blog/bilder/${CARD_PREFIX}${post.slug}.jpg` : "");
 }
 
-export function renderPostPage(post, settings, siteUrl, base, images = [], translation = "") {
+export function renderPostPage(post, settings, siteUrl, base, images = [], translation = "", masse = null) {
   siteUrl = siteRoot(siteUrl);
   base = siteRoot(base);
   const wechsel = sprachwechsel(post.lang, base || "../../", translation);
   const main = `<article lang="${post.lang}">
 <h1>${esc(post.title)}</h1>
 <p class="meta"><time datetime="${post.date}">${dateText(post.date, post.lang)}</time> · ${sprachlink(wechsel)}</p>
-${renderMarkdown(post.body, base ? base + "blog/" : "../", post.lang)}
+${renderMarkdown(post.body, base ? base + "blog/" : "../", post.lang, masse)}
 </article>
 <script>
 document.querySelectorAll(".yt-play").forEach(function (b) {
@@ -350,7 +366,9 @@ document.querySelectorAll(".yt-play").forEach(function (b) {
     publisher: { "@type": "Person", name: "Robin James Lewis", ...(siteUrl ? { url: siteUrl } : {}) } }).replace(/</g, "\\u003c");
   return shell({ wechsel, gochArt: "impuls", lang: post.lang, title: post.title, description, depth: 2, main,
     siteUrl, canonical, base, allHref: post.lang === "en" ? `../${EN_DIR}/` : "../",
-    og: { type: "article", image, published: post.date }, jsonld });
+    og: { type: "article", image, published: post.date }, jsonld,
+    // Sprachfassungen für Suchmaschinen (hreflang, 03.12.2026): nur wenn beide veröffentlicht sind (translation)
+    alternates: canonical && translation ? [{ lang: post.lang, href: canonical }, { lang: post.lang === "en" ? "de" : "en", href: `${siteUrl}blog/${translation}/` }] : [] });
 }
 
 // Liste einer Sprache: Deutsch unter blog/, Englisch unter blog/en/ – jeweils nur Beiträge dieser Sprache.
@@ -366,7 +384,8 @@ ${intro ? `<p class="intro">${esc(intro)}</p>` : ""}
 ${own.length ? `<ul class="list">\n${items}\n</ul>` : `<p class="intro">${t.empty}</p>`}`;
   // Meta-Beschreibung mit Inhalt statt nur dem Leitsatz (Textprüfung, Hebel 10); der Leitsatz bleibt sichtbar
   return shell({ wechsel, lang, title, description: t.liste, depth: en ? 2 : 1, main, allHref: "./",
-    siteUrl, canonical: siteUrl ? `${siteUrl}blog/${en ? EN_DIR + "/" : ""}` : "" });
+    siteUrl, canonical: siteUrl ? `${siteUrl}blog/${en ? EN_DIR + "/" : ""}` : "",
+    alternates: siteUrl ? [{ lang: "de", href: `${siteUrl}blog/` }, { lang: "en", href: `${siteUrl}blog/${EN_DIR}/` }] : [] });
 }
 
 export function renderFeed(posts, settings, siteUrl, lang = "de") {
@@ -492,7 +511,8 @@ ${items}
 // Alles zusammen: aus Einstellungen, Beiträgen und Startseite die Dateiänderungen für einen Commit.
 // werkzeuge (WERKZEUGE aus werkzeug.js, hier nur durchgereicht): dann entstehen auch sitemap.xml und die Newsletter-Feeds;
 // werkzeugFelder: id → Felder der Werkzeugseite (werkzeugFelder aus werkzeug.js) für Datum der Fassung und „Was ist neu“
-export function buildBlog({ settings, posts, homepage, existingDirs = [], existingFiles = [], siteUrl, images = [], werkzeuge = null, werkzeugFelder = null }) {
+// bildMasse: Name → [Breite, Höhe] der Bilder in blog/bilder/ (blog/bilder/masse.json, BILD_MASSE_PATH), für width/height der Bilder.
+export function buildBlog({ settings, posts, homepage, existingDirs = [], existingFiles = [], siteUrl, images = [], werkzeuge = null, werkzeugFelder = null, bildMasse = null }) {
   const published = posts.filter(p => p.status === "published" && p.date).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
   const visible = settings.enabled && published.length > 0;
   const changes = [];
@@ -517,7 +537,7 @@ export function buildBlog({ settings, posts, homepage, existingDirs = [], existi
   for (const p of shown) {
     const match = bySlug.get(p.translation);
     const translation = match && match.lang !== p.lang && match.translation === p.slug ? match.slug : "";
-    changes.push({ path: `blog/${p.slug}/index.html`, content: renderPostPage(p, settings, siteUrl, undefined, images, translation) });
+    changes.push({ path: `blog/${p.slug}/index.html`, content: renderPostPage(p, settings, siteUrl, undefined, images, translation, bildMasse) });
   }
   // Quellordner (Beiträge, Bilder) sind keine Beitragsseiten – nie deren index.html löschen wollen, die es nicht gibt
   // (GitHub lehnt das Löschen einer fehlenden Datei mit „GitRPC::BadObjectState“ ab).

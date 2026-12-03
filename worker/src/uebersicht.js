@@ -32,8 +32,8 @@ export const MARKEN_ZIEL = { fibu: "produkte", downloads: "produkte", deklaratio
 const TEXT = {
   de: {
     titel: "Werkzeuge",
-    seitentitel: "Werkzeuge: Software und KI fürs Rechnungswesen | robin.vision",
-    beschr: "Software und KI-Lösungen für Rechnungswesen, Verwaltung und andere Geschäftsprozesse – vorgestellt auf robin.vision. Mit SmartFormular und vorgeschlagener Software anderer Anbieter.",
+    seitentitel: "Werkzeuge: Software und KI im Rechnungswesen | robin.vision",
+    beschr: "Software und KI-Lösungen für Rechnungswesen, Verwaltung und weitere Prozesse – vorgestellt auf robin.vision: SmartFormular und Software anderer Anbieter.",
     untertitel: "Software und KI-Lösungen für Rechnungswesen, Verwaltung und andere Geschäftsprozesse – eigene und empfohlene. Ausgewählte davon zeige ich in den Workshops an Fällen aus dem Alltag.",
     offen: "Manche Lösungen entwickle ich selbst, andere empfehle ich. Eigene Lösungen sind als solche gekennzeichnet.",
     ueberblickTitel: "Im Überblick", reiheLabel: "Werkzeuge", partnerTitel: "Anzeigen",
@@ -85,7 +85,7 @@ const TEXT = {
   en: {
     titel: "Tools",
     seitentitel: "Tools: accounting software and AI | robin.vision",
-    beschr: "Software and AI solutions for accounting, administration and other business processes – presented on robin.vision. With SmartFormular and suggested software from other providers.",
+    beschr: "Software and AI solutions for accounting, administration and other processes – presented on robin.vision: SmartFormular and software from other providers.",
     untertitel: "Software and AI solutions for accounting, administration and other business processes – my own and recommended ones. I show a selection of them in the workshops, using cases from everyday work.",
     offen: "Some solutions I develop myself, others I recommend. My own solutions are labelled as such.",
     ueberblickTitel: "At a glance", reiheLabel: "Tools", partnerTitel: "Ads",

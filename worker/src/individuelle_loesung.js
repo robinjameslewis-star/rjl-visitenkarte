@@ -16,8 +16,8 @@ const url = lang => SITE + LOESUNG.find(s => s.lang === lang).adresse;
 
 const TEXT = {
   de: {
-    titel: "Individuelle Lösung", seitentitel: "Individuelle Lösung: von der kleinen Hilfe bis zum marktreifen Produkt – robin.vision",
-    beschr: "Sie kommen mit einem Problem oder einer Idee, ich baue daraus die passende Lösung: von der kleinen Hilfe für einen Arbeitsschritt bis zum marktreifen Produkt mit eigener Marke und Website. Sie erhalten vorab ein Angebot.",
+    titel: "Individuelle Lösung", seitentitel: "Individuelle Lösung: von der Idee zum Produkt – robin.vision",
+    beschr: "Sie kommen mit einem Problem oder einer Idee, ich baue die passende Lösung: von der kleinen Hilfe bis zum marktreifen Produkt. Vorab erhalten Sie ein Angebot.",
     untertitel: "Sie kommen mit einem Problem oder einer Idee. Ich baue daraus die passende Lösung, von der kleinen Hilfe für einen Arbeitsschritt bis zum marktreifen Produkt.",
     stufe: "Stufe", stufen: [["kleine-loesung", "Kleine Lösung"], ["marktreifes-produkt", "Marktreifes Produkt"]],
     wasTitel: "Was es ist",
@@ -79,8 +79,8 @@ const TEXT = {
     andere: "This page in English",
   },
   en: {
-    titel: "Custom solution", seitentitel: "Custom solution: from a small helper to a market-ready product – robin.vision",
-    beschr: "You come to me with a problem or an idea, and I turn it into the solution that fits: from a small helper for one step of your work to a market-ready product with its own brand and website. You receive a quote first.",
+    titel: "Custom solution", seitentitel: "Custom solution: from idea to product – robin.vision",
+    beschr: "You bring a problem or an idea, I build the solution that fits: from a small helper to a market-ready product. You receive a quote first.",
     untertitel: "You come to me with a problem or an idea. I turn it into the solution that fits, from a small helper for one step of your work to a market-ready product.",
     stufe: "Stage", stufen: [["kleine-loesung", "Small solution"], ["marktreifes-produkt", "Market-ready product"]],
     wasTitel: "What it is",

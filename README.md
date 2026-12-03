@@ -33,7 +33,7 @@ aktiv, wenn `data-chat-endpoint` am `<body>` gesetzt ist – siehe unten und `wo
 - `tests/bundle_check.mjs` – prüft vor dem Deploy das gebündelte Worker-Paket (eingebetteter Renderer läuft ohne Bündler-Helfer, Seitenskript der Redaktion)
 - `tests/admin_test.py` – Prüfung des Blog-Editors (Werkzeuge, Karte/Video, Live-Vorschau, eigenes Fenster, lokale Sicherung) in Headless-Chrome gegen die Attrappe
 - `figuren/goch/bilder/vogel.webp` – Vogel-Ebene (Sitzpose; `bilder/bestand/vogel.webp` WebP q92 auf Weiß, 66 KB; Beine enden an der Astkante); bis 22.10.2026 unter `assets/`
-- `assets/ast.webp` – Ast-Ebene (verlustfreies WebP mit Transparenz, 48 KB), liegt vor dem Vogel
+- `assets/ast.webp` – Ast-Ebene (verlustfreies WebP mit Transparenz, 2800 px), liegt vor dem Vogel; dazu `ast-1677.webp` und `ast-838.webp` für `srcset` (seit 03.12.2026, `tools/landschaft-bilder.py`, `build_branch_sizes`) und `ast-1400.webp` für die Unterseiten
 - `assets/papier.jpg` – nahtlose Papierkachel
 - `assets/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`
 
@@ -61,8 +61,9 @@ an. Umsetzung: ein Inline-Skript im `<head>` setzt die Klasse `js`, die CSS-Rege
 blendet die Sitzpose aus, `bird-flight.js` startet im Zustand `arriving` und blendet per
 Inline-Stil ein – beim Flugstart, bei reduzierter Bewegung, Bildfehler, Zeitüberschreitung oder
 verborgenem Tab. Lädt `bird-flight.js` nicht, entfernt `onerror` die Klasse; ohne Skript sitzt der
-Vogel von Anfang an. Die Flugbilder werden per `<link rel=preload>` vorgeladen (nur ohne
-`prefers-reduced-motion`); die Sitzpose ist WebP statt PNG (66 statt 830 KB), der Ast
+Vogel von Anfang an. Die Flugbilder fordert `bird-flight.js` seit 03.12.2026 erst an, wenn der Ast geladen ist, spätestens beim `load`-Ereignis (vorher
+`<link rel=preload>` im `<head>`, rund 290 KB vor dem ersten vollständigen Bild am Handy); hat der Anflug 10 s nach dem
+Skriptstart nicht begonnen, sitzt Goch; die Sitzpose ist WebP statt PNG (66 statt 830 KB), der Ast
 verlustfreies WebP (48 statt 193 KB). Geprüft mit gedrosseltem Netz (1,5 Mbit/s): Ast leer →
 Anflug nach 3,9 s → Landung; die Sitzpose war vorher nie sichtbar.
 Bei `prefers-reduced-motion` bleibt die Sitzpose statisch; Flugbilder werden beim

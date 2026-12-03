@@ -79,6 +79,8 @@
         if (v === 'assets/ast.webp') v = 'assets/ast-1400.webp'; // halbe Breite genügt hier und spart rund 130 KB
         e.setAttribute(a, wurzel + v);
       }));
+      // srcset des Asts (Startseite, 03.12.2026) nennt relative Adressen; hier genügt ast-1400.webp aus src, also ohne Liste.
+      knoten.querySelectorAll('img[srcset], img[data-srcset-landschaft]').forEach(e => ['srcset', 'sizes', 'data-srcset-landschaft'].forEach(a => e.removeAttribute(a)));
       return document.importNode(knoten, true);
     };
     // Goch fliegt an wie auf der Startseite (Robin, 11.11.2026: bei jedem Auftritt): bird-flight.js lädt die Flugbilder erst

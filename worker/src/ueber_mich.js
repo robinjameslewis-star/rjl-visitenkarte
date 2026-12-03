@@ -17,7 +17,7 @@ export const ueberMichUrl = lang => SITE + UEBER_MICH.find(s => s.lang === lang)
 const TEXT = {
   de: {
     titel: "Über mich",
-    beschr: "Robin James Lewis aus Balingen: vom Handel über die Verwaltungsleitung eines Kulturzentrums zum Steuerfachangestellten. Werkzeuge und Workshops unter robin.vision, Ehrenamt, LinkedIn.",
+    beschr: "Robin James Lewis aus Balingen: vom Handel über die Verwaltungsleitung eines Kulturzentrums zum Steuerfachangestellten. Werkzeuge, Workshops, Ehrenamt.",
     meta: "Robin James Lewis · Balingen",
     alt: "Robin James Lewis, Porträt",
     beruf: "Steuerfachangestellter in Ausbildung",
@@ -57,7 +57,7 @@ const TEXT = {
   },
   en: {
     titel: "About me",
-    beschr: "Robin James Lewis from Balingen, Germany: from retail via running the administration of a cultural centre to certified tax clerk. Tools and workshops under robin.vision, voluntary work, LinkedIn.",
+    beschr: "Robin James Lewis from Balingen, Germany: from retail via running a cultural centre's administration to certified tax clerk. Tools, workshops, voluntary work.",
     meta: "Robin James Lewis · Balingen, Germany",
     alt: "Robin James Lewis, portrait",
     beruf: "Trainee tax clerk",

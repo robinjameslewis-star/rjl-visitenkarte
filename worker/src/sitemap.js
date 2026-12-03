@@ -47,7 +47,12 @@ export function renderSitemap({ siteUrl, posts = [], werkzeuge = [], seiten = SE
     if (!eigene.length) continue;
     eintrag(listen[lang], eigene.map(p => p.date).sort().at(-1), [alt("de", listen.de), alt("en", listen.en)]);
   }
-  for (const p of posts) eintrag(`${siteUrl}blog/${p.slug}/`, p.date);
+  // Sprachfassungen eines Beitrags (03.12.2026): nur, wenn beide veröffentlicht sind und aufeinander verweisen (wie buildBlog)
+  const bySlug = new Map(posts.map(p => [p.slug, p]));
+  for (const p of posts) {
+    const g = bySlug.get(p.translation), paar = g && g.lang !== p.lang && g.translation === p.slug;
+    eintrag(`${siteUrl}blog/${p.slug}/`, p.date, paar ? [alt(p.lang, `${siteUrl}blog/${p.slug}/`), alt(g.lang, `${siteUrl}blog/${g.slug}/`)] : []);
+  }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${eintraege.map(e => `  <url>

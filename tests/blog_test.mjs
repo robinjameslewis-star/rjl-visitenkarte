@@ -10,7 +10,8 @@ const tags = html => Object.fromEntries([...html.matchAll(/<meta (?:property|nam
 let t = tags(blog.renderPostPage({ ...base, body: "Text." }, blog.DEFAULT_SETTINGS, site, site));
 check(t["og:title"] === "Ein &lt;Titel&gt;" && t["og:description"] === "Kurz &amp; gut." && t["og:type"] === "article", "og:title/description/type maskiert");
 check(t["og:url"] === site + "blog/test/" && t["og:locale"] === "de_DE" && t["article:published_time"] === "2026-09-19", "og:url, Sprache, Datum");
-check(!("og:image" in t) && t["twitter:card"] === "summary", "ohne Bild: kein og:image, kleine Karte");
+// Seit 03.12.2026 trägt jede Seite ein Bild zum Teilen: ohne eigenes Bild das allgemeine der Startseite (assets/teilen.jpg, 1200 × 630).
+check(t["og:image"] === site + "assets/teilen.jpg" && t["twitter:image"] === site + "assets/teilen.jpg" && t["twitter:card"] === "summary_large_image", "ohne Bild: allgemeines Bild zum Teilen (assets/teilen.jpg)");
 
 t = tags(blog.renderPostPage({ ...base, body: "Text.\n\n![b](bilder/foto.jpg)" }, blog.DEFAULT_SETTINGS, site, site));
 check(t["og:image"] === site + "blog/bilder/foto.jpg" && t["twitter:card"] === "summary_large_image", "erstes Bild des Beitrags wird og:image");
@@ -86,6 +87,22 @@ check(t["og:type"] === "website" && t["og:url"] === site + "blog/", "Liste: og:t
 
 check(blog.firstImage("![x](https://a.b/c.png)", site) === "https://a.b/c.png" && blog.firstImage("![x](http://a.b/c.png)", site) === "", "fremde Bilder nur per https");
 check(blog.shareImage({ slug: "x", body: "" }, "", ["karte-x.jpg"]) === "", "ohne Seitenadresse kein Vorschaubild");
+
+// Suchmaschinen und Vorschauen (03.12.2026): <title> höchstens 60 Zeichen, Sprachfassungen als hreflang, Bilder mit Maßen
+check(blog.kurztitel("Regeln im Kopf") === "Regeln im Kopf – robin.vision" && blog.kurztitel("Das Ende des ERP, wie wir es kennen – warum interne Schnittstellen ein Zwischenschritt sind") === "Das Ende des ERP, wie wir es kennen – robin.vision"
+  && blog.kurztitel("Plan B für die Tage, an denen der Prozess nicht läuft") === "Plan B für die Tage, an denen der Prozess nicht läuft", "Titel: mit Zusatz, sonst Haupttitel, sonst Überschrift allein");
+{ const paar = blog.renderPostPage({ ...base, body: "Text." }, blog.DEFAULT_SETTINGS, site, undefined, [], "test-en");
+  const allein = blog.renderPostPage({ ...base, body: "Text." }, blog.DEFAULT_SETTINGS, site, undefined, [], "");
+  check(paar.includes(`<link rel="alternate" hreflang="de" href="${site}blog/test/">`) && paar.includes(`<link rel="alternate" hreflang="en" href="${site}blog/test-en/">`) && !allein.includes("hreflang=\"en\" href="), "hreflang nur mit veröffentlichter Sprachfassung, beide Richtungen");
+  const liste = blog.renderListPage([], blog.DEFAULT_SETTINGS, site, "en");
+  check(liste.includes(`<link rel="alternate" hreflang="de" href="${site}blog/">`) && liste.includes(`<link rel="alternate" hreflang="en" href="${site}blog/en/">`) && tags(liste)["og:image"] === site + "assets/teilen.jpg", "Listen: hreflang de/en und Bild zum Teilen"); }
+{ const mit = blog.renderPostPage({ ...base, body: "![b](bilder/foto.jpg)\n\nText.\n\n![c](bilder/zwei.jpg)" }, blog.DEFAULT_SETTINGS, site, undefined, [], "", { "foto.jpg": [1600, 838] });
+  // Das Titelbild bleibt träge geladen: sofort geladen verzögerte es das erste Bild (Slow 4G: 0,73 → 0,94 s, 03.12.2026).
+  check(mit.includes('<figure><img src="../bilder/foto.jpg" alt="b" width="1600" height="838" loading="lazy"></figure>') && mit.includes('<img src="../bilder/zwei.jpg" alt="c" loading="lazy">'), "Bilder mit bekannten Maßen tragen width/height, Bilder ohne bekannte Maße keine"); }
+{ // blog/bilder/masse.json (tools/blog-seiten-bauen.mjs) kennt jedes Bild mit seinen echten Maßen
+  const { readFileSync } = await import("node:fs"); const { ordnerMasse } = await import("../tools/bildmasse.mjs");
+  const root = new URL("..", import.meta.url).pathname, datei = JSON.parse(readFileSync(root + blog.BILD_MASSE_PATH, "utf8"));
+  check(JSON.stringify(datei) === JSON.stringify(ordnerMasse(root + blog.IMAGES_DIR)) && Object.keys(datei).length > 0, "blog/bilder/masse.json stimmt mit den Bildern überein (sonst node tools/blog-seiten-bauen.mjs)"); }
 
 console.log(fails ? `\n${fails} Prüfung(en) fehlgeschlagen.` : "\nBlog-Renderer in Ordnung.");
 process.exit(fails ? 1 : 0);
