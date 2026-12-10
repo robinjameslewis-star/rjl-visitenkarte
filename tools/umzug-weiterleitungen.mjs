@@ -10,11 +10,11 @@ const SF = "https://smartformular.ai/";
 export const ORDNER = [
   ["werkzeuge/e-rechnung-pruefen/", "e-rechnung-start/", "de"],
   ["werkzeuge/e-invoice-viewer/", "en/e-invoice-start/", "en"],
-  ["werkzeuge/buchungsstapel-generator/", "buchhaltung-start/", "de"],
-  ["werkzeuge/booking-batch-generator/", "en/bookkeeping-start/", "en"],
+  ["werkzeuge/buchungsstapel-generator/", "buchungsstapel-generator/", "de"],
+  ["werkzeuge/booking-batch-generator/", "en/booking-batch-generator/", "en"],
 ];
 export const DATEIEN = { "E-Rechnung-lite.html": "E-Rechnung-Start.html", "E-Invoice-Viewer.html": "E-Invoice-Start.html",
-  "Buchungsstapel-Generator.html": "Buchhaltung-Start.html", "Booking-Batch-Generator.html": "Bookkeeping-Start.html" };
+  "Buchungsstapel-Generator.html": "Buchungsstapel-Generator.html", "Booking-Batch-Generator.html": "Booking-Batch-Generator.html" };
 import { umzugSeite as seite } from "../worker/src/werkzeug.js";
 export { seite };
 const alle = (d) => readdirSync(d).flatMap(n => { const p = join(d, n); return statSync(p).isDirectory() ? alle(p) : [p]; });

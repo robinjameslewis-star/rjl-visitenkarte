@@ -49,8 +49,8 @@ export const WERKZEUGE = [
 // (Newsletter-Archiv, Lizenzdienst, Anbieter-Prüfung).
 export const SMARTFORMULAR = "https://smartformular.ai/";
 export const UMZUG = {
-  "buchungsstapel-generator": { url: SMARTFORMULAR + "buchhaltung-start/", name: "SmartFormular Buchhaltung Start", datei: "Buchhaltung-Start.html" },
-  "booking-batch-generator": { url: SMARTFORMULAR + "en/bookkeeping-start/", name: "SmartFormular Bookkeeping Start", datei: "Bookkeeping-Start.html" },
+  "buchungsstapel-generator": { url: SMARTFORMULAR + "buchungsstapel-generator/", name: "SmartFormular Buchungsstapel-Generator", datei: "Buchungsstapel-Generator.html" },
+  "booking-batch-generator": { url: SMARTFORMULAR + "en/booking-batch-generator/", name: "SmartFormular Booking Batch Generator", datei: "Booking-Batch-Generator.html" },
   "e-rechnung-pruefen": { url: SMARTFORMULAR + "e-rechnung-start/", name: "SmartFormular E-Rechnung Start", datei: "E-Rechnung-Start.html" },
   "e-invoice-viewer": { url: SMARTFORMULAR + "en/e-invoice-start/", name: "SmartFormular E-Invoice Start", datei: "E-Invoice-Start.html" },
 };

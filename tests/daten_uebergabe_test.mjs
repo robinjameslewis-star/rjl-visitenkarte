@@ -72,7 +72,7 @@ for (const [name, start] of [["Chrome", () => pw.chromium.launch({ channel: "chr
     check(p.url() === "https://robin.vision/werkzeuge/daten-uebergabe/", `${name}: ohne Entscheidung auch beim nächsten Besuch wieder die Übergabe`);
     await Promise.all([p.waitForURL(/smartformular\.ai/, { timeout: 8000 }).catch(() => {}), p.click("[data-ue-weiter]")]);
     await p.goto("https://robin.vision/werkzeuge/booking-batch-generator/Booking-Batch-Generator.html"); await p.waitForURL(/smartformular\.ai/, { timeout: 8000 }).catch(() => {});
-    check(p.url() === "https://smartformular.ai/en/bookkeeping-start/Bookkeeping-Start.html", `${name}: nach „weiter ohne Mitnehmen“ Weiterleitung, auch für die Werkzeug-Datei`);
+    check(p.url() === "https://smartformular.ai/en/booking-batch-generator/Booking-Batch-Generator.html", `${name}: nach „weiter ohne Mitnehmen“ Weiterleitung, auch für die Werkzeug-Datei`);
     await ctx.close(); }
   // 3. Parameter und Sprungmarke gehen mit (Stripe-Rückkehr, Reiter, Fassung im Newsletter)
   { const ctx = await b.newContext(); await umleiten(ctx); const p = await ctx.newPage();
