@@ -28,7 +28,7 @@ const TEXT = {
     ],
     // Absatz „Was robin.vision ist“ mit den vier Säulen (Robin, 21.11.2026, neues Konzept)
     robinVisionTitel: "Was robin.vision ist",
-    robinVision: "robin.vision ist mein Studio für KI-Lösungen, mit vier Teilen: eigene Lösungen mit eigener Marke wie SmartFormular, <a href=\"{werkzeuge}\">empfohlene Lösungen</a> anderer Anbieter, <a href=\"{workshops}\">Workshops</a>, in denen ich zeige, wie man damit arbeitet, und <a href=\"{loesung}\">individuelle Lösungen</a>, die ich für ein bestimmtes Problem baue.",
+    robinVision: "robin.vision ist mein Studio für KI-Lösungen, mit vier Teilen: eigene Lösungen mit eigener Marke wie SmartFormular und Webhain, <a href=\"{werkzeuge}\">empfohlene Lösungen</a> anderer Anbieter, <a href=\"{workshops}\">Workshops</a>, in denen ich zeige, wie man damit arbeitet, und <a href=\"{loesung}\">individuelle Lösungen</a>, mit denen ich Unternehmen oder Teilbereiche KI-nativ auf- oder umbaue.",
     stationenTitel: "Stationen",
     stationen: [
       ["2007–2016", "Einzelhandel: Verkäufer, später stellvertretender Marktleiter in einem Getränkefachmarkt."],
@@ -67,7 +67,7 @@ const TEXT = {
       "Under robin.vision I present <a href=\"{werkzeuge}\">tools</a> for accounting, administration and other business processes – such as SmartFormular, whose Bookkeeping Start and E-Invoice Start are free to try until 31 December 2026. From 2027 I will analyse processes with firms and companies, train their teams – including in <a href=\"{workshops}\">workshops</a> on AI literacy with EU AI Act training – and build with them on what works – using tools I recommend or develop myself. Every Friday I write a <a href=\"{impulse}\">Food for Thought</a> post on automation and AI in accounting.",
     ],
     robinVisionTitel: "What robin.vision is",
-    robinVision: "robin.vision is my studio for AI solutions, in four parts: my own solutions under their own brand, such as SmartFormular; <a href=\"{werkzeuge}\">recommended solutions</a> from other providers; <a href=\"{workshops}\">workshops</a> in which I show how to work with them; and <a href=\"{loesung}\">custom solutions</a> that I build for a specific problem.",
+    robinVision: "robin.vision is my studio for AI solutions, in four parts: my own solutions under their own brand, such as SmartFormular and Webhain; <a href=\"{werkzeuge}\">recommended solutions</a> from other providers; <a href=\"{workshops}\">workshops</a> in which I show how to work with them; and <a href=\"{loesung}\">custom solutions</a> that make businesses, or parts of them, AI-native.",
     stationenTitel: "Career",
     stationen: [
       ["2007–2016", "Retail: sales assistant, later deputy store manager at a beverage store."],

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://robin.vision/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robin.vision/"/>
@@ -33,13 +33,13 @@
   </url>
   <url>
     <loc>https://robin.vision/individuelle-loesung/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/individuelle-loesung/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/individuelle-loesung/en/"/>
   </url>
   <url>
     <loc>https://robin.vision/individuelle-loesung/en/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/individuelle-loesung/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/individuelle-loesung/en/"/>
   </url>
@@ -138,6 +138,18 @@
     <lastmod>2026-11-20</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/werkzeuge/smartformular/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/werkzeuge/smartformular/en/"/>
+  </url>
+  <url>
+    <loc>https://robin.vision/werkzeuge/webhain/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/werkzeuge/webhain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/werkzeuge/webhain/en/"/>
+  </url>
+  <url>
+    <loc>https://robin.vision/werkzeuge/webhain/en/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/werkzeuge/webhain/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/werkzeuge/webhain/en/"/>
   </url>
   <url>
     <loc>https://robin.vision/blog/</loc>

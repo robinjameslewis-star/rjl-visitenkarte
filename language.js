@@ -31,7 +31,6 @@
       messageEmailInvalid: 'Bitte prüfen Sie die E-Mail-Adresse.',
       messagePhoneInvalid: 'Bitte geben Sie eine Telefonnummer mit Vorwahl ein oder lassen Sie das Feld frei.',
       messageTextInvalid: 'Bitte beschreiben Sie Ihr Anliegen mit mindestens zehn Zeichen.',
-      webhainSkizze: 'Website mit Webhain skizzieren',
       messageError: 'Das Senden hat nicht geklappt. Bitte schreiben Sie mir direkt per E-Mail an robin@robin.vision.',
       messageNote: 'Ihre Angaben gehen per E-Mail an mich und werden nur für die Antwort verwendet. Einzelheiten stehen unter Impressum · Datenschutz.',
       // Newsletter „Impulse“ und Werkzeug (15.10.2026)
@@ -58,11 +57,9 @@
       // Über der Falz und „Über mich“ (Robin, 16.10.2026); seit 21.11.2026 darunter kleiner die Kernzeile (Robin: „Vorschlag 2“, „nur nich ganz so prominent“)
       slogan: 'Prozesse effizient gestalten', kernzeile: 'Ich baue und finde KI-Lösungen für Kanzleien und Unternehmen – und zeige, wie man damit arbeitet.',
       ctaTool: 'Werkzeuge ausprobieren', ctaWorkshops: 'Workshops für Ihr Team', ctaWorkshopsZusatz: 'KI-Kompetenz · E-Rechnung',
-      // Individuelle Lösung (Robin, 22.11.2026): Abschnitt ganz unten auf der Startseite, kein Knopf im Kopf; Beispiele wörtlich aus worker/src/individuelle_loesung.js (ideen)
-      loesungTitle: 'Individuelle Lösung', loesungKnopf: 'Aufgabe beschreiben', loesungBeispiele: 'Zum Beispiel:',
-      loesungLead: 'Sie können eine Aufgabe oder eine Produktidee anfragen. Ich prüfe, ob und wann ich sie umsetzen kann. Sie erhalten vorab ein Angebot. Es gibt zwei Stufen: die kleine Lösung für einen Arbeitsschritt und das marktreife Produkt mit eigener Marke, Website und Assistent, für den freien Markt oder für Ihr Team.',
-      loesungIdee1: 'Aus einem Stapel Bestandspläne eine durchsuchbare Übersicht', loesungIdee2: 'Ein Formular, das Angaben prüft, bevor sie ins System gehen',
-      loesungIdee3: 'Eine Auftragsannahme, die prüft, ob alles da ist, den Auftrag an die richtige Stelle gibt und dort die Bearbeitung vorbereitet', loesungIdee4: 'Eine Vorlage, die aus Ihren Daten einen fertigen Bericht macht',
+      // Individuelle Lösung (Robin, 22.11.2026): Abschnitt ganz unten auf der Startseite, kein Knopf im Kopf; seit 10.12.2026 ohne Beispiele
+      loesungTitle: 'Individuelle Lösung', loesungKnopf: 'Angebot anfragen', loesungTermin: 'Termin buchen',
+      loesungLead: 'Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.',
       aboutTitle: 'Über mich', aboutMore: 'Mehr über mich', navAbout: 'Über mich',
       // Workshops (Robin, 17.10.2026): KI-Workshop mit Unterweisung nach EU AI Act
       navWorkshops: 'Workshops', workshopsTitle: 'Workshop KI-Kompetenz', workshopsMore: 'Mehr zum Workshop', workshopsAnfrage: 'Workshop anfragen',
@@ -105,8 +102,8 @@
       gochZurSeite: 'Seite ansehen', gochVerkleinern: 'Gespräch verkleinern', gochLeisteHinweis: 'Hier mit Goch schreiben', gochMini: 'Zurück zu Goch', gochEinmal: 'Eine Frage sprechen', gochPlatz: 'Platz machen', gochPlatzWort: 'Gern. Ich warte oben auf Sie.', gochZweig: 'Goch zurückrufen',
       gochMiniFragen: 'Goch fragen', gochWortWer: 'Goch · KI-Figur',
       gochStation_werkzeuge: 'Hier finden Sie Werkzeuge für Rechnungswesen und Verwaltung.',
-      gochStation_il_was: 'Hier steht, was eine individuelle Lösung ist.', gochStation_il_fuer_wen: 'Hier sehen Sie, für wen das passt.',
-      gochStation_il_grenzen: 'Hier steht, was Robin nicht übernimmt.', gochStation_il_anfrage: 'Hier beschreiben Sie Robin Ihr Problem.',
+      gochStation_il_was: 'Hier steht, was KI-nativ bedeutet.',
+      gochStation_il_grenzen: 'Hier steht, was Robin nicht übernimmt.', gochStation_il_anfrage: 'Hier schreiben Sie Robin, was Sie vorhaben.',
       gochStation_workshops: 'Diesen Workshop leitet Robin selbst. Anfragen sind schon möglich.',
       gochStation_ws_erechnung: 'Durch diesen Workshop führe ich Sie selbst, etwa 45 Minuten im Browser.',
       gochStation_blog: 'Jeden Freitag gibt es einen neuen Impuls, immer mit Quellen.',
@@ -178,7 +175,6 @@
       messageEmailInvalid: 'Please check your email address.',
       messagePhoneInvalid: 'Please enter a phone number with its dialling code or leave the field blank.',
       messageTextInvalid: 'Please write at least ten characters in your message.',
-      webhainSkizze: 'Sketch a website with Webhain',
       messageError: "Sending didn't work. Please email me directly at robin@robin.vision.",
       messageNote: 'Your details are sent to me by email and used only to reply. Details under Legal notice · Privacy.',
       // Newsletter "Food for Thought" and tools (15.10.2026)
@@ -204,10 +200,8 @@
       title: 'robin.vision – Tools and workshops for businesses and firms',
       slogan: 'Streamlining processes', kernzeile: 'I build and find AI solutions for accounting firms and businesses – and show you how to work with them.',
       ctaTool: 'Try the tools', ctaWorkshops: 'Workshops for your team', ctaWorkshopsZusatz: 'AI literacy · e-invoicing',
-      loesungTitle: 'Custom solution', loesungKnopf: 'Describe your task', loesungBeispiele: 'For example:',
-      loesungLead: 'Tell me about a task or a product idea. I’ll let you know whether I can help and when I could start. You receive a quote first. There are two stages: a small solution for one step of your work, and a market-ready product with its own brand, website and assistant, for the open market or for your team.',
-      loesungIdee1: 'A searchable overview from a stack of as-built plans', loesungIdee2: 'A form that checks entries before they go into your system',
-      loesungIdee3: 'An order intake that checks everything is there, passes the job to the right person and prepares the work for them', loesungIdee4: 'A template that turns your data into a finished report',
+      loesungTitle: 'Custom solution', loesungKnopf: 'Request a quote', loesungTermin: 'Book an appointment',
+      loesungLead: 'Would you like to build or rebuild your business, or specific parts of it, as AI-native? Contact me now for a non-binding quote or book an appointment.',
       aboutTitle: 'About me', aboutMore: 'More about me', navAbout: 'About',
       // Workshops (Robin, 17.10.2026): AI literacy workshop with EU AI Act training
       navWorkshops: 'Workshops', workshopsTitle: 'AI literacy workshop', workshopsMore: 'More about the workshop', workshopsAnfrage: 'Enquire about a workshop',
@@ -249,8 +243,8 @@
       gochZurSeite: 'View the page', gochVerkleinern: 'Make the conversation smaller', gochLeisteHinweis: 'Write to Goch here', gochMini: 'Back to Goch', gochEinmal: 'Speak one question', gochPlatz: 'Make room', gochPlatzWort: "Sure. I'll wait for you at the top.", gochZweig: 'Call Goch back',
       gochMiniFragen: 'Ask Goch', gochWortWer: 'Goch · AI character',
       gochStation_werkzeuge: 'Here you will find tools for accounting and administration.',
-      gochStation_il_was: 'Here you can read what a custom solution is.', gochStation_il_fuer_wen: 'Here you can see who it is for.',
-      gochStation_il_grenzen: 'Here is what Robin does not take on.', gochStation_il_anfrage: 'Here you can describe your problem to Robin.',
+      gochStation_il_was: 'Here you can read what AI-native means.',
+      gochStation_il_grenzen: 'Here is what Robin does not take on.', gochStation_il_anfrage: 'Here you can tell Robin what you have in mind.',
       gochStation_workshops: 'Robin runs this workshop in person. Enquiries are already welcome.',
       gochStation_ws_erechnung: 'I guide you through this workshop myself, about 45 minutes in your browser.',
       gochStation_blog: 'A new piece every Friday, always with sources.',
