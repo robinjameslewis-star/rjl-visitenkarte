@@ -51,7 +51,7 @@ export const VORGESCHLAGEN = [
     bereich: { de: "KI-Skills", en: "AI skills" },
     text: { de: "SEO und GEO mit Claude: Andreas Schoba arbeitet mit selbst gebauten SEO-Skills und Grounding Pages, damit Unternehmen bei Google und in den Antworten von ChatGPT, Gemini und Perplexity auftauchen. Newsletter, Beratung und monatliche Betreuung. Angaben des Anbieters, Stand 19.11.2026.",
       en: "SEO and GEO with Claude: Andreas Schoba works with self-built SEO skills and grounding pages so that businesses show up on Google and in answers from ChatGPT, Gemini and Perplexity. Newsletter, consulting and monthly support. Provider's information as of 19 Nov 2026." } },
-  { id: "diffcraft", name: "diffcraft", anbieter: "diffcraft UG (haftungsbeschränkt)", url: "https://diffcraft.io/", seit: "2026-12-01",
+  { id: "diffcraft", name: "diffcraft", anbieter: "diffcraft UG", url: "https://diffcraft.io/", seit: "2026-12-01",
     quelle: "https://diffcraft.io/ und https://diffcraft.io/impressum/, abgerufen 01.12.2026",
     logo: "assets/partner/diffcraft.png", logoBreite: 108,
     bereich: { de: "Individuelle Lösung", en: "Custom solution" },
