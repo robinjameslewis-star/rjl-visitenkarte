@@ -918,8 +918,16 @@
   .message .actions .consent-button { background: var(--green); border-color: var(--green); color: var(--paper); }
   .message .actions .consent-button:disabled { opacity: .65; }
   .message .hint a, .message .fallback a { color: var(--green); text-underline-offset: .18em; }
-  .loesung-start .ws-teile { max-width: none; }
-  .loesung-start .ws-teile li { padding: 12px 0; }
+  /* Individuelle Lösung: Inhalt und Darstellung wie die Unterseite (Robin, 10.12.2026) */
+  .loesung-start > h3 { font: 400 clamp(21px, 2.3vw, 24px)/1.25 var(--serif); color: var(--green); margin: 30px 0 10px; }
+  .loesung-start > p:not(.lead, .cta) { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+  .blog-teaser .lo-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: none; }
+  .blog-teaser .lo-wahl li { padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); }
+  .lo-wahl strong, .lo-schritte strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
+  .lo-wahl span, .lo-schritte span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+  .lo-schritte { list-style: none; counter-reset: schritt; margin: 0; padding: 0; }
+  .blog-teaser .lo-schritte li { counter-increment: schritt; position: relative; padding: 18px 0 18px 58px; }
+  .lo-schritte li::before { content: counter(schritt); position: absolute; left: 0; top: 16px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--copper); border-radius: 50%; font: 400 18px/1 var(--serif); color: var(--copper); }
   .blog-teaser .impuls-mit-bild { display: flow-root; }
   .impuls-vorschaubild { display: block; width: 100%; aspect-ratio: 1600 / 838; object-fit: cover; border-radius: 4px; margin: 8px 0 14px; }
   #blog ul { max-width: none; }
@@ -927,8 +935,6 @@
     .blog-teaser .impuls-mit-bild { position: relative; min-height: 142px; padding-left: 35%; align-content: center; }
     .impuls-vorschaubild { position: absolute; left: 0; top: 16px; height: calc(100% - 32px); width: 31%; margin: 0; }
     .blog-teaser .impuls-mit-bild a { font-size: 27px; }
-    .loesung-start .ws-teile { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
-    .loesung-start .ws-teile li:last-child { border-bottom: 0; }
     .about p.lead { text-align: left; }
   }
 </style>
@@ -1182,6 +1188,22 @@
   <section class="blog-teaser loesung-start" id="individuelle-loesung" aria-labelledby="loesung-title">
     <h2 id="loesung-title"><a href="individuelle-loesung/" data-href-de="individuelle-loesung/" data-href-en="individuelle-loesung/en/" data-i18n="loesungTitle">Individuelle Lösung</a></h2>
     <p class="lead" data-i18n="loesungLead">Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.</p>
+    <h3 data-i18n="loesungWasTitel">Was KI-nativ heißt</h3>
+    <p data-i18n="loesungWas">In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.</p>
+    <h3 data-i18n="loesungMoeglichTitel">Was ich für Sie tun kann</h3>
+    <ul class="lo-wahl">
+      <li><strong data-i18n="loesungMoeglichATitel">Neues Unternehmen aufbauen</strong><span data-i18n="loesungMoeglichA">Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant.</span></li>
+      <li><strong data-i18n="loesungMoeglichBTitel">Bestehendes Unternehmen umbauen</strong><span data-i18n="loesungMoeglichB">Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt.</span></li>
+      <li><strong data-i18n="loesungMoeglichCTitel">Einzelnen Bereich auf- oder umbauen</strong><span data-i18n="loesungMoeglichC">Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher.</span></li>
+    </ul>
+    <h3 data-i18n="loesungAblaufTitel">So läuft es ab</h3>
+    <ol class="lo-schritte">
+      <li><strong data-i18n="loesungSchrittATitel">Sie melden sich</strong><span data-i18n="loesungSchrittA">Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin.</span></li>
+      <li><strong data-i18n="loesungSchrittBTitel">Wir sprechen darüber</strong><span data-i18n="loesungSchrittB">Wir sehen uns an, wie Sie heute arbeiten, und klären, wo KI Ihnen Arbeit abnehmen kann.</span></li>
+      <li><strong data-i18n="loesungSchrittCTitel">Sie erhalten ein Angebot</strong><span data-i18n="loesungSchrittC">Darin steht, was ich für Sie aufbaue oder umbaue. Das Angebot ist unverbindlich.</span></li>
+    </ol>
+    <h3 data-i18n="loesungVertraulichTitel">Vertrauliche Daten</h3>
+    <p data-i18n="loesungVertraulich">Mit vertraulichen Daten arbeite ich erst, wenn Datenschutz und Verschwiegenheit vertraglich geregelt sind.</p>
     <p class="cta"><a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Angebot anfragen</a><a class="cta-secondary" href="#kontakt" data-i18n="loesungTermin">Termin buchen</a></p>
   </section>
 
@@ -1361,7 +1383,7 @@
     zeigen();
   })();
 </script>
-<script src="language.js?v=20261210-entdecken" defer></script>
+<script src="language.js?v=20261210-loesung" defer></script>
 <script src="site.js?v=20261130" defer></script>
 <script src="goch.js?v=20261202-studio" defer></script>
 <script src="goch-audio.js?v=20261106" defer></script>

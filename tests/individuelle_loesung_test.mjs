@@ -1,7 +1,7 @@
 // Neues Konzept (Robin, 21.11.2026): Seite „Individuelle Lösung“, Kernzeile, SmartFormular als TaxTech und „Vorgeschlagen · robin.vision“, Satz zur Offenheit
 // auf „Werkzeuge“, Absatz „Was robin.vision ist“ auf „Über mich“, Goch kennt alles. Kein Netz.   node tests/individuelle_loesung_test.mjs
 import { readFileSync } from "node:fs";
-import { LOESUNG, loesungSeite } from "../worker/src/individuelle_loesung.js";
+import { LOESUNG, loesungSeite, loesungText } from "../worker/src/individuelle_loesung.js";
 import { ANFRAGE_TEXTE } from "../worker/src/anfrage_felder.js";
 import { EIGENE } from "../worker/src/partner.js";
 import { handleContact } from "../worker/src/contact.js";
@@ -57,10 +57,15 @@ const kopfKnoepfe = (start.match(/<p class="cta"><a class="cta-primary" href="we
 check((kopfKnoepfe.match(/<a /g) || []).length === 2 && kopfKnoepfe.endsWith('<small data-i18n="ctaWorkshopsZusatz">KI-Kompetenz · E-Rechnung</small></a></p>')
   && !/cta-loesung|ctaLoesung/.test(start + sprache), "Kopf: zwei Knöpfe wie vor dem 22.11.2026, kein Knopf „Ihre eigene Lösung“, DE und EN");
 const abschnitt = (start.match(/<section class="blog-teaser loesung-start" id="individuelle-loesung"[\s\S]*?<\/section>/) || [""])[0];
-check(!/loesungIdee|loesungBeispiele|webhainSkizze/.test(start + sprache) && !/webhain|<li/i.test(abschnitt), "Abschnitt: keine Beispiele, kein Webhain (Robin, 10.12.2026), DE und EN");
+check(!/loesungIdee|loesungBeispiele|webhainSkizze/.test(start + sprache) && !/webhain/i.test(abschnitt), "Abschnitt: keine Beispiele, kein Webhain (Robin, 10.12.2026), DE und EN");
 check(abschnitt.includes('data-href-en="individuelle-loesung/en/" data-i18n="loesungTitle">Individuelle Lösung</a></h2>') && sprache.includes("loesungTitle: 'Custom solution'")
   && abschnitt.includes('<a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Angebot anfragen</a><a class="cta-secondary" href="#kontakt" data-i18n="loesungTermin">Termin buchen</a>')
   && LOESUNG.every(s => lesen(s.pfad).includes('id="anfrage"')) && /KI-nativ auf- oder umbauen\? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin\./.test(abschnitt) && sprache.includes("as AI-native? Contact me now for a non-binding quote or book an appointment."), "Abschnitt: Überschrift, Angebot vorab, Knöpfe „Angebot anfragen“ (#anfrage) und „Termin buchen“, DE und EN");
+for (const lang of ["de", "en"]) { // Robin, 10.12.2026: „noch mehr Infos und die Darstellung der Unterseite einbauen“ – dieselben Texte wie auf der Unterseite
+  const t = loesungText(lang), texte = [t.wasTitel, t.was, t.moeglichTitel, ...t.moeglich.flat(), t.ablaufTitel, ...t.ablauf.flat(), t.vertraulichTitel, t.vertraulich].map(x => x.replace(/'/g, "’"));
+  check(texte.every(x => sprache.includes(`'${x}'`) && (lang === "en" || abschnitt.replace(/&amp;/g, "&").includes(`>${x}<`))), `Abschnitt: Texte wie auf der Unterseite (${lang})`, texte.filter(x => !sprache.includes(`'${x}'`)));
+}
+check((abschnitt.match(/<li>/g) || []).length === 6 && abschnitt.includes('<ul class="lo-wahl">') && abschnitt.includes('<ol class="lo-schritte">'), "Abschnitt: drei Möglichkeiten und drei Schritte");
 const loesungEn = ["loesungTitle", "loesungLead", "loesungKnopf", "loesungTermin"].map(k => (sprache.match(new RegExp(`${k}: '([^']*)'`, "g")) || []).join(" ")).join(" ");
 check(!/€|EUR|Euro|\d/.test(abschnitt.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, "") + loesungEn.replace(/loesung\w+/g, "")), "Abschnitt: keine Preise, keine Fristen, DE und EN");
 

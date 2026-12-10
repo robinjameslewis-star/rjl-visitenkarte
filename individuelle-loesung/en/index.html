@@ -155,6 +155,10 @@ article li { margin-bottom: 6px; }
 .foot { max-width: 780px; margin: 0 auto; padding: 0 min(6vw, 48px) 48px; font-size: 12px; color: var(--ink-muted); display: flex; gap: 14px; flex-wrap: wrap; }
 .foot a { color: inherit; text-decoration: none; }
 .foot a:hover { color: var(--ink-soft); }
+.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.lo-wahl li { margin: 0; max-width: none; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); text-align: left; }
+.lo-wahl strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
+.lo-wahl span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
 .schritte { list-style: none; counter-reset: schritt; margin: 0 0 10px; padding: 0; }
 .schritte li { counter-increment: schritt; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 0; border-top: 1px solid var(--line); max-width: none; text-align: left; }
 .schritte li:last-child { border-bottom: 1px solid var(--line); }
@@ -215,6 +219,12 @@ article li { margin-bottom: 6px; }
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">Request a quote</a></li><li><a href="../../?lang=en#kontakt">Book an appointment</a></li></ul>
 <h2 id="was">What AI-native means</h2>
 <p>In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.</p>
+<h2 id="moeglich">What I can do for you</h2>
+<ul class="lo-wahl">
+<li><strong>Build a new business</strong><span>Workflows, tools and AI assistants are planned together from the start.</span></li>
+<li><strong>Rebuild an existing business</strong><span>We go through your workflows and rebuild, step by step, whatever is worth it.</span></li>
+<li><strong>Build or rebuild a single area</strong><span>Such as administration or accounting. Everything else carries on as before.</span></li>
+</ul>
 <h2 id="ablauf">How it works</h2>
 <ol class="schritte">
 <li><strong>You get in touch</strong><span>Tell me in a few sentences what you have in mind, or book an appointment straight away.</span></li>

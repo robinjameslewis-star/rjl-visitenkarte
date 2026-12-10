@@ -155,6 +155,10 @@ article li { margin-bottom: 6px; }
 .foot { max-width: 780px; margin: 0 auto; padding: 0 min(6vw, 48px) 48px; font-size: 12px; color: var(--ink-muted); display: flex; gap: 14px; flex-wrap: wrap; }
 .foot a { color: inherit; text-decoration: none; }
 .foot a:hover { color: var(--ink-soft); }
+.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.lo-wahl li { margin: 0; max-width: none; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); text-align: left; }
+.lo-wahl strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
+.lo-wahl span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
 .schritte { list-style: none; counter-reset: schritt; margin: 0 0 10px; padding: 0; }
 .schritte li { counter-increment: schritt; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 0; border-top: 1px solid var(--line); max-width: none; text-align: left; }
 .schritte li:last-child { border-bottom: 1px solid var(--line); }
@@ -215,6 +219,12 @@ article li { margin-bottom: 6px; }
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">Angebot anfragen</a></li><li><a href="../#kontakt">Termin buchen</a></li></ul>
 <h2 id="was">Was KI-nativ heißt</h2>
 <p>In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.</p>
+<h2 id="moeglich">Was ich für Sie tun kann</h2>
+<ul class="lo-wahl">
+<li><strong>Neues Unternehmen aufbauen</strong><span>Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant.</span></li>
+<li><strong>Bestehendes Unternehmen umbauen</strong><span>Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt.</span></li>
+<li><strong>Einzelnen Bereich auf- oder umbauen</strong><span>Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher.</span></li>
+</ul>
 <h2 id="ablauf">So läuft es ab</h2>
 <ol class="schritte">
 <li><strong>Sie melden sich</strong><span>Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin.</span></li>
