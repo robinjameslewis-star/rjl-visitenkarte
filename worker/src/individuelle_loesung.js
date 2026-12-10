@@ -24,6 +24,8 @@ const TEXT = {
     direkt: "Angebot anfragen", termin: "Termin buchen",
     wasTitel: "Was KI-nativ heißt",
     was: "In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.",
+    moeglichTitel: "Was ich für Sie tun kann",
+    moeglich: [["Neues Unternehmen aufbauen", "Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant."], ["Bestehendes Unternehmen umbauen", "Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt."], ["Einzelnen Bereich auf- oder umbauen", "Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher."]],
     ablaufTitel: "So läuft es ab",
     ablauf: [
       ["Sie melden sich", "Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin."],
@@ -58,6 +60,8 @@ const TEXT = {
     direkt: "Request a quote", termin: "Book an appointment",
     wasTitel: "What AI-native means",
     was: "In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.",
+    moeglichTitel: "What I can do for you",
+    moeglich: [["Build a new business", "Workflows, tools and AI assistants are planned together from the start."], ["Rebuild an existing business", "We go through your workflows and rebuild, step by step, whatever is worth it."], ["Build or rebuild a single area", "Such as administration or accounting. Everything else carries on as before."]],
     ablaufTitel: "How it works",
     ablauf: [
       ["You get in touch", "Tell me in a few sentences what you have in mind, or book an appointment straight away."],
@@ -87,7 +91,11 @@ const TEXT = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Knöpfe und Formular: Fläche --surface statt grauem Weiß-Schleier (Robin, 22.11.2026)
-const CSS = `.schritte { list-style: none; counter-reset: schritt; margin: 0 0 10px; padding: 0; }
+const CSS = `.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.lo-wahl li { margin: 0; max-width: none; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); text-align: left; }
+.lo-wahl strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
+.lo-wahl span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
+.schritte { list-style: none; counter-reset: schritt; margin: 0 0 10px; padding: 0; }
 .schritte li { counter-increment: schritt; display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 0; border-top: 1px solid var(--line); max-width: none; text-align: left; }
 .schritte li:last-child { border-bottom: 1px solid var(--line); }
 .schritte li::before { content: counter(schritt); grid-row: span 2; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--copper); border-radius: 50%; font: 400 18px/1 var(--serif); color: var(--copper); }
@@ -148,6 +156,7 @@ ${ANFRAGE_FELDER}
 })();
 </script>`;
 
+export const loesungText = lang => TEXT[lang];
 export function loesungSeite(lang) {
   const t = TEXT[lang];
   if (!t) throw new Error("Unbekannte Sprache: " + lang);
@@ -160,6 +169,10 @@ export function loesungSeite(lang) {
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">${esc(t.direkt)}</a></li><li><a href="${home}#kontakt">${esc(t.termin)}</a></li></ul>
 <h2 id="was">${esc(t.wasTitel)}</h2>
 <p>${esc(t.was)}</p>
+<h2 id="moeglich">${esc(t.moeglichTitel)}</h2>
+<ul class="lo-wahl">
+${t.moeglich.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
+</ul>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
