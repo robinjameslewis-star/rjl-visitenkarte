@@ -20,3 +20,5 @@ Was das heißt, zeigt ein erfundenes Beispiel: Eine Kanzlei lässt einen Agenten
 Deshalb würde ich das Wissen in eigenen Dateien führen und die Plattform darin lesen lassen. Was im Agenten verbessert wird, kommt als Regel zurück in die Datei. Dann sind Modell und Plattform austauschbar, das Gedächtnis bleibt. Für Kanzleien kommt die Verschwiegenheit hinzu: § 62a Abs. 2 StBerG verlangt, Dienstleister sorgfältig auszuwählen. Die Frage nach dem Ausgang gehört für mich zu dieser Auswahl.
 
 Wenn Sie Ihre KI morgen kündigen: Was davon nehmen Sie mit?
+
+*Das war der letzte Impuls in diesem Jahr. Ich wünsche Ihnen frohe Weihnachten und ein erfolgreiches neues Jahr.*

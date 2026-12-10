@@ -20,3 +20,5 @@ A made-up example shows why that matters. An accountancy firm has an agent that 
 So I would keep the knowledge in files of my own and let the platform read them. Whatever is improved in the agent goes back into the file as a rule. The model and the platform can then come and go; the memory stays put. German tax advisers also have a duty of confidentiality to think about: section 62a(2) of the Tax Advisory Act (StBerG) requires them to choose service providers with care. To my mind, knowing the way out is part of that choice.
 
 If you cancelled your AI tomorrow, what would you walk away with?
+
+*That’s the last of these pieces for this year. I wish you a merry Christmas and a prosperous new year.*
