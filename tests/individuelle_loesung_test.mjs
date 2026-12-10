@@ -22,7 +22,7 @@ for (const s of LOESUNG) {
   check(html.includes(`<a href="${up}${s.adresse}" aria-current="page">`), `${s.pfad}: Menüpunkt aktiv`);
   check((main.match(/<ol class="schritte">[\s\S]*?<\/ol>/) || [""])[0].split("<li>").length - 1 === 3, `${s.pfad}: drei Schritte`);
   check(!/€|EUR|Euro|\d\s*(Werktag|working day|Tag|day)/i.test(main.replace(/<select id="l-budget"[\s\S]*?<\/select>/, "")), `${s.pfad}: keine Preise, keine Fristen`);
-  check(/Angebot|quote/.test(main) && /Steuer- oder Rechtsberatung|tax or legal advice/.test(main) && /Mandantendaten|client data/.test(main), `${s.pfad}: vorab ein Angebot, Grenzen genannt`);
+  check(/Angebot|quote/.test(main) && /Steuer- oder Rechtsberatung|tax or legal advice/.test(main) && /Mit vertraulichen Daten arbeite ich erst, wenn|I only work with confidential data once/.test(main) && !/keine Arbeit mit Mandantendaten|no work with client data/.test(main), `${s.pfad}: Angebot, Grenzen und vertrauliche Daten genannt`);
   const formular = (main.match(/<form class="lo-form" id="loesung-anfrage"[\s\S]*?<\/form>/) || [""])[0];
   check(formular && ["name", "email", "firma", "art", "budget", "text", "website"].every(n => formular.includes(`name="${n}"`)) && formular.includes('class="falle"') && /placeholder="[^"]{40,}"/.test(formular)
     && /Mandanten|client data/.test(formular) && main.includes('href="mailto:robin@robin.vision"') && main.includes(`href="${up}${s.lang === "en" ? "?lang=en" : ""}#kontakt"`), `${s.pfad}: Anfrageformular (Name, E-Mail, Firma, Art, Budget, Aufgabe, Falle), Hinweis zu Daten, Termin und E-Mail darunter`);
