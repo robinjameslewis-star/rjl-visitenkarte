@@ -68,29 +68,29 @@ export const VORGESCHLAGEN = [
 // robin.vision dafür bezahlt. wortmarke: Schriftzug als Text wie im Kopf von smartformular.ai (dort kein Bild; Arbeitsregeln Abschnitt 8,
 // Bezugswert 20 px Schrift) statt logo. werkzeuge: Verweise der Unterseite je Sprache (anker = Sprungmarke; frei = Kennzeichen wie
 // kostenlos unten; extern = Verweis nach url + href; mehr = zweiter Verweis). Seit 20.11.2026 (Umzug, Weg B; neue Namen „Ja, so bestätigt“)
-// liegen beide Werkzeuge auf smartformular.ai: E-Rechnung Start (bisher E-Rechnung lite), Buchhaltung Start (bisher FiBu lite), dazu Deklaration.
+// liegen beide Werkzeuge auf smartformular.ai: E-Rechnung Start (bisher E-Rechnung lite), Buchungsstapel-Generator (10.12.2026, vorher Buchhaltung Start, davor FiBu lite); Deklaration seit 10.12.2026 von smartformular.ai genommen.
 export const EIGENE = [
   { id: "smartformular", name: "SmartFormular", anbieter: "robin.vision", url: "https://smartformular.ai/", urlEn: "https://smartformular.ai/en/", seit: "2026-11-20",
     wortmarke: ["Smart", "Formular"],
     // Bereich „TaxTech“, in beiden Sprachen gleich (Robin, 21.11.2026: „nenne smatformular unter dem begriff Taxtech nicht mehr rechnungswesen“)
     bereich: { de: "TaxTech", en: "TaxTech" },
-    text: { de: "Formulare, die mitarbeiten – für die Tage, an denen der Prozess hakt. E-Rechnung Start prüft E-Rechnungen kostenlos, Buchhaltung Start lässt sich bis 31.12.2026 kostenlos testen; Deklaration kommt als Beta.",
-      en: "Forms that work with you – for the days when the process stalls. E-Invoice Start checks e-invoices free of charge, Bookkeeping Start is free to try until 31 December 2026; Declaration is coming as a beta." },
+    text: { de: "Formulare, die mitarbeiten – für die Tage, an denen der Prozess hakt. Der Buchungsstapel-Generator bereitet aus Kontoauszügen Buchungsstapel vor, kostenlos zu testen bis 31.12.2026. E-Rechnung Start prüft E-Rechnungen kostenlos.",
+      en: "Forms that work with you – for the days when the process stalls. The Booking Batch Generator prepares booking batches from bank statements, free to try until 31 December 2026. E-Invoice Start checks e-invoices free of charge." },
     mehr: { de: "Ein SmartFormular sieht aus wie ein gewohntes Formular – und arbeitet mit. Es hilft beim Ausfüllen, sichert die Vollständigkeit und erledigt die ersten Schritte der Sachbearbeitung, während Sie noch tippen. Prüfen, entscheiden und festschreiben bleibt bei Ihnen.",
       en: "A SmartFormular looks like a familiar form – and works with you. It helps you fill it in, checks for completeness and takes the first steps of the casework while you are still typing. Checking, deciding and finalising stay with you." },
-    seitentitel: { de: "SmartFormular: Buchhaltung und Abschluss | robin.vision", en: "SmartFormular: bookkeeping and year-end | robin.vision" },
+    seitentitel: { de: "SmartFormular: Buchhaltung und E-Rechnung | robin.vision", en: "SmartFormular: bookkeeping and e-invoices | robin.vision" },
     knopf: { de: "Zu smartformular.ai", en: "To smartformular.ai" },
     werkzeuge: {
       de: [
-        { anker: "fibu-lite", frei: true, name: "Buchhaltung Start", text: "Kontoauszüge zu Buchungsstapeln – offline im Browser.", bereich: "TaxTech", extern: true, href: "buchhaltung-start/" },
+        { anker: "fibu-lite", frei: true, name: "Buchungsstapel-Generator", text: "Kontoauszüge zu Buchungsstapeln – offline im Browser.", bereich: "TaxTech", extern: true, href: "buchungsstapel-generator/" },
         { anker: "e-rechnung", frei: "erechnung", name: "E-Rechnung Start", text: "E-Rechnungen lesen, prüfen und per GiroCode bezahlen – im Browser.", bereich: "TaxTech", extern: true, href: "e-rechnung-start/" },
-        { anker: "abschluss", stand: "Beta · auf Anfrage", name: "Deklaration", text: "Das Arbeitspapier für den Jahresabschluss, das mitdenkt und vorarbeitet.", bereich: "TaxTech", extern: true, href: "#deklaration",
+        { anker: "abschluss", stand: "In Entwicklung", name: "Der neue Buchungsstapel-Generator", text: "Künftig auch für E-Rechnungen, weitere Rechnungen und Listen. Was schon gebucht ist, soll er erkennen.", bereich: "TaxTech", extern: true, href: "#neu",
           mehr: { anker: "beta", text: "Beta-Zugang anfragen", href: "#beta" } },
       ],
       en: [
-        { anker: "fibu-lite", frei: true, name: "Bookkeeping Start", text: "Bank statements into booking batches – offline in your browser.", bereich: "TaxTech", extern: true, href: "bookkeeping-start/" },
+        { anker: "fibu-lite", frei: true, name: "Booking Batch Generator", text: "Bank statements into booking batches – offline in your browser.", bereich: "TaxTech", extern: true, href: "booking-batch-generator/" },
         { anker: "e-rechnung", frei: "erechnung", name: "E-Invoice Start", text: "Read, check and pay e-invoices by GiroCode – in your browser.", bereich: "TaxTech", extern: true, href: "e-invoice-start/" },
-        { anker: "abschluss", stand: "Beta · on request", name: "Declaration", text: "The working paper for year-end accounts that thinks ahead and does the groundwork.", bereich: "TaxTech", extern: true, href: "#deklaration",
+        { anker: "abschluss", stand: "In development", name: "The new Booking Batch Generator", text: "Planned to handle e-invoices, other invoices and lists as well, and to recognise what has already been posted.", bereich: "TaxTech", extern: true, href: "#neu",
           mehr: { anker: "beta", text: "Request beta access", href: "#beta" } },
       ],
     } },
