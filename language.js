@@ -56,7 +56,7 @@
       title: 'robin.vision – Werkzeuge und Workshops für Unternehmen und Kanzleien',
       // Über der Falz und „Über mich“ (Robin, 16.10.2026); seit 21.11.2026 darunter kleiner die Kernzeile (Robin: „Vorschlag 2“, „nur nich ganz so prominent“)
       slogan: 'Prozesse effizient gestalten', kernzeile: 'Ich baue und finde KI-Lösungen für Kanzleien und Unternehmen – und zeige, wie man damit arbeitet.',
-      ctaTool: 'Werkzeuge ausprobieren', ctaWorkshops: 'Workshops für Ihr Team', ctaWorkshopsZusatz: 'KI-Kompetenz · E-Rechnung',
+      ctaTool: 'Werkzeuge entdecken', ctaWorkshops: 'Workshops für Ihr Team', ctaWorkshopsZusatz: 'KI-Kompetenz · E-Rechnung',
       // Individuelle Lösung (Robin, 22.11.2026): Abschnitt ganz unten auf der Startseite, kein Knopf im Kopf; seit 10.12.2026 ohne Beispiele
       loesungTitle: 'Individuelle Lösung', loesungKnopf: 'Angebot anfragen', loesungTermin: 'Termin buchen',
       loesungLead: 'Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.',
@@ -199,7 +199,7 @@
       description: 'Tools: check e-invoices for free, bank statements into booking batches – free to try until 31 December 2026. AI literacy workshops under the EU AI Act.',
       title: 'robin.vision – Tools and workshops for businesses and firms',
       slogan: 'Streamlining processes', kernzeile: 'I build and find AI solutions for accounting firms and businesses – and show you how to work with them.',
-      ctaTool: 'Try the tools', ctaWorkshops: 'Workshops for your team', ctaWorkshopsZusatz: 'AI literacy · e-invoicing',
+      ctaTool: 'Explore the tools', ctaWorkshops: 'Workshops for your team', ctaWorkshopsZusatz: 'AI literacy · e-invoicing',
       loesungTitle: 'Custom solution', loesungKnopf: 'Request a quote', loesungTermin: 'Book an appointment',
       loesungLead: 'Would you like to build or rebuild your business, or specific parts of it, as AI-native? Contact me now for a non-binding quote or book an appointment.',
       aboutTitle: 'About me', aboutMore: 'More about me', navAbout: 'About',
