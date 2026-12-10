@@ -45,7 +45,7 @@ for (const a of ANBIETER) for (const lang of ["de", "en"]) {
   for (const lang of ["de", "en"]) {
     const html = anbieterSeite(sf, lang), up = lang === "en" ? "../../../" : "../../", ai = lang === "en" ? "https://smartformular.ai/en/" : "https://smartformular.ai/";
     const haupt = html.match(/<article class="anbieter">[\s\S]*<\/article>/)?.[0] || "";
-    check(sf.art === "eigen" && sf.anbieter === "robin.vision" && haupt.includes('<span class="an-logo an-wortmarke" aria-hidden="true">Smart<span>Formular</span></span>') && haupt.includes(`<a class="an-knopf" href="${ai}" rel="noopener" target="_blank">`), `smartformular ${lang}: Wortmarke, Verweis auf smartformular.ai ohne rel=sponsored`);
+    check(sf.art === "eigen" && sf.anbieter === "robin.vision" && haupt.includes('<span class="an-logo an-wortmarke an-wortmarke-sf" aria-hidden="true">Smart<span>Formular</span></span>') && haupt.includes(`<a class="an-knopf" href="${ai}" rel="noopener" target="_blank">`), `smartformular ${lang}: Wortmarke, Verweis auf smartformular.ai ohne rel=sponsored`);
     const eigene = WERKZEUGE.filter(w => w.lang === lang);
     // Seit 20.11.2026 auf smartformular.ai (Umzug): Buchhaltung Start und E-Rechnung Start führen dorthin, an der alten Adresse steht die Weiterleitung
     check(eigene.length === 2 && eigene.every(w => w.umgezogen && haupt.includes(`<a href="${w.umgezogen}" rel="noopener" target="_blank">`) && existsSync(root + werkzeugPfad(w.id))) && !/FiBu lite|E-Rechnung lite/.test(haupt), `smartformular ${lang}: Buchhaltung Start und E-Rechnung Start auf smartformular.ai verlinkt, keine alten Namen`);

@@ -663,6 +663,8 @@ nicht mehr rechnungswesen“ (Konzept vom 21.11.2026).
 - **Menü** (`MENUE` in `worker/src/kopf.js`, Startseite von Hand): Werkzeuge · Individuelle Lösung · Workshops · Über mich. „Impulse“ steht
   nicht mehr im Menü, sondern in den Fußzeilen (Startseite: Marken `redaktion:blog-link`, die `updateHomepage` weiter beschreibt;
   Rahmen `werkzeug.js` und `blog.js`).
+- **Seit 10.12.2026 (Robin):** Webhain steht als Karte „KI-Webdesign“ bei den Werkzeugen (`EIGENE` in `partner.js`, Wortmarke über `logoArt: "wh"`).
+  „Individuelle Lösung“ heißt: Unternehmen oder Teilbereiche KI-nativ auf- oder umbauen, Angebot oder Termin; ohne Stufen und Beispiele.
 - **Seite „Individuelle Lösung“** `individuelle-loesung/` und `…/en/` aus `worker/src/individuelle_loesung.js`, bauen mit
   `node tools/individuelle-loesung-bauen.mjs`. Ohne Preise und Fristen; Anfrage über Nachricht, Termin oder E-Mail (kein eigenes
   Formular). In `SEITEN` (Sitemap), `llms.txt`, Gochs Linkliste (`individuelle-loesung`) und `GOCH_SEITEN` (`loesung`).

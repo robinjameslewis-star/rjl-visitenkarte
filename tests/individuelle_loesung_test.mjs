@@ -2,6 +2,7 @@
 // auf „Werkzeuge“, Absatz „Was robin.vision ist“ auf „Über mich“, Goch kennt alles. Kein Netz.   node tests/individuelle_loesung_test.mjs
 import { readFileSync } from "node:fs";
 import { LOESUNG, loesungSeite } from "../worker/src/individuelle_loesung.js";
+import { ANFRAGE_TEXTE } from "../worker/src/anfrage_felder.js";
 import { EIGENE } from "../worker/src/partner.js";
 import { handleContact } from "../worker/src/contact.js";
 
@@ -27,24 +28,14 @@ for (const s of LOESUNG) {
     && /Mandanten|client data/.test(formular) && main.includes('href="mailto:robin@robin.vision"') && main.includes(`href="${up}${s.lang === "en" ? "?lang=en" : ""}#kontakt"`), `${s.pfad}: Anfrageformular (Name, E-Mail, Firma, Art, Budget, Aufgabe, Falle), Hinweis zu Daten, Termin und E-Mail darunter`);
   check(html.includes('"https://goch.robin.vision/contact"') && html.includes("art: 'loesung'") && html.includes("t: geladen"), `${s.pfad}: sendet an Gochs /contact mit Art „loesung“ und Ladezeitpunkt`);
   check(html.includes('data-gruss="') && /<div class="goch-kopf"/.test(html), `${s.pfad}: Goch mit Gruß für die Seite`);
-  // Zwei Stufen (Robin, 22.11.2026: „Zwei Stufen jetzt“): Einleitung nennt beide Wege, Stufe 1 kleine Lösung, Stufe 2 marktreifes Produkt mit acht Bausteinen
+  // KI-nativ auf- oder umbauen (Robin, 10.12.2026): Frage und Aufruf, zwei Wege, keine Stufen, keine Beispiele, kein Webhain
   const de = s.lang === "de";
-  check(main.includes(de ? '<p class="untertitel">Sie kommen mit einem Problem oder einer Idee. Ich baue daraus die passende Lösung, von der kleinen Hilfe für einen Arbeitsschritt bis zum marktreifen Produkt.</p>'
-    : '<p class="untertitel">You come to me with a problem or an idea. I turn it into the solution that fits, from a small helper for one step of your work to a market-ready product.</p>'), `${s.pfad}: Einleitung nennt Problem und Idee, kleine Hilfe und marktreifes Produkt`);
-  const stufe1 = (main.match(/<section class="stufe" id="kleine-loesung"[\s\S]*?<\/section>/) || [""])[0], stufe2 = (main.match(/<section class="stufe" id="marktreifes-produkt"[\s\S]*?<\/section>/) || [""])[0];
-  check(stufe1.includes(de ? ">Kleine Lösung</h2>" : ">Small solution</h2>") && stufe1.includes('<ol class="schritte">') && stufe1.includes('<ul class="beispiele">') && main.indexOf(stufe1) < main.indexOf(stufe2)
-    && !/marktreif|market-ready/.test(stufe1), `${s.pfad}: Stufe 1 „Kleine Lösung“ mit Beispielen und Ablauf, ohne Dopplung zu Stufe 2`);
-  check(stufe2.includes(de ? ">Marktreifes Produkt</h2>" : ">Market-ready product</h2>") && (de ? /freien Markt[^<]*Team und Unternehmen/ : /open market[^<]*team and business/).test(stufe2), `${s.pfad}: Stufe 2 „Marktreifes Produkt“ für den freien Markt oder Team und Unternehmen`);
-  const bausteine = [...((stufe2.match(/<ol class="bausteine">([\s\S]*?)<\/ol>/) || ["", ""])[1]).matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => m[1]);
-  const ab = de ? '<span class="ab">ab Januar 2027</span>' : '<span class="ab">from January 2027</span>';
-  check(bausteine.length === 8 && bausteine.every((b, i) => !b.includes(ab)) && !/2027/.test(stufe2), `${s.pfad}: acht Bausteine, „${de ? "ab" : "from"} Januar 2027“ genau an 5, 6 und 7`);
-  check(!/€|EUR\b|Euro\b/i.test(stufe2) && !/\d/.test(stufe2.replace(/<p class="stufe-marke">[^<]*<\/p>/, "").replace(/<[^>]*>/g, "").replace(/(Januar|January) 2027/g, "")), `${s.pfad}: Stufe 2 ohne Preise und ohne andere Zahlen`);
-  check(de ? bausteine[0].includes("Wir schärfen Ihre Idee oder Ihr Problem zu einem Steckbrief und Konzept mit gerechneten Kosten und ehrlichen Risiken.") && bausteine[6].includes("Jede Zahlung wird zur Rechnung, und Ihr Steuerberater bekommt den Monat als Export.")
-    : bausteine[6].includes("your tax adviser receives the month as an export"), `${s.pfad}: Bausteine im Wortlaut der Leistungsbeschreibung`);
-  check(stufe2.includes(de ? "Alles gehört von Anfang an Ihnen: eigene Domain, eigene Konten, übergabefähig." : "Everything belongs to you from the start: your own domain, your own accounts, ready to hand over."), `${s.pfad}: alles gehört dem Kunden`);
-  check((main.match(/<ul class="grenzen">[\s\S]*?<\/ul>/) || [""])[0].includes(de ? "keine Steuerberatung im Baustein Buchhaltung" : "no tax advice in the accounting module"), `${s.pfad}: Grenzen: Buchhaltung ist keine Steuerberatung`);
+  check(main.includes(de ? "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?" : "Would you like to build or rebuild your business, or specific parts of it, as AI-native?")
+    && main.includes(de ? "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin." : "Contact me now for a non-binding quote or book an appointment."), `${s.pfad}: Frage und Aufruf`);
+  check(main.includes(`<a class="anfrage-link" href="#anfrage">${de ? "Angebot anfragen" : "Request a quote"}</a>`) && main.includes(`#kontakt">${de ? "Termin buchen" : "Book an appointment"}</a></li></ul>`), `${s.pfad}: zwei Wege, Angebot und Termin`);
+  check(!/Zum Beispiel|For example|beispiel|Stufe|marktreif|market-ready|webhain|undefined/i.test(main.replace(ANFRAGE_TEXTE[s.lang].email, "")), `${s.pfad}: keine Beispiele, keine Stufen, kein Webhain`);
   const art = [...((main.match(/<select id="l-art"[\s\S]*?<\/select>/) || [""])[0]).matchAll(/<option>([^<]*)<\/option>/g)].map(m => m[1]);
-  check(art[0] === (de ? "Marktreifes Produkt" : "Market-ready product") && art.length === 6, `${s.pfad}: Feld „Worum geht es?“ mit „Marktreifes Produkt“ vorn`, art);
+  check(art.length === 4, `${s.pfad}: Feld „Worum geht es?“ mit vier Möglichkeiten`, art);
 }
 const sitemap = lesen("sitemap.xml");
 check(sitemap.includes("<loc>https://robin.vision/individuelle-loesung/</loc>") && sitemap.includes("<loc>https://robin.vision/individuelle-loesung/en/</loc>"), "sitemap.xml kennt beide Fassungen");
@@ -66,17 +57,11 @@ const kopfKnoepfe = (start.match(/<p class="cta"><a class="cta-primary" href="we
 check((kopfKnoepfe.match(/<a /g) || []).length === 2 && kopfKnoepfe.endsWith('<small data-i18n="ctaWorkshopsZusatz">KI-Kompetenz · E-Rechnung</small></a></p>')
   && !/cta-loesung|ctaLoesung/.test(start + sprache), "Kopf: zwei Knöpfe wie vor dem 22.11.2026, kein Knopf „Ihre eigene Lösung“, DE und EN");
 const abschnitt = (start.match(/<section class="blog-teaser loesung-start" id="individuelle-loesung"[\s\S]*?<\/section>/) || [""])[0];
-// Seit 22.11.2026 steht die Liste nicht mehr auf der Seite (Robin: „mach das mal weg“); der Abschnitt der Startseite nimmt sie weiter aus der Quelle
-const ideenQuelle = readFileSync(new URL("../worker/src/individuelle_loesung.js", import.meta.url), "utf8");
-const ideen = l => JSON.parse([...ideenQuelle.matchAll(/ideen: (\[[^\]]*\])/g)][l === "en" ? 1 : 0][1]);
-check(!/<ul class="ideen">/.test(loesungSeite("de") + loesungSeite("en")), "Seite: keine Beispiel-Liste mehr (Robin, 22.11.2026)");
-check(ideen("de").length === 4 && ideen("de").every((t, i) => abschnitt.includes(`<li data-i18n="loesungIdee${i + 1}">${t}</li>`) && sprache.includes(`loesungIdee${i + 1}: '${t}'`))
-  && ideen("en").length === 4 && ideen("en").every((t, i) => sprache.includes(`loesungIdee${i + 1}: '${t}'`)), "Abschnitt: die vier Beispiele wörtlich aus individuelle_loesung.js (ideen), DE und EN");
+check(!/loesungIdee|loesungBeispiele|webhainSkizze/.test(start + sprache) && !/webhain|<li/i.test(abschnitt), "Abschnitt: keine Beispiele, kein Webhain (Robin, 10.12.2026), DE und EN");
 check(abschnitt.includes('data-href-en="individuelle-loesung/en/" data-i18n="loesungTitle">Individuelle Lösung</a></h2>') && sprache.includes("loesungTitle: 'Custom solution'")
-  && abschnitt.includes('<a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Aufgabe beschreiben</a>')
-  && LOESUNG.every(s => lesen(s.pfad).includes('id="anfrage"')) && /Sie erhalten vorab ein Angebot\./.test(abschnitt) && sprache.includes("You receive a quote first."), "Abschnitt: Überschrift, Angebot vorab, Knopf „Aufgabe beschreiben“ zum Formular (#anfrage), DE und EN");
-check(/Es gibt zwei Stufen: die kleine Lösung[^<]*das marktreife Produkt/.test(abschnitt) && sprache.includes("There are two stages: a small solution"), "Abschnitt: zweiter Satz nennt beide Stufen, DE und EN");
-const loesungEn = ["loesungTitle", "loesungLead", "loesungBeispiele", "loesungIdee1", "loesungIdee2", "loesungIdee3", "loesungIdee4", "loesungKnopf"].map(k => (sprache.match(new RegExp(`${k}: '([^']*)'`, "g")) || []).join(" ")).join(" ");
+  && abschnitt.includes('<a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Angebot anfragen</a><a class="cta-secondary" href="#kontakt" data-i18n="loesungTermin">Termin buchen</a>')
+  && LOESUNG.every(s => lesen(s.pfad).includes('id="anfrage"')) && /KI-nativ auf- oder umbauen\? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin\./.test(abschnitt) && sprache.includes("as AI-native? Contact me now for a non-binding quote or book an appointment."), "Abschnitt: Überschrift, Angebot vorab, Knöpfe „Angebot anfragen“ (#anfrage) und „Termin buchen“, DE und EN");
+const loesungEn = ["loesungTitle", "loesungLead", "loesungKnopf", "loesungTermin"].map(k => (sprache.match(new RegExp(`${k}: '([^']*)'`, "g")) || []).join(" ")).join(" ");
 check(!/€|EUR|Euro|\d/.test(abschnitt.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, "") + loesungEn.replace(/loesung\w+/g, "")), "Abschnitt: keine Preise, keine Fristen, DE und EN");
 
 console.log("\nSmartFormular als TaxTech");
@@ -92,6 +77,14 @@ check(["de", "en"].every(l => lesen(l === "en" ? "werkzeuge/en/index.html" : "we
 check(lesen("werkzeuge/smartformular/index.html").includes('<p class="kennz">Vorgeschlagen · <span>robin.vision</span></p>') && lesen("werkzeuge/smartformular/index.html").includes("Vorgeschlagen: robin.vision entwickelt diese Lösung selbst.")
   && lesen("werkzeuge/smartformular/en/index.html").includes("Suggested: robin.vision develops this solution itself.") && !/unbezahlt|unpaid|sponsored/.test(lesen("werkzeuge/smartformular/index.html") + lesen("werkzeuge/smartformular/en/index.html")), "Unterseite SmartFormular: Kennzeichen und eigener Hinweis, nicht „unbezahlt“, ohne sponsored");
 
+console.log("\nWebhain bei den Werkzeugen (Robin, 10.12.2026)");
+for (const [l, b] of [["de", "KI-Webdesign"], ["en", "AI web design"]]) {
+  const uebersicht = lesen(l === "en" ? "werkzeuge/en/index.html" : "werkzeuge/index.html"), seite = lesen(l === "en" ? "werkzeuge/webhain/en/index.html" : "werkzeuge/webhain/index.html");
+  check(uebersicht.includes("<h3>Webhain</h3>") && uebersicht.includes(`<li>${b}</li>`) && uebersicht.includes('wz-logo-wh" aria-hidden="true">Webhain</span>'), `${l}: Karte auf Werkzeuge mit „${b}“`);
+  check(start.includes(`<span class="wzs-bereich">${b}</span>`), `${l}: Karte im Slider der Startseite`);
+  check(seite.includes(`href="https://webhain.com/${l === "en" ? "en/" : ""}" rel="noopener"`) && !/€|EUR|sponsored/.test(seite.slice(seite.search(/<main/), seite.indexOf("</main>"))), `${l}: Unterseite führt zu webhain.com, keine Preise`);
+}
+
 console.log("\nWerkzeuge, Über mich, Goch");
 check(lesen("werkzeuge/index.html").includes("Manche Lösungen entwickle ich selbst, andere empfehle ich. Eigene Lösungen sind als solche gekennzeichnet.")
   && lesen("werkzeuge/en/index.html").includes("Some solutions I develop myself, others I recommend. My own solutions are labelled as such."), "Satz zur Offenheit auf Werkzeuge, DE und EN");
@@ -100,7 +93,7 @@ check(/<h2 id="robin-vision">Was robin.vision ist<\/h2>/.test(lesen("ueber-mich/
 check(!/UG|Gesellschaft|GmbH/.test((lesen("ueber-mich/index.html").match(/<h2 id="robin-vision">[\s\S]*?<\/p>/) || [""])[0]), "Über mich: keine Gesellschaft im Absatz");
 const profil = lesen("worker/profile.md").replace(/\s+/g, " "), links = lesen("worker/links.md");
 check(profil.includes(KERN.de) && /Individuelle Lösung/.test(profil) && /TaxTech/.test(profil) && !/nicht als „eigenes Produkt“/.test(profil), "Gochs Profil: Kernzeile, Individuelle Lösung, TaxTech, offen gemischt");
-check(/zwei Stufen/.test(profil) && /Marktreifes Produkt/.test(profil) && /Zahlung, Portal und Buchhaltung sind mögliche Bausteine im Angebot/.test(profil) && /klärt Verfügbarkeit und Umfang vorab/.test(profil) && /Preise und Lieferzeiten nennst du für keine der beiden Stufen/.test(profil), "Gochs Profil: zwei Stufen, Verfügbarkeit der Bausteine nach Absprache, keine Preise");
+check(/KI-nativ auf oder um/.test(profil) && !/zwei Stufen|Marktreifes Produkt/.test(profil) && /Preise und Lieferzeiten nennst du nicht/.test(profil) && /KI-Webdesign/.test(profil), "Gochs Profil: KI-nativ, keine Stufen, keine Preise, Webhain als KI-Webdesign");
 check(/^\| individuelle-loesung \|[^\n]*https:\/\/robin\.vision\/individuelle-loesung\/ https:\/\/robin\.vision\/individuelle-loesung\/en\/ \|$/m.test(links), "Gochs Linkliste: individuelle-loesung mit beiden Adressen");
 
 console.log("\nWorker: Betreff der Anfrage");

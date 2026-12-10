@@ -94,9 +94,22 @@ export const EIGENE = [
           mehr: { anker: "beta", text: "Request beta access", href: "#beta" } },
       ],
     } },
+  // Webhain (Robin, 10.12.2026: „webhain soll auf robin.vision einfach zu den werkzeugen, KI-Webdesign“): Karte wie jede andere Lösung.
+  // Angaben nach webhain.com (Stand 10.12.2026): Skizze kostenlos und ohne Anmeldung, Abo geplant, Bestellung noch nicht möglich.
+  { id: "webhain", name: "Webhain", anbieter: "robin.vision", url: "https://webhain.com/", urlEn: "https://webhain.com/en/", seit: "2026-12-10",
+    wortmarke: ["Webhain"], logoArt: "wh",
+    bereich: { de: "KI-Webdesign", en: "AI web design" },
+    text: { de: "Websites mit eigenem KI-Assistenten. Im Atelier skizzieren Sie mit der KI-Figur Giorgio, wie Ihre Unternehmenswebsite aussehen könnte, kostenlos und ohne Anmeldung.",
+      en: "Websites with an AI assistant of their own. In the studio, you and the AI character Giorgio sketch what your company website could look like, free of charge and without signing up." },
+    mehr: { de: "Geplant ist ein Abo für Website, Betrieb, Änderungen und einen Assistenten mit eigener Stimme. Bestellen können Sie es noch nicht, aber Ihr Interesse anmelden. Die Skizze ist keine Bestellung.",
+      en: "A subscription is planned, covering the website, hosting, changes and an assistant with a voice of its own. You can't order it yet, but you can register your interest. A sketch is not an order." },
+    seitentitel: { de: "Webhain: KI-Webdesign für Unternehmen | robin.vision", en: "Webhain: AI web design for businesses | robin.vision" },
+    knopf: { de: "Zu webhain.com", en: "To webhain.com" } },
 ];
 // Wortmarke als Text in der Logobox (Karte, Slider, Unterseite)
-export const wortmarke = p => `${esc(p.wortmarke[0])}<span>${esc(p.wortmarke[1])}</span>`;
+export const wortmarke = p => `${esc(p.wortmarke[0])}${p.wortmarke[1] ? `<span>${esc(p.wortmarke[1])}</span>` : ""}`;
+// Gestaltung der Wortmarke: „sf“ SmartFormular (dunkel), „wh“ Webhain (Papier und Grün)
+export const logoArt = p => p.logoArt || "sf";
 // Website der Lösung in der Sprache der Seite
 export const loesungUrl = (p, lang) => (lang === "en" && p.urlEn) || p.url;
 // logoBreite: Breite des Logos in px auf der Seite Werkzeuge (Box 196 × 50), im Slider 88 %. Optisch abgeglichen, damit die Schrift aller
