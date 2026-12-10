@@ -6,7 +6,7 @@
 // tools/werkzeug-uebernehmen.mjs setzt das Ergebnis zwischen die Marken <!-- werkzeuge:liste --> ein.
 // Seit 20.11.2026 (Robin, nach dem Live-Gang von smartformular.ai: „samrtformular taucht dort wie jede andere ki lösung auf“) steht
 // SmartFormular hier mit einer Karte wie jede andere Lösung (partner.js, EIGENE) statt mit drei Produktkarten.
-import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, SLIDER_FAKTOR, kennzeichen, vorschlagKennzeichen, kostenlos, anbieterAdresse, wortmarke, logoArt } from "./partner.js";
+import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, SLIDER_FAKTOR, kennzeichen, vorschlagKennzeichen, kostenlos, anbieterAdresse, wortmarke, wortmarkeInnen, logoArt } from "./partner.js";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -41,7 +41,7 @@ ${hinweis ? `          <p class="wzs-hinweis">${esc(hinweis.vor)}<a href="${esc(
 export function slider(lang, { werkzeuge = EIGENE_WERKZEUGE_IM_SLIDER } = {}) {
   const t = TEXT[lang];
   const kennz = anbieter => kennzeichen(lang, "#anzeigen", anbieter, "wzs-kennz");
-  const logo = p => p.wortmarke ? `<div class="wzs-logo wzs-logo-${logoArt(p)}" aria-hidden="true">${wortmarke(p)}</div>`
+  const logo = p => p.wortmarke ? `<div class="wzs-logo wzs-logo-${logoArt(p)}" aria-hidden="true">${wortmarkeInnen(p, "", 16)}</div>`
     : p.logo ? `<div class="wzs-logo wzs-logo-bild" aria-hidden="true"><img src="${esc(p.logo)}" alt="" width="${Math.round((p.logoBreite || LOGO_BREITE) * SLIDER_FAKTOR)}"></div>`
     : `<div class="wzs-logo" aria-hidden="true">${esc(p.name)}</div>`;
   // Eine Karte je Lösung, alle gleich gebaut; nur das Kennzeichen unterscheidet sich

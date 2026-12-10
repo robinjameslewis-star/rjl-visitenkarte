@@ -15,7 +15,7 @@
 // seit 21.11.2026 „Vorgeschlagen · robin.vision“ (Robin), Wortmarke statt Bilddatei, dazu die Verweise auf die eigenen Werkzeuge (Sprungmarken #produkte, #fibu-lite,
 // #e-rechnung, #abschluss, #beta – Ziele der Verweise von den Werkzeugseiten, aus Gochs Linkliste und der alten Marken der Übersicht).
 import { rahmen, WERKZEUGE, ALTE_ADRESSEN, kuerzen } from "./werkzeug.js";
-import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, wortmarke, logoArt, loesungUrl, KENNZ_CSS } from "./partner.js";
+import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, wortmarke, wortmarkeInnen, logoArt, loesungUrl, KENNZ_CSS } from "./partner.js";
 
 const SITE = "https://robin.vision/";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -64,7 +64,7 @@ const CSS = `${KENNZ_CSS}
 .an-logo { box-sizing: border-box; width: 196px; max-width: 100%; height: 50px; padding: 0 14px; display: flex; align-items: center; justify-content: center; margin: 0 0 18px; border: 1px solid #E4E1D8; border-radius: 4px; background: #fff; }
 .an-logo img { display: block; height: auto; max-width: 100%; }
 .an-wortmarke { border: 0; background: #0E0B14; color: #fff; font: 500 20px/1 var(--sans); letter-spacing: .01em; } .an-wortmarke span { color: #A78BFA; }
-.an-wortmarke-wh { border: 1px solid #E4E1D8; background: #F3EFE5; color: #1E4D2B; font: 500 25px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.an-wortmarke-wh { border: 1px solid #E4E1D8; background: #FAFBF4; } .an-wortmarke-wh img { width: auto; height: 18px; }
 .an-mehr { max-width: 60ch; color: var(--ink-soft); }
 .an-werkzeuge { margin-bottom: 30px; } .an-werkzeuge li, .an-werkzeuge .an-weiter, .anbieter h2 { scroll-margin-top: 90px; } .an-werkzeuge .an-weiter { margin-top: 10px; }
 .an-werkzeuge .an-weiter a { font: inherit; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
@@ -95,7 +95,7 @@ export function anbieterSeite(p, lang, posts = []) {
   const bereich = p.bereich ? (p.bereich[lang] || p.bereich.de) : "";
   const text = (p.text && (p.text[lang] || p.text.de)) || "";
   const kennz = p.art === "anzeige" ? kennzeichen(lang, anzeigeHref(lang, up), p.anbieter, "kennz") : vorschlagKennzeichen(lang, p.anbieter, "kennz");
-  const logo = p.wortmarke ? `<span class="an-logo an-wortmarke an-wortmarke-${logoArt(p)}" aria-hidden="true">${wortmarke(p)}</span>`
+  const logo = p.wortmarke ? `<span class="an-logo an-wortmarke an-wortmarke-${logoArt(p)}" aria-hidden="true">${wortmarkeInnen(p, up, 18)}</span>`
     : p.logo ? `<span class="an-logo" aria-hidden="true"><img src="${esc(up + p.logo)}" alt="" width="${p.logoBreite || LOGO_BREITE}"></span>` : "";
   const url = loesungUrl(p, lang);
   // Eigene Werkzeuge der Lösung: auf robin.vision (relativ) oder auf der Website der Lösung (extern)
