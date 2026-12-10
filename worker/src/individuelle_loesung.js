@@ -31,7 +31,10 @@ const TEXT = {
       ["Sie erhalten ein Angebot", "Darin steht, was ich für Sie aufbaue oder umbaue. Das Angebot ist unverbindlich."],
     ],
     grenzenTitel: "Was ich nicht mache",
-    grenzen: ["keine Steuer- oder Rechtsberatung und nichts, wofür es eine besondere Erlaubnis braucht", "keine Arbeit mit Mandantendaten von Kanzleien oder mit Gesundheitsdaten"],
+    grenzen: ["keine Steuer- oder Rechtsberatung und nichts, wofür es eine besondere Erlaubnis braucht"],
+    // Robin, 10.12.2026: „ich muss mit mandantendatn und gesundheitdaten und anderen sensiblen daten arbeiten dürfen“
+    vertraulichTitel: "Vertrauliche Daten",
+    vertraulich: "Mit vertraulichen Daten arbeite ich erst, wenn Datenschutz und Verschwiegenheit vertraglich geregelt sind.",
     anfrageTitel: "Unverbindliches Angebot anfragen",
     anfrage: "Schreiben Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen.",
     felder: { name: "Name", email: "E-Mail-Adresse", firma: "Unternehmen oder Kanzlei", art: "Worum geht es?", budget: "Ihr Budget", text: "Was haben Sie vor?", optional: "(freiwillig)", waehlen: "Bitte wählen" },
@@ -62,7 +65,9 @@ const TEXT = {
       ["You receive a quote", "It sets out what I will build or rebuild for you. The quote is non-binding."],
     ],
     grenzenTitel: "What I don't do",
-    grenzen: ["no tax or legal advice, and nothing that requires a special licence", "no work with client data from accounting firms or with health data"],
+    grenzen: ["no tax or legal advice, and nothing that requires a special licence"],
+    vertraulichTitel: "Confidential data",
+    vertraulich: "I only work with confidential data once data protection and confidentiality have been agreed by contract.",
     anfrageTitel: "Request a non-binding quote",
     anfrage: "Tell me briefly what it is about. I'll get back to you personally.",
     felder: { name: "Name", email: "Email address", firma: "Company or firm", art: "What is it about?", budget: "Your budget", text: "What do you have in mind?", optional: "(optional)", waehlen: "Please choose" },
@@ -159,6 +164,8 @@ export function loesungSeite(lang) {
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
 </ol>
+<h2 id="vertrauliche-daten">${esc(t.vertraulichTitel)}</h2>
+<p>${esc(t.vertraulich)}</p>
 <h2 id="grenzen">${esc(t.grenzenTitel)}</h2>
 <ul class="grenzen">
 ${t.grenzen.map(g => `<li>${esc(g)}</li>`).join("\n")}
