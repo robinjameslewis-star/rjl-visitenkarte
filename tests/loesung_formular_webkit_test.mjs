@@ -42,7 +42,7 @@ for (const [lang, pfad] of [["de", "individuelle-loesung/"], ["en", "individuell
   const m = neu[0] || {};
   check(anfragen === 1 && neu.length === 1 && st.cls.includes("ok") && st.leer, "vollständig: genau eine Anfrage, Bestätigung, Formular geleert", { anfragen, st });
   check(m.art === "loesung" && m.lang === lang && m.name === "Erika Muster" && /^Individuelle Lösung: Anfrage über robin\.vision/.test(m.message) && /Muster GmbH/.test(m.message)
-    && /(Budget|budget): (250 bis 1\.000 €|€250 to €1,000)/.test(m.message) && /Lieferscheine/.test(m.message), "Nachricht mit Kennzeichnung, Firma, Art, Budget und Aufgabe", m);
+    && /(Budget|budget): (2\.500 bis 10\.000 €|€2,500 to €10,000)/.test(m.message) && /Lieferscheine/.test(m.message), "Nachricht mit Kennzeichnung, Firma, Art, Budget und Aufgabe", m);
   check(!fremd.length, "keine weiteren Anfragen nach außen", fremd);
   await ctx.close();
 }

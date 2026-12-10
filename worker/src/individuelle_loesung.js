@@ -39,8 +39,8 @@ const TEXT = {
     anfrage: "Schreiben Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen.",
     felder: { name: "Name", email: "E-Mail-Adresse", firma: "Unternehmen oder Kanzlei", art: "Worum geht es?", budget: "Ihr Budget", text: "Was haben Sie vor?", optional: "(freiwillig)", waehlen: "Bitte wählen" },
     artWerte: ["Unternehmen neu aufbauen", "Unternehmen umbauen", "Einzelnen Bereich auf- oder umbauen", "Weiß ich noch nicht"],
-    // Budget (Robin, 21.11.2026: „budget noch abfragen“): nur der Rahmen des Kunden, keine Angabe, was eine Lösung kostet
-    budgetWerte: ["bis 250 €", "250 bis 1.000 €", "1.000 bis 5.000 €", "mehr als 5.000 €", "Weiß ich noch nicht"],
+    // Budget (Robin, 21.11.2026: „budget noch abfragen“; 10.12.2026: „Ja, höher“): nur der Rahmen des Kunden, keine Angabe, was eine Lösung kostet
+    budgetWerte: ["bis 2.500 €", "2.500 bis 10.000 €", "10.000 bis 25.000 €", "mehr als 25.000 €", "Weiß ich noch nicht"],
     platzhalter: "Welcher Bereich soll KI-nativ werden? Wie läuft es dort heute, und was soll anders werden?",
     textHinweis: "Bitte keine Mandanten- oder Gesundheitsdaten und keine echten personenbezogenen Daten mitschicken.",
     senden: "Anfrage senden", sendet: "Wird gesendet …",
@@ -72,7 +72,7 @@ const TEXT = {
     anfrage: "Tell me briefly what it is about. I'll get back to you personally.",
     felder: { name: "Name", email: "Email address", firma: "Company or firm", art: "What is it about?", budget: "Your budget", text: "What do you have in mind?", optional: "(optional)", waehlen: "Please choose" },
     artWerte: ["Building a new business", "Rebuilding a business", "Building or rebuilding one area", "Not sure yet"],
-    budgetWerte: ["up to €250", "€250 to €1,000", "€1,000 to €5,000", "more than €5,000", "Not sure yet"],
+    budgetWerte: ["up to €2,500", "€2,500 to €10,000", "€10,000 to €25,000", "more than €25,000", "Not sure yet"],
     platzhalter: "Which area should become AI-native? How does it work today, and what should change?",
     textHinweis: "Please don't send client data, health data or any real personal data.",
     senden: "Send enquiry", sendet: "Sending …",
