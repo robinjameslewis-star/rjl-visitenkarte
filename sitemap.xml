@@ -153,15 +153,27 @@
   </url>
   <url>
     <loc>https://robin.vision/blog/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/blog/en/"/>
   </url>
   <url>
     <loc>https://robin.vision/blog/en/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/blog/en/"/>
+  </url>
+  <url>
+    <loc>https://robin.vision/blog/was-bleibt-wenn-sie-die-ki-kuendigen/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/blog/was-bleibt-wenn-sie-die-ki-kuendigen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/blog/whats-left-when-you-cancel-the-ai/"/>
+  </url>
+  <url>
+    <loc>https://robin.vision/blog/whats-left-when-you-cancel-the-ai/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/blog/whats-left-when-you-cancel-the-ai/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/blog/was-bleibt-wenn-sie-die-ki-kuendigen/"/>
   </url>
   <url>
     <loc>https://robin.vision/blog/regeln-im-kopf/</loc>

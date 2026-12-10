@@ -6,6 +6,26 @@
   <description>Food for Thought, tools and workshops by email</description>
   <language>en</language>
   <item>
+    <title>What's left when you cancel the AI?</title>
+    <link>https://robin.vision/blog/whats-left-when-you-cancel-the-ai/</link>
+    <guid isPermaLink="true">https://robin.vision/blog/whats-left-when-you-cancel-the-ai/</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+    <description><![CDATA[<p><strong>Platforms like Dust let a team share knowledge and AI agents. What is really yours only shows when you leave, so it pays to plan ahead.</strong></p>
+<p>My notes are plain text files on my own computer, kept in order with a program called Obsidian. AI agents look things up there and write down what has been decided. For one person it works well. A colleague would get nothing out of it.</p>
+<p>My last piece was about rules that live in one head. Writing them down is the first step; sharing them is the second. That is what platforms like Dust are for. A team connects it to the places where its files already live, such as Google Drive, SharePoint or Notion, and builds its own agents on top. People only get answers from data they are allowed to see, and you can switch language models. I haven&#39;t used Dust in practice yet, so I am going by what the company says (as of 10 December 2026).</p>
+<p><a href="https://robin.vision/blog/whats-left-when-you-cancel-the-ai/">Read the whole post</a></p>
+<h3>New in SmartFormular FiBu lite</h3>
+<p><em>Version 4ffc0c9 of 13 November 2026</em></p>
+<p>PDFs with unreadable text: some bank statements contain text that cannot be read – instead of letters, only special characters come out. The generator now reads such pages with text recognition, like a scan, offline in your browser. Thank you to the person who sent us the layout of their statement: please give this version another try.</p>
+<p><a href="https://robin.vision/werkzeuge/booking-batch-generator/">Download: SmartFormular FiBu lite</a></p>
+<h3>Tools</h3>
+<p>Software and AI solutions for accounting, administration and other business processes – presented and compared on robin.vision.</p>
+<p><a href="https://robin.vision/werkzeuge/en/">All tools at a glance and compared</a></p>
+<h3>Workshops</h3>
+<p>AI literacy for your team, with EU AI Act training: workshop, online course, test with a certificate. Dates for 2027 on request.</p>
+<p><a href="https://robin.vision/workshops/en/">More about the workshop</a></p>]]></description>
+  </item>
+  <item>
     <title>Rules that live in one head</title>
     <link>https://robin.vision/blog/rules-that-live-in-one-head/</link>
     <guid isPermaLink="true">https://robin.vision/blog/rules-that-live-in-one-head/</guid>
