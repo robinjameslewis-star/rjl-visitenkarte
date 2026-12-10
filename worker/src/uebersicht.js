@@ -17,7 +17,7 @@
 // („Vorgeschlagen · robin.vision“, Robin 21.11.2026).
 import { ANFRAGE_CSS, ANFRAGE_FELDER, ANFRAGE_TEXTE } from "./anfrage_felder.js";
 import { rahmen, UEBERSICHT_PFAD } from "./werkzeug.js";
-import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, ROBIN_VISION, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, anbieterAdresse, wortmarke, logoArt } from "./partner.js";
+import { PARTNER, VORGESCHLAGEN, EIGENE, LOGO_BREITE, ROBIN_VISION, kennzeichen, vorschlagKennzeichen, anzeigeHref, kostenlosText, anbieterAdresse, wortmarke, wortmarkeInnen, logoArt } from "./partner.js";
 import { newsletterKasten } from "./kasten.js";
 import { grundsaetze, GRUNDSAETZE_CSS } from "./grundsaetze.js";
 
@@ -158,7 +158,7 @@ const CSS = `.wz .frei { text-align: left; hyphens: manual; }
 .wz-kennz a, .wz-th-kennz a { color: inherit; text-decoration: none; } .wz-kennz a:hover, .wz-th-kennz a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .wz-th-kennz span { white-space: nowrap; }
 .wz-logo-sf { border: 0; background: #0E0B14; color: #fff; font-size: 20px; letter-spacing: .01em; text-transform: none; } .wz-logo-sf span { color: #A78BFA; }
-.wz-logo-wh { border: 1px solid #E4E1D8; background: #F3EFE5; color: #1E4D2B; font: 500 25px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.wz-logo-wh { border: 1px solid #E4E1D8; background: #FAFBF4; } .wz-logo-wh img { width: auto; height: 18px; }
 .wz-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; padding: 0; }
 .wz-chips li { margin: 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px; font-size: 13px; color: var(--ink-soft); background: rgba(255,255,255,.6); text-align: left; }
 .wz-knopf { display: inline-block; padding: 10px 18px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: var(--paper) !important; text-decoration: none !important; font-size: 15px; }
@@ -254,7 +254,7 @@ ${ANFRAGE_FELDER}
 function karten(lang, t, up) {
   const kennz = anbieter => kennzeichen(lang, anzeigeHref(lang, up), anbieter, "wz-kennz");
   const chips = liste => `<ul class="wz-chips">${liste.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
-  const logo = p => p.wortmarke ? `<span class="wz-logo wz-logo-${logoArt(p)}" aria-hidden="true">${wortmarke(p)}</span>`
+  const logo = p => p.wortmarke ? `<span class="wz-logo wz-logo-${logoArt(p)}" aria-hidden="true">${wortmarkeInnen(p, up, 18)}</span>`
     : p.logo ? `<span class="wz-logo wz-logo-bild" aria-hidden="true"><img src="${esc(up + p.logo)}" alt="" width="${p.logoBreite || LOGO_BREITE}"></span>`
     : `<span class="wz-logo" aria-hidden="true">${esc(p.name)}</span>`;
   const karte = (p, kennzeichnung) => `<article class="wz-karte">

@@ -85,7 +85,7 @@ check(lesen("werkzeuge/smartformular/index.html").includes('<p class="kennz">Vor
 console.log("\nWebhain bei den Werkzeugen (Robin, 10.12.2026)");
 for (const [l, b] of [["de", "KI-Webdesign"], ["en", "AI web design"]]) {
   const uebersicht = lesen(l === "en" ? "werkzeuge/en/index.html" : "werkzeuge/index.html"), seite = lesen(l === "en" ? "werkzeuge/webhain/en/index.html" : "werkzeuge/webhain/index.html");
-  check(uebersicht.includes("<h3>Webhain</h3>") && uebersicht.includes(`<li>${b}</li>`) && uebersicht.includes('wz-logo-wh" aria-hidden="true">Webhain</span>'), `${l}: Karte auf Werkzeuge mit „${b}“`);
+  check(uebersicht.includes("<h3>Webhain</h3>") && uebersicht.includes(`<li>${b}</li>`) && uebersicht.includes('wz-logo-wh" aria-hidden="true"><img src="' + (l === "en" ? "../../" : "../") + 'assets/partner/webhain-wortmarke.svg" alt=""'), `${l}: Karte auf Werkzeuge mit „${b}“`);
   check(start.includes(`<span class="wzs-bereich">${b}</span>`), `${l}: Karte im Slider der Startseite`);
   check(seite.includes(`href="https://webhain.com/${l === "en" ? "en/" : ""}" rel="noopener"`) && !/€|EUR|sponsored/.test(seite.slice(seite.search(/<main/), seite.indexOf("</main>"))), `${l}: Unterseite führt zu webhain.com, keine Preise`);
 }
