@@ -21,4 +21,4 @@ So I would keep the knowledge in files of my own and let the platform read them.
 
 If you cancelled your AI tomorrow, what would you walk away with?
 
-*That’s the last of these pieces for this year. I wish you a merry Christmas and a prosperous new year.*
+*That’s the last of these pieces for this year. In the new year, I’ll show how I set up a second brain in Obsidian and Dust. I wish you a merry Christmas and a prosperous new year.*

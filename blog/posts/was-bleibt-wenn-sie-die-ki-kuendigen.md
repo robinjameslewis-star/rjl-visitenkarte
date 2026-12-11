@@ -21,4 +21,4 @@ Deshalb würde ich das Wissen in eigenen Dateien führen und die Plattform darin
 
 Wenn Sie Ihre KI morgen kündigen: Was davon nehmen Sie mit?
 
-*Das war der letzte Impuls in diesem Jahr. Ich wünsche Ihnen frohe Weihnachten und ein erfolgreiches neues Jahr.*
+*Das war der letzte Impuls in diesem Jahr. Im neuen Jahr zeige ich, wie ich ein Second Brain in Obsidian und Dust aufsetze. Ich wünsche Ihnen frohe Weihnachten und ein erfolgreiches neues Jahr.*
