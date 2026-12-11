@@ -26,6 +26,8 @@ const TEXT = {
     was: "In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.",
     moeglichTitel: "Was ich für Sie tun kann",
     moeglich: [["Neues Unternehmen aufbauen", "Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant."], ["Bestehendes Unternehmen umbauen", "Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt."], ["Einzelnen Bereich auf- oder umbauen", "Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher."]],
+    secondBrainTitel: "Ihr Second Brain",
+    secondBrain: "Ein Second Brain ist das gemeinsame Gedächtnis Ihres Unternehmens: Abläufe, Regeln und Entscheidungen stehen in Ihren eigenen Dateien, etwa in Obsidian. KI-Agenten lesen dort nach und halten Neues fest. Arbeitet ein Team damit, kann eine Plattform wie Dust dazukommen. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.",
     ablaufTitel: "So läuft es ab",
     ablauf: [
       ["Sie melden sich", "Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin."],
@@ -62,6 +64,8 @@ const TEXT = {
     was: "In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.",
     moeglichTitel: "What I can do for you",
     moeglich: [["Build a new business", "Workflows, tools and AI assistants are planned together from the start."], ["Rebuild an existing business", "We go through your workflows and rebuild, step by step, whatever is worth it."], ["Build or rebuild a single area", "Such as administration or accounting. Everything else carries on as before."]],
+    secondBrainTitel: "Your second brain",
+    secondBrain: "A second brain is your business’s shared memory: workflows, rules and decisions live in files of your own, for instance in Obsidian. AI agents look things up there and record what is new. If a team uses it, a platform such as Dust can be added. Change the AI model or the provider, and you keep your knowledge.",
     ablaufTitel: "How it works",
     ablauf: [
       ["You get in touch", "Tell me in a few sentences what you have in mind, or book an appointment straight away."],
@@ -173,6 +177,8 @@ export function loesungSeite(lang) {
 <ul class="lo-wahl">
 ${t.moeglich.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
 </ul>
+<h2 id="second-brain">${esc(t.secondBrainTitel)}</h2>
+<p>${esc(t.secondBrain)}</p>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
