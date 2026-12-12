@@ -919,6 +919,7 @@
   /* Individuelle Lösung: Inhalt und Darstellung wie die Unterseite (Robin, 10.12.2026) */
   .loesung-start > h3 { font: 400 clamp(21px, 2.3vw, 24px)/1.25 var(--serif); color: var(--green); margin: 30px 0 10px; }
   .loesung-start > p:not(.lead, .cta) { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+  .loesung-start > p.hinweis { margin-top: 8px; font-size: 13px; color: var(--ink-muted); }
   .blog-teaser .lo-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: none; }
   .blog-teaser .lo-wahl li { padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); }
   .lo-wahl strong, .lo-schritte strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
@@ -1194,6 +1195,7 @@
     </ul>
     <h3 data-i18n="loesungSecondBrainTitel">Ihr Second Brain</h3>
     <p data-i18n="loesungSecondBrain">Ein Second Brain ist das gemeinsame Gedächtnis Ihres Unternehmens: Abläufe, Regeln und Entscheidungen stehen in Ihren eigenen Dateien, etwa in Obsidian. KI-Agenten lesen dort nach und halten Neues fest. Arbeitet ein Team damit, kann eine Plattform wie Dust dazukommen. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.</p>
+    <p class="hinweis" data-i18n="loesungSecondBrainHinweis">Ich richte Obsidian und Dust unabhängig ein. robin.vision ist mit Dynalist Inc., dem Hersteller von Obsidian, und mit Dust nicht verbunden und wird von ihnen nicht unterstützt.</p>
     <h3 data-i18n="loesungAblaufTitel">So läuft es ab</h3>
     <ol class="lo-schritte">
       <li><strong data-i18n="loesungSchrittATitel">Sie melden sich</strong><span data-i18n="loesungSchrittA">Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin.</span></li>
@@ -1381,7 +1383,7 @@
     zeigen();
   })();
 </script>
-<script src="language.js?v=20261211-second-brain" defer></script>
+<script src="language.js?v=20261212-unabhaengig" defer></script>
 <script src="site.js?v=20261130" defer></script>
 <script src="goch.js?v=20261202-studio" defer></script>
 <script src="goch-audio.js?v=20261106" defer></script>
