@@ -28,6 +28,7 @@ const TEXT = {
     moeglich: [["Neues Unternehmen aufbauen", "Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant."], ["Bestehendes Unternehmen umbauen", "Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt."], ["Einzelnen Bereich auf- oder umbauen", "Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher."]],
     secondBrainTitel: "Ihr Second Brain",
     secondBrain: "Ein Second Brain ist das gemeinsame Gedächtnis Ihres Unternehmens: Abläufe, Regeln und Entscheidungen stehen in Ihren eigenen Dateien, etwa in Obsidian. KI-Agenten lesen dort nach und halten Neues fest. Arbeitet ein Team damit, kann eine Plattform wie Dust dazukommen. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.",
+    secondBrainHinweis: "Unabhängig beraten: Ich empfehle Obsidian, weil es zu Ihrem Second Brain passt, und verdiene an keiner Lizenz mit. Als unabhängiger Berater bin ich kein Partner von Dynalist Inc., dem Hersteller von Obsidian.",
     ablaufTitel: "So läuft es ab",
     ablauf: [
       ["Sie melden sich", "Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin."],
@@ -66,6 +67,7 @@ const TEXT = {
     moeglich: [["Build a new business", "Workflows, tools and AI assistants are planned together from the start."], ["Rebuild an existing business", "We go through your workflows and rebuild, step by step, whatever is worth it."], ["Build or rebuild a single area", "Such as administration or accounting. Everything else carries on as before."]],
     secondBrainTitel: "Your second brain",
     secondBrain: "A second brain is your business’s shared memory: workflows, rules and decisions live in files of your own, for instance in Obsidian. AI agents look things up there and record what is new. If a team uses it, a platform such as Dust can be added. Change the AI model or the provider, and you keep your knowledge.",
+    secondBrainHinweis: "Independent advice: I recommend Obsidian because it suits your second brain, and I earn nothing from any licence. As an independent consultant, I am not affiliated with or endorsed by Dynalist Inc., the makers of Obsidian.",
     ablaufTitel: "How it works",
     ablauf: [
       ["You get in touch", "Tell me in a few sentences what you have in mind, or book an appointment straight away."],
@@ -179,6 +181,7 @@ ${t.moeglich.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${e
 </ul>
 <h2 id="second-brain">${esc(t.secondBrainTitel)}</h2>
 <p>${esc(t.secondBrain)}</p>
+<p class="hinweis">${esc(t.secondBrainHinweis)}</p>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
