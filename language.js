@@ -83,14 +83,14 @@
       aboutTitle: 'Über mich', aboutMore: 'Mehr über mich', navAbout: 'Über mich',
       // Workshops (Robin, 17.10.2026): KI-Workshop mit Unterweisung nach EU AI Act
       navWorkshops: 'Workshops', workshopsTitle: 'Workshop KI-Kompetenz', workshopsMore: 'Mehr zum Workshop', workshopsAnfrage: 'Workshop anfragen',
-      workshopsLead: 'KI-Kompetenz für Ihr Team, mit Unterweisung nach EU AI Act. Für Kanzleien und Unternehmen, online oder vor Ort, auf Deutsch oder Englisch. Termine ab Januar 2027; Anfragen sind schon möglich.',
+      workshopsLead: 'KI-Kompetenz für Ihr Team, mit Unterweisung nach EU AI Act. Für Kanzleien und Unternehmen, online oder vor Ort, auf Deutsch oder Englisch. Termine ab März 2027; Anfragen sind schon möglich.',
       // Startseite nach Option B (Robin, 23.10.2026): Workshops ausführlicher, Hinweis für Anbieter weiter unten
       workshopsTeil1Titel: 'Workshop:', workshopsTeil1: '90 Minuten online oder ein halber Tag vor Ort – Hemmschwellen abbauen, Anwendungsfälle aus Ihrem Alltag.',
       workshopsTeil2Titel: 'Online-Lehrgang:', workshopsTeil2: 'sieben Lektionen, etwa 70 Minuten, mit Praxisaufgaben am eigenen Arbeitsplatz.',
       workshopsTeil3Titel: 'Test und Zertifikat:', workshopsTeil3: 'je Person, online prüfbar, als Nachweis Ihrer Maßnahme nach Art. 4 KI-Verordnung.',
       wsErechnungTitle: 'Workshop E-Rechnung',
       wsErechnungLead: 'Was eine E-Rechnung ist, wie Sie sie empfangen, lesen und prüfen und was für Ihren Betrieb ab wann gilt. Etwa 45 Minuten im eigenen Browser, mit Goch als Gastgeber, Übungen und einer Teilnahmebestätigung am Ende des Workshops.',
-      wsErechnungPreis: 'Kostenlos bis 07.01.2027 (Einführungsphase).',
+      wsErechnungPreis: 'Kostenlos bis 28.02.2027 (Einführungsphase).',
       wsErechnungBuchen: 'Workshop E-Rechnung buchen',
       wsErechnungMehr: 'Mehr zum Workshop',
       workshopsLeitung: 'Ich leite die Workshops selbst – aus der Praxis einer Steuerkanzlei und mit Ausbildereignung (IHK).',
@@ -245,14 +245,14 @@
       aboutTitle: 'About me', aboutMore: 'More about me', navAbout: 'About',
       // Workshops (Robin, 17.10.2026): AI literacy workshop with EU AI Act training
       navWorkshops: 'Workshops', workshopsTitle: 'AI literacy workshop', workshopsMore: 'More about the workshop', workshopsAnfrage: 'Enquire about a workshop',
-      workshopsLead: 'AI literacy for your team, with EU AI Act training. For accounting firms and businesses, online or on site, in German or English. Dates from January 2027; enquiries are welcome now.',
+      workshopsLead: 'AI literacy for your team, with EU AI Act training. For accounting firms and businesses, online or on site, in German or English. Dates from March 2027; enquiries are welcome now.',
       // Startseite nach Option B (Robin, 23.10.2026): Workshops ausführlicher, Hinweis für Anbieter weiter unten
       workshopsTeil1Titel: 'Workshop:', workshopsTeil1: '90 minutes online or half a day on site – overcoming hesitation, use cases from your daily work.',
       workshopsTeil2Titel: 'Online course:', workshopsTeil2: "seven lessons, about 70 minutes, with practical tasks at each participant's own desk.",
       workshopsTeil3Titel: 'Test and certificate:', workshopsTeil3: 'per person, verifiable online, documenting your measures under Article 4 of the EU AI Act.',
       wsErechnungTitle: 'E-invoicing workshop (in German)',
       wsErechnungLead: 'What an e-invoice is, how to receive, read and check one, and what applies to your business and when. About 45 minutes in your own browser, with Goch as your host, exercises and a certificate of attendance at the end of the workshop.',
-      wsErechnungPreis: 'Free until 7 January 2027 (launch phase).',
+      wsErechnungPreis: 'Free until 28 February 2027 (launch phase).',
       wsErechnungBuchen: 'Book the e-invoicing workshop',
       wsErechnungMehr: 'More about the workshop',
       workshopsLeitung: 'I run the workshops myself – drawing on daily practice at a tax firm, and with the IHK trainer qualification.',

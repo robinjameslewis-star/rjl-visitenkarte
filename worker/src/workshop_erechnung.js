@@ -16,7 +16,7 @@ const TEXT = {
   de: {
     titel: "Workshop E-Rechnung",
     seitentitel: "Workshop E-Rechnung im Selbstlernformat – robin.vision",
-    beschr: "Workshop E-Rechnung im eigenen Browser: in etwa 45 Minuten empfangen, lesen und prüfen, was ab wann gilt, eigener Fahrplan bis 2028. Kostenlos bis 07.01.2027.",
+    beschr: "Workshop E-Rechnung im eigenen Browser: in etwa 45 Minuten empfangen, lesen und prüfen, was ab wann gilt, eigener Fahrplan bis 2028. Kostenlos bis 28.02.2027.",
     untertitel: "Selbstlernformat, etwa 45 Minuten, im eigenen Browser",
     text: "Seit 2025 müssen Unternehmen E-Rechnungen empfangen können, ab 2027 und 2028 auch selbst schreiben. Der Workshop zeigt Ihnen in etwa 45 Minuten, was eine E-Rechnung ist, wie Sie sie empfangen, lesen und prüfen und was für Ihren Betrieb ab wann gilt. Am Ende steht Ihr eigener Fahrplan bis 2028.",
     punkte: [
@@ -25,7 +25,7 @@ const TEXT = {
       "Für Ihr Team: Kolleginnen und Kollegen gleich mit eintragen, jede Person bekommt ihren eigenen Zugang. Wer mag, zeigt den Workshop gemeinsam am Beamer oder im Call.",
       "Checkliste, Karte „Fragen an Ihre Software“ und Teilnahmebestätigung für jede Person",
     ],
-    preisFett: "Kostenlos bis 07.01.2027",
+    preisFett: "Kostenlos bis 28.02.2027",
     preis: " (Einführungsphase, Zugang 30 Tage ab Buchung).",
     knopf: "Workshop E-Rechnung buchen",
     medium: "workshop-e-rechnung",
@@ -43,7 +43,7 @@ const TEXT = {
   en: {
     titel: "E-invoicing workshop (in German)",
     seitentitel: "E-invoicing workshop, self-study – robin.vision",
-    beschr: "E-invoicing workshop in your browser: about 45 minutes to receive, read and check e-invoices, what applies when, a roadmap to 2028. Free until 7 January 2027.",
+    beschr: "E-invoicing workshop in your browser: about 45 minutes to receive, read and check e-invoices, what applies when, a roadmap to 2028. Free until 28 February 2027.",
     untertitel: "Self-study, about 45 minutes, in your own browser",
     text: "Since 2025, businesses in Germany must be able to receive e-invoices; from 2027 and 2028 they must also issue them. In about 45 minutes, this workshop shows what an e-invoice is, how to receive, read and check one, and what applies to your business and when. You finish with your own roadmap to 2028.",
     punkte: [
@@ -52,7 +52,7 @@ const TEXT = {
       "For your team: add colleagues when booking, each person gets their own access. If you like, show it together on a projector or in a call.",
       "Checklist, a card “Questions for your software” and a certificate of attendance for each person",
     ],
-    preisFett: "Free until 7 January 2027",
+    preisFett: "Free until 28 February 2027",
     preis: " (launch phase, 30 days access from booking).",
     knopf: "Book the e-invoicing workshop",
     medium: "workshop-e-rechnung-en",

@@ -42,7 +42,7 @@ for (const s of WORKSHOPS) {
   check((html.match(/<ol class="ablauf">[\s\S]*?<\/ol>/) || [""])[0].split("<li>").length - 1 === 5, "Ablauf in fünf Schritten");
   check(/Online-Lehrgang|online course/.test(html) && !/Folien|slides/.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/nicht mit Folien|not with slides/g, "")), "Online-Lehrgang statt Folien (die Abgrenzung „nicht mit Folien“ darf stehen)");
   check(html.includes(`href="${MEMBER_PRUEFUNG}"`) && /keine amtliche Bescheinigung|not an official attestation/.test(html), "Nachweis: Prüfseite verlinkt, Zertifikat ehrlich eingeordnet");
-  check(t.recht.test(html) && /Januar 2027|January 2027/.test(html) && !/Omnibus|2026\/1744|UG \(haftungsbeschränkt\)/.test(html), "Rechtsrahmen knapp: Art. 4 mit Fundstelle, Termine ab 2027, ohne interne Planung");
+  check(t.recht.test(html) && /März 2027|March 2027/.test(html) && !/Omnibus|2026\/1744|UG \(haftungsbeschränkt\)/.test(html), "Rechtsrahmen knapp: Art. 4 mit Fundstelle, Termine ab 2027, ohne interne Planung");
   const sichtbar = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
   check(!UEBERTRIEBEN.test(sichtbar), "keine Pflicht- oder Bußgeld-Werbung, keine Ausrufezeichen", (sichtbar.match(UEBERTRIEBEN) || [""])[0]);
   check(!PRIVAT.test(html), "keine privaten Daten", (html.match(PRIVAT) || [""])[0]);
@@ -96,7 +96,7 @@ for (const s of WORKSHOP_ERECHNUNG) {
   console.log(`\n${s.pfad}`);
   check(html === workshopErechnungSeite(s.lang), "entsteht genau aus worker/src/workshop_erechnung.js");
   check(html.includes(`<link rel="canonical" href="${workshopErechnungUrl(s.lang)}">`), "canonical");
-  check(!/47,60|47\.60/.test(html) && /07\.01\.2027|7 January 2027/.test(html), "Einführungsphase genannt, kein Preis (Robin 11.11.2026: Preis weglassen, solange kostenlos)");
+  check(!/47,60|47\.60/.test(html) && /28\.02\.2027|28 February 2027/.test(html), "Einführungsphase genannt, kein Preis (Robin 11.11.2026: Preis weglassen, solange kostenlos)");
   check((html.match(/workshop-buchen\?workshop=e-rechnung&amp;utm_source=website/g) || []).length === 2, "zwei Knöpfe zur Selbstbuchung");
   check(html.includes(`<a href="${up}workshops/${s.lang === "en" ? "en/" : ""}e-rechnung/" aria-current="page">`), "Umschalter markiert E-Rechnung");
   check(!/EU AI Act|KI-Verordnung|Unterweisung|AI literacy<\/h1>/.test(html.replace(/<nav class="ws-umschalter"[\s\S]*?<\/nav>/, "").replace(/<header[\s\S]*?<\/header>/, "").replace(/<footer[\s\S]*?<\/footer>/, "")), "kein Inhalt des KI-Workshops");
