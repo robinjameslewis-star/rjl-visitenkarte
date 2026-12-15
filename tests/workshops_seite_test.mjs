@@ -42,7 +42,7 @@ for (const s of WORKSHOPS) {
   check((html.match(/<ol class="ablauf">[\s\S]*?<\/ol>/) || [""])[0].split("<li>").length - 1 === 5, "Ablauf in fünf Schritten");
   check(/Online-Lehrgang|online course/.test(html) && !/Folien|slides/.test(html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/nicht mit Folien|not with slides/g, "")), "Online-Lehrgang statt Folien (die Abgrenzung „nicht mit Folien“ darf stehen)");
   check(html.includes(`href="${MEMBER_PRUEFUNG}"`) && /keine amtliche Bescheinigung|not an official attestation/.test(html), "Nachweis: Prüfseite verlinkt, Zertifikat ehrlich eingeordnet");
-  check(t.recht.test(html) && /März 2027|March 2027/.test(html) && !/Omnibus|2026\/1744|UG \(haftungsbeschränkt\)/.test(html), "Rechtsrahmen knapp: Art. 4 mit Fundstelle, Termine ab 2027, ohne interne Planung");
+  check(t.recht.test(html) && /Ende Januar 2027|late January 2027/.test(html) && !/Omnibus|2026\/1744|UG \(haftungsbeschränkt\)/.test(html), "Rechtsrahmen knapp: Art. 4 mit Fundstelle, Termine ab 2027, ohne interne Planung");
   const sichtbar = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
   check(!UEBERTRIEBEN.test(sichtbar), "keine Pflicht- oder Bußgeld-Werbung, keine Ausrufezeichen", (sichtbar.match(UEBERTRIEBEN) || [""])[0]);
   check(!PRIVAT.test(html), "keine privaten Daten", (html.match(PRIVAT) || [""])[0]);

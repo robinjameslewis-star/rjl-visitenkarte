@@ -30,7 +30,7 @@ const TEXT = {
     // Kein „Zertifikat nach Art. 4“: Art. 4 schreibt kein Zertifikat vor, das Zertifikat belegt die Maßnahme (Textprüfung 23.10.2026)
     beschr: "KI-Kompetenz für Ihr Team: Workshop, Online-Lehrgang und Test mit Zertifikat als Nachweis nach Art. 4 KI-Verordnung. Für Kanzleien und Unternehmen.",
     untertitel: "Ein Workshop, der Hemmschwellen überwindet. Ein Online-Lehrgang, der Ihr Team schult und weiterentwickelt. Ein Zertifikat, das Ihre Maßnahme nach Art. 4 KI-Verordnung belegt.",
-    meta: "Für Kanzleien und Unternehmen · online oder vor Ort, europaweit · auf Deutsch oder Englisch · Termine ab März 2027",
+    meta: "Für Kanzleien und Unternehmen · online oder vor Ort, europaweit · auf Deutsch oder Englisch · Termine ab Ende Januar 2027",
     intro: [
       "Künstliche Intelligenz ist in Ihrem Team angekommen – im Posteingang, in der Buchhaltung, im Alltag. Die KI-Verordnung verlangt deshalb von jedem Betrieb, der KI einsetzt, Maßnahmen zur KI-Kompetenz seines Personals. Dieser Workshop ist eine solche Maßnahme: praxisnah, auf Kanzlei und Rechnungswesen zugeschnitten, mit Nachweis.",
       "Ihr Team lernt, was KI heute kann und wo sie scheitert, welche Daten nie in ein öffentliches Werkzeug gehören und wie man Ergebnisse prüft, bevor sie zählen. Am Ende steht ein Zertifikat je Person – und die Sicherheit, KI im Alltag richtig einzusetzen.",
@@ -146,7 +146,7 @@ const TEXT = {
     seitentitel: "AI literacy workshop with EU AI Act training | robin.vision",
     beschr: "AI literacy for your team: workshop, online course and a test with certificate as evidence under Article 4 of the EU AI Act. For firms and companies.",
     untertitel: "A workshop that breaks down barriers. An online course that trains your team and builds their skills. A certificate that documents your measure under Article 4 of the EU AI Act.",
-    meta: "For accounting firms and companies · online or on site, across Europe · in German or English · dates from March 2027",
+    meta: "For accounting firms and companies · online or on site, across Europe · in German or English · dates from late January 2027",
     intro: [
       "Artificial intelligence has arrived in your team – in the inbox, in bookkeeping, in everyday work. The EU AI Act therefore requires every organisation that uses AI to take measures to ensure the AI literacy of its staff. This workshop is one such measure: practical, tailored to accounting and finance, with evidence.",
       "Your team learns what AI can do today and where it fails, which data must never go into a public tool and how to check results before they count. At the end there is a certificate for each person – and the confidence to use AI properly in daily work.",
