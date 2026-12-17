@@ -74,8 +74,8 @@ export const EIGENE = [
     wortmarke: ["Smart", "Formular"],
     // Bereich „TaxTech“, in beiden Sprachen gleich (Robin, 21.11.2026: „nenne smatformular unter dem begriff Taxtech nicht mehr rechnungswesen“)
     bereich: { de: "TaxTech", en: "TaxTech" },
-    text: { de: "Formulare, die mitarbeiten – für die Tage, an denen der Prozess hakt. Der Buchungsstapel-Generator bereitet aus Kontoauszügen Buchungsstapel vor, kostenlos zu testen bis 31.12.2026. E-Rechnung Start prüft E-Rechnungen kostenlos.",
-      en: "Forms that work with you – for the days when the process stalls. The Booking Batch Generator prepares booking batches from bank statements, free to try until 31 December 2026. E-Invoice Start checks e-invoices free of charge." },
+    text: { de: "Formulare, die mitarbeiten – für die Tage, an denen der Prozess hakt. Der Buchungsstapel-Generator bereitet aus Kontoauszügen Buchungsstapel vor, kostenlos zu testen bis 28.02.2027. E-Rechnung Start prüft E-Rechnungen kostenlos.",
+      en: "Forms that work with you – for the days when the process stalls. The Booking Batch Generator prepares booking batches from bank statements, free to try until 28 February 2027. E-Invoice Start checks e-invoices free of charge." },
     mehr: { de: "Ein SmartFormular sieht aus wie ein gewohntes Formular – und arbeitet mit. Es hilft beim Ausfüllen, sichert die Vollständigkeit und erledigt die ersten Schritte der Sachbearbeitung, während Sie noch tippen. Prüfen, entscheiden und festschreiben bleibt bei Ihnen.",
       en: "A SmartFormular looks like a familiar form – and works with you. It helps you fill it in, checks for completeness and takes the first steps of the casework while you are still typing. Checking, deciding and finalising stay with you." },
     seitentitel: { de: "SmartFormular: Buchhaltung und E-Rechnung | robin.vision", en: "SmartFormular: bookkeeping and e-invoices | robin.vision" },
@@ -141,8 +141,8 @@ export const anzeigeHref = (lang, up) => `${up}${lang === "en" ? "?lang=en" : ""
 export const kennzeichen = (lang, href, anbieter, klasse) =>
   `<p class="${klasse}"><a href="${esc(href)}">${ANZEIGE[lang]}</a> · <span>${esc(anbieter)}</span></p>`;
 // Kennzeichen eigener kostenloser Werkzeuge, gleich gestaltet, ohne Verweis
-export const KOSTENLOS = { de: "Kostenlos testen bis 31.12.2026", en: "Free trial until 31 Dec 2026" };
-// E-Rechnung lite (Robin, 08.11.2026): Prüfen auf der Seite dauerhaft kostenlos; Erstellen und Datei bis 31.12.2026, danach Test und Lizenz
+export const KOSTENLOS = { de: "Kostenlos testen bis 28.02.2027", en: "Free trial until 28 Feb 2027" };
+// E-Rechnung lite (Robin, 08.11.2026): Prüfen auf der Seite dauerhaft kostenlos; Erstellen und Datei bis 28.02.2027, danach Test und Lizenz
 export const KOSTENLOS_ART = { erechnung: { de: "Prüfen kostenlos", en: "Free to check" } };
 export const kostenlosText = (lang, art) => (KOSTENLOS_ART[art] || KOSTENLOS)[lang];
 export const kostenlos = (lang, klasse, art) => `<p class="${klasse}">${kostenlosText(lang, art)}</p>`;

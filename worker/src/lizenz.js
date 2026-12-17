@@ -1,5 +1,5 @@
-// Lizenzen für SmartFormular E-Rechnung Start und Buchhaltung Start (bis 20.11.2026: E-Rechnung lite, FiBu lite; Robin, 01.11.2026): bis 31.12.2026 ohne Anmeldung kostenlos testen,
-// ab 1. Januar 2027 Anmeldung nur mit Code per E-Mail (kein Passwort, kein Passkey), vier Wochen Test je Werkzeug ab der ersten
+// Lizenzen für SmartFormular E-Rechnung Start und Buchhaltung Start (bis 20.11.2026: E-Rechnung lite, FiBu lite; Robin, 01.11.2026): bis 28.02.2027 ohne Anmeldung kostenlos testen,
+// ab 1. März 2027 Anmeldung nur mit Code per E-Mail (kein Passwort, kein Passkey), vier Wochen Test je Werkzeug ab der ersten
 // Anmeldung, danach Lizenz für ein Jahr (je Person, nicht je Gerät; höchstens LIZENZ_GERAETE angemeldete Geräte, das älteste
 // fällt heraus). Kauf über Stripe Checkout (Einmalzahlung, keine automatische Verlängerung) oder – solange Stripe fehlt – als
 // Testkauf, wenn LIZENZ_TESTKAUF = "1".
@@ -63,8 +63,8 @@ export function einstellungen(env) {
     stripePreis: werkzeug => env["STRIPE_PREIS_" + werkzeug.toUpperCase()],
   };
 }
-// Beginn der Lizenzpflicht: 1. Januar 2027, 0 Uhr in Deutschland (MEZ = UTC+1)
-export const LIZENZPFLICHT_AB = Date.UTC(2026, 11, 31, 23);
+// Beginn der Lizenzpflicht: 1. März 2027, 0 Uhr in Deutschland (MEZ = UTC+1)
+export const LIZENZPFLICHT_AB = Date.UTC(2027, 1, 28, 23);
 const TAG = 86400000;
 export const TEST_TAGE = 28, LIZENZ_TAGE = 365, OFFLINE_TAGE = 30, SITZUNG_TAGE = 400;
 const CODE_TTL = 600, MAX_TRIES = 5, MAX_CODES_JE_ADRESSE_STUNDE = 5, MAX_CODES_JE_IP_STUNDE = 10;

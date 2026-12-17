@@ -3,7 +3,7 @@
 // Schreibt nach assets/erechnung/: app.js und app.css (Oberfläche), pruefung.js (Prüfkern: fontoxpath mit exakter Dezimalrechnung und
 // der Interpreter; lädt erst beim ersten Prüfen), regeln/*.json (regeln-bauen.mjs), beispiele/ und LIZENZEN.txt. Dazu je Sprache die
 // einzelne Datei zum Herunterladen (alles eingebettet, läuft offline und als lokale Datei; eine Content-Security-Policy erlaubt nur
-// die Lizenzprüfung bei goch.robin.vision, die erst ab 2027 anläuft). Die Oberfläche wird zweimal gebaut (__SEITE__): für die Seite
+// die Lizenzprüfung bei goch.robin.vision, die erst ab 1. März 2027 anläuft). Die Oberfläche wird zweimal gebaut (__SEITE__): für die Seite
 // mit „Prüfen“ dauerhaft frei und dem Lizenztor nur für „Erstellen“, für die Datei mit dem Tor vor beiden Reitern (Robin, 08.11.2026). Die Fassung ist der letzte Git-Stand von tools/erechnung und tools/lizenz (Lizenz-Client, Prüfschlüssel); mit ungesicherten Änderungen nur als --entwurf.
 // Danach: node tools/werkzeug-uebernehmen.mjs <beide Dateien> (Seiten, Übersichten, Sitemap neu) und die Tests.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs";
@@ -23,10 +23,10 @@ const git = (...a) => execFileSync("git", ["-C", WURZEL, ...a], { encoding: "utf
 const geaendert = git("status", "--porcelain", "--", "tools/erechnung", "tools/lizenz").split("\n").filter(Boolean);
 if (geaendert.length && !entwurf) { console.error("Ungesicherte Änderungen in tools/erechnung – erst committen oder mit --entwurf bauen:\n" + geaendert.join("\n")); process.exit(1); }
 const FASSUNG = entwurf && geaendert.length ? "entwurf" : git("log", "-1", "--format=%h", "--abbrev=7", "--", "tools/erechnung", "tools/lizenz");
-// Öffentlicher Schlüssel der Lizenzprüfung (vom Worker, GET goch.robin.vision/lizenz/schluessel); fehlt er, sperrt das Werkzeug ab 2027.
+// Öffentlicher Schlüssel der Lizenzprüfung (vom Worker, GET goch.robin.vision/lizenz/schluessel); fehlt er, sperrt das Werkzeug ab 1. März 2027.
 const SCHLUESSEL_DATEI = process.env.LIZENZ_SCHLUESSEL_DATEI || join(WURZEL, "tools", "lizenz", "oeffentlich.json");
 const LIZENZ_SCHLUESSEL = existsSync(SCHLUESSEL_DATEI) ? JSON.stringify(JSON.parse(readFileSync(SCHLUESSEL_DATEI, "utf8"))) : "null";
-if (LIZENZ_SCHLUESSEL === "null") console.warn("Achtung: tools/lizenz/oeffentlich.json fehlt – ab 1.1.2027 sperrt das Werkzeug.");
+if (LIZENZ_SCHLUESSEL === "null") console.warn("Achtung: tools/lizenz/oeffentlich.json fehlt – ab 1.3.2027 sperrt das Werkzeug.");
 const DATUM = git("log", "-1", "--format=%cs", "--", "tools/erechnung", "tools/lizenz");
 console.log(`Fassung ${FASSUNG} vom ${DATUM}${entwurf ? " (Entwurf)" : ""}`);
 
@@ -84,8 +84,8 @@ writeFileSync(join(ZIEL, "LIZENZEN.txt"), LIZENZEN);
 
 // Einzelne Datei je Sprache
 const SEITE = {
-  de: { datei: "E-Rechnung-lite.html", id: "e-rechnung-pruefen", neu: "e-rechnung-start/", fassung: "Fassung", offline: "Läuft offline in diesem Browserfenster. Ab 1. Januar 2027 verbindet sich die Datei nur zur Anmeldung und Lizenzprüfung mit robin.vision; Rechnungen werden nie übertragen.", lizenzen: "Lizenzen und Quellen", seite: "Nutzungsbedingungen, neue Fassungen und Fragen" },
-  en: { datei: "E-Invoice-Viewer.html", id: "e-invoice-viewer", neu: "en/e-invoice-start/", fassung: "Version", offline: "Runs offline in this browser window. From 1 January 2027 the file connects to robin.vision only to sign in and check the licence; invoices are never transmitted.", lizenzen: "Licences and sources", seite: "Terms of use, new versions and questions" },
+  de: { datei: "E-Rechnung-lite.html", id: "e-rechnung-pruefen", neu: "e-rechnung-start/", fassung: "Fassung", offline: "Läuft offline in diesem Browserfenster. Ab 1. März 2027 verbindet sich die Datei nur zur Anmeldung und Lizenzprüfung mit robin.vision; Rechnungen werden nie übertragen.", lizenzen: "Lizenzen und Quellen", seite: "Nutzungsbedingungen, neue Fassungen und Fragen" },
+  en: { datei: "E-Invoice-Viewer.html", id: "e-invoice-viewer", neu: "en/e-invoice-start/", fassung: "Version", offline: "Runs offline in this browser window. From 1 March 2027 the file connects to robin.vision only to sign in and check the licence; invoices are never transmitted.", lizenzen: "Licences and sources", seite: "Terms of use, new versions and questions" },
 };
 const T = (await import("./src/texte.js")).T;
 const ohneSchluss = s => s.replace(/<\/(script)/gi, "<\\/$1");

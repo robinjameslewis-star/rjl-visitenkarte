@@ -53,12 +53,12 @@ Vor dem ersten Einsatz mit einem Testmandanten prüfen.
 
 ## Datenschutz
 
-Kontoauszüge, Vorlage und Buchungen werden nur in Ihrem Browserfenster verarbeitet. Die Datei verbindet sich nur in zwei Fällen mit robin.vision: ab dem 1. Januar 2027 zur Anmeldung und Lizenzprüfung (E-Mail-Adresse und Lizenzstand, nie Auszüge oder Buchungen) und wenn Sie den Aufbau eines nicht erkannten Auszugs ohne Inhalt (Buchstaben als x, Ziffern als 9) selbst senden. Sie sehen vorher genau, was gesendet wird.`,
+Kontoauszüge, Vorlage und Buchungen werden nur in Ihrem Browserfenster verarbeitet. Die Datei verbindet sich nur in zwei Fällen mit robin.vision: ab dem 1. März 2027 zur Anmeldung und Lizenzprüfung (E-Mail-Adresse und Lizenzstand, nie Auszüge oder Buchungen) und wenn Sie den Aufbau eines nicht erkannten Auszugs ohne Inhalt (Buchstaben als x, Ziffern als 9) selbst senden. Sie sehen vorher genau, was gesendet wird.`,
     nutzung: `Stand: 15. Oktober 2026
 
 **Anbieter.** Robin James Lewis, Höchststr. 32, 72336 Balingen ([Impressum](https://robin.vision/#privacy)).
 
-**Nutzung.** Bis zum 31.12.2026 dürfen Sie das Werkzeug kostenlos testen, für sich selbst und in Ihrem Unternehmen oder Ihrer Kanzlei, und die unveränderte Datei weitergeben. Nicht erlaubt ist, es zu verändern, zu verkaufen oder als eigenes Angebot zu vertreiben. Wer es danach weiter verwenden möchte, braucht eine Lizenz; die Bedingungen stehen rechtzeitig vorher auf dieser Seite.
+**Nutzung.** Bis zum 28.02.2027 dürfen Sie das Werkzeug kostenlos testen, für sich selbst und in Ihrem Unternehmen oder Ihrer Kanzlei, und die unveränderte Datei weitergeben. Nicht erlaubt ist, es zu verändern, zu verkaufen oder als eigenes Angebot zu vertreiben. Wer es danach weiter verwenden möchte, braucht eine Lizenz; die Bedingungen stehen rechtzeitig vorher auf dieser Seite.
 
 **Keine Beratung, Ergebnis prüfen.** Das Werkzeug ist eine technische Hilfe und keine Steuer- oder Rechtsberatung. Prüfen Sie jeden Buchungsstapel vor dem Import und vor der Festschreibung; die Summenprüfung je Auszug hilft dabei.
 
@@ -105,12 +105,12 @@ Each booking batch is a CSV file in the DATEV format, also known as EXTF or Date
 
 ## Privacy
 
-Bank statements, template and postings are processed only in your browser window. The file connects to robin.vision in two cases only: from 1 January 2027 to sign in and check the licence (email address and licence status, never statements or postings), and when you yourself send the layout of an unrecognised statement without content (letters as x, digits as 9). You see exactly what will be sent beforehand.`,
+Bank statements, template and postings are processed only in your browser window. The file connects to robin.vision in two cases only: from 1 March 2027 to sign in and check the licence (email address and licence status, never statements or postings), and when you yourself send the layout of an unrecognised statement without content (letters as x, digits as 9). You see exactly what will be sent beforehand.`,
     nutzung: `As of: 16 October 2026
 
 **Provider.** Robin James Lewis, Höchststr. 32, 72336 Balingen, Germany ([legal notice](https://robin.vision/?lang=en#privacy)).
 
-**Use.** Until 31 December 2026 you may try the tool free of charge, for yourself and in your company or practice, and pass on the unaltered file. You may not modify it, sell it or distribute it as your own offering. Continued use after that requires a licence; the terms will be posted on this page in good time.
+**Use.** Until 28 February 2027 you may try the tool free of charge, for yourself and in your company or practice, and pass on the unaltered file. You may not modify it, sell it or distribute it as your own offering. Continued use after that requires a licence; the terms will be posted on this page in good time.
 
 **No advice, check the result.** The tool is a technical aid and not tax or legal advice. Check every booking batch before importing it and before finalising it; the balance check for each statement helps with this.
 
