@@ -447,6 +447,8 @@
       inhalt: 'ki_inhalt', werkzeuge: 'ki_werkzeuge', leitung: 'ki_leitung', formate: 'ki_formate', nachweis: 'ki_nachweis' }],
     // Individuelle Lösung (21.11.2026): eigene Sätze statt der allgemeinen (sonst hieße „anfrage“ dort „den Workshop anfragen“)
     [/\/individuelle-loesung\/(en\/)?$/, { was: 'il_was', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
+    // Vereinsgedächtnis (17.12.2026): „anfrage“ meint auch hier ein Angebot, keinen Workshop
+    [/\/vereine\/(en\/)?$/, { grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
     [/\/werkzeuge\/(en\/)?$/, { ueberblick: 'wz_ueberblick', 'partner-anzeigen': 'wz_partner_anzeigen', 'workshops-hinweis': 'wz_workshops', partner: 'wz_partner' }],
   ];
   const pfad = location.pathname.replace(/index\.html$/, '');

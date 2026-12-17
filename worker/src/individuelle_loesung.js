@@ -52,6 +52,7 @@ const TEXT = {
     fehler: "Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision",
     lieber: "Lieber im Gespräch?",
+    verein: ["Sie arbeiten in einem Verein oder einer gemeinnützigen Organisation?", "Zum Vereinsgedächtnis"],
     andere: "This page in English",
   },
   en: {
@@ -88,6 +89,7 @@ const TEXT = {
     fehler: "Sending did not work. Please email me directly at robin@robin.vision.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision (English)",
     lieber: "Prefer to talk?",
+    verein: ["Do you work for an association or a non-profit organisation?", "See the shared memory for non-profits"],
     andere: "Diese Seite auf Deutsch",
   },
 };
@@ -95,7 +97,7 @@ const TEXT = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // Knöpfe und Formular: Fläche --surface statt grauem Weiß-Schleier (Robin, 22.11.2026)
-const CSS = `.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+export const LO_CSS = `.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .lo-wahl li { margin: 0; max-width: none; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; background: var(--surface); text-align: left; }
 .lo-wahl strong { display: block; font: 500 19px/1.3 var(--serif); color: var(--ink); }
 .lo-wahl span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 15px; }
@@ -133,12 +135,12 @@ const CSS = `.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0; display:
 @media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }`;
 
 // Formular: prüft im Browser, sendet an Gochs /contact (wie das Kontaktformular der Startseite), meldet das Ergebnis im Statusfeld
-const SKRIPT = (lang, t) => `<script>
+export const anfrageSkript = (lang, t, art = "loesung") => `<script>
 (() => {
   'use strict';
   const form = document.getElementById('loesung-anfrage'); if (!form) return;
   const status = document.getElementById('loesung-status'), knopf = document.getElementById('loesung-senden'), geladen = Date.now();
-  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, art: t.felder.art, budget: t.felder.budget, sendet: t.sendet, gesendet: t.gesendet, ungueltig: ANFRAGE_TEXTE[lang].ungueltig, fehler: t.fehler })};
+  const T = ${JSON.stringify({ betreff: t.betreff, firma: t.felder.firma, art: t.felder.art, ...(t.budgetWerte ? { budget: t.felder.budget } : {}), sendet: t.sendet, gesendet: t.gesendet, ungueltig: ANFRAGE_TEXTE[lang].ungueltig, fehler: t.fehler })};
   const say = (text, art) => { status.textContent = text; status.className = 'status' + (art ? ' ' + art : ''); };
 ${ANFRAGE_FELDER}
   form.addEventListener('submit', async event => {
@@ -150,7 +152,7 @@ ${ANFRAGE_FELDER}
     knopf.disabled = true; say(T.sendet);
     try {
       const r = await fetch(${JSON.stringify(KONTAKT_ENDPUNKT)}, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lang: ${JSON.stringify(lang)}, art: 'loesung', name, email, phone: '', message, website: d.website || '', t: geladen }) });
+        body: JSON.stringify({ lang: ${JSON.stringify(lang)}, art: '${art}', name, email, phone: '', message, website: d.website || '', t: geladen }) });
       const out = await r.json().catch(() => ({}));
       if (r.ok && out.ok) { say(T.gesendet, 'ok'); form.reset(); } else say(out.error || T.fehler, 'warn');
     } catch (_) { say(T.fehler, 'warn'); }
@@ -159,6 +161,23 @@ ${ANFRAGE_FELDER}
   form.hidden = false;
 })();
 </script>`;
+
+// Anfrageformular, auch für „Vereinsgedächtnis“ (vereine.js); ohne budgetWerte entfällt das Feld „Ihr Budget“
+export const anfrageFormular = (lang, t, up) => `<form class="lo-form" id="loesung-anfrage" method="post" hidden novalidate>
+<div class="reihe">
+<div><label for="l-name">${esc(t.felder.name)}</label><input type="text" id="l-name" name="name" maxlength="80" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].name)}" required autocomplete="name"></div>
+<div><label for="l-email">${esc(t.felder.email)}</label><input type="email" id="l-email" name="email" maxlength="120" pattern=".{1,64}@.+[.].{2,}" data-fehler="${esc(ANFRAGE_TEXTE[lang].email)}" required autocomplete="email"></div>
+<div><label for="l-firma">${esc(t.felder.firma)} <span>${esc(t.felder.optional)}</span></label><input type="text" id="l-firma" name="firma" maxlength="120" autocomplete="organization"></div>
+<div><label for="l-art">${esc(t.felder.art)} <span>${esc(t.felder.optional)}</span></label><select id="l-art" name="art"><option value="">${esc(t.felder.waehlen)}</option>${t.artWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
+${t.budgetWerte ? `<div><label for="l-budget">${esc(t.felder.budget)} <span>${esc(t.felder.optional)}</span></label><select id="l-budget" name="budget"><option value="">${esc(t.felder.waehlen)}</option>${t.budgetWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
+` : ""}</div>
+<label for="l-text">${esc(t.felder.text)}</label><textarea id="l-text" name="text" maxlength="2500" minlength="20" data-fehler="${esc(ANFRAGE_TEXTE[lang].text)}" required aria-describedby="l-text-hinweis" placeholder="${esc(t.platzhalter)}"></textarea>
+<p class="feldhinweis" id="l-text-hinweis">${esc(t.textHinweis)}</p>
+<div class="falle" aria-hidden="true"><label for="l-website">Website</label><input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit" id="loesung-senden">${esc(t.senden)}</button>
+<p class="status" id="loesung-status" role="status" aria-live="polite"></p>
+<p class="meta hinweis">${esc(ANFRAGE_TEXTE[lang].datenschutz)} <a href="${up}${lang === "en" ? "?lang=en" : ""}#privacy">${esc(ANFRAGE_TEXTE[lang].hinweis)}</a></p>
+</form>`;
 
 export const loesungText = lang => TEXT[lang];
 export function loesungSeite(lang) {
@@ -179,6 +198,7 @@ ${t.moeglich.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${e
 </ul>
 <h2 id="second-brain">${esc(t.secondBrainTitel)}</h2>
 <p>${esc(t.secondBrain)}</p>
+<p>${esc(t.verein[0])} <a href="${up}${lang === "en" ? "vereine/en/" : "vereine/"}">${esc(t.verein[1])}</a></p>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
@@ -191,26 +211,12 @@ ${t.grenzen.map(g => `<li>${esc(g)}</li>`).join("\n")}
 </ul>
 <h2 id="anfrage">${esc(t.anfrageTitel)}</h2>
 <p class="frei">${esc(t.anfrage)}</p>
-<form class="lo-form" id="loesung-anfrage" method="post" hidden novalidate>
-<div class="reihe">
-<div><label for="l-name">${esc(t.felder.name)}</label><input type="text" id="l-name" name="name" maxlength="80" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].name)}" required autocomplete="name"></div>
-<div><label for="l-email">${esc(t.felder.email)}</label><input type="email" id="l-email" name="email" maxlength="120" pattern=".{1,64}@.+[.].{2,}" data-fehler="${esc(ANFRAGE_TEXTE[lang].email)}" required autocomplete="email"></div>
-<div><label for="l-firma">${esc(t.felder.firma)} <span>${esc(t.felder.optional)}</span></label><input type="text" id="l-firma" name="firma" maxlength="120" autocomplete="organization"></div>
-<div><label for="l-art">${esc(t.felder.art)} <span>${esc(t.felder.optional)}</span></label><select id="l-art" name="art"><option value="">${esc(t.felder.waehlen)}</option>${t.artWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
-<div><label for="l-budget">${esc(t.felder.budget)} <span>${esc(t.felder.optional)}</span></label><select id="l-budget" name="budget"><option value="">${esc(t.felder.waehlen)}</option>${t.budgetWerte.map(w => `<option>${esc(w)}</option>`).join("")}</select></div>
-</div>
-<label for="l-text">${esc(t.felder.text)}</label><textarea id="l-text" name="text" maxlength="2500" minlength="20" data-fehler="${esc(ANFRAGE_TEXTE[lang].text)}" required aria-describedby="l-text-hinweis" placeholder="${esc(t.platzhalter)}"></textarea>
-<p class="feldhinweis" id="l-text-hinweis">${esc(t.textHinweis)}</p>
-<div class="falle" aria-hidden="true"><label for="l-website">Website</label><input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
-<button type="submit" id="loesung-senden">${esc(t.senden)}</button>
-<p class="status" id="loesung-status" role="status" aria-live="polite"></p>
-<p class="meta hinweis">${esc(ANFRAGE_TEXTE[lang].datenschutz)} <a href="${up}${lang === "en" ? "?lang=en" : ""}#privacy">${esc(ANFRAGE_TEXTE[lang].hinweis)}</a></p>
-</form>
+${anfrageFormular(lang, t, up)}
 <p class="lo-weitere">${esc(t.lieber)} <a href="${home}#kontakt">${esc(t.termin)}</a> · <a href="mailto:robin@robin.vision">robin@robin.vision</a></p>
 <p class="meta"><a href="${up}${LOESUNG.find(s => s.lang === andere).adresse}" lang="${andere}" hreflang="${andere}">${esc(t.andere)}</a></p>
 ${newsletterKasten(lang, up, "impuls")}
 </article>
-${SKRIPT(lang, t)}`;
+${anfrageSkript(lang, t)}`;
   return rahmen({ goch: "loesung", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
-    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: CSS + "\n" + ANFRAGE_CSS, main, aktiv: "loesung" });
+    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: LO_CSS + "\n" + ANFRAGE_CSS, main, aktiv: "loesung" });
 }

@@ -29,7 +29,7 @@ export async function handleContact(request, env, ctx, cors) {
   const name = clean(body.name, 80), email = clean(body.email, 120).toLowerCase(), phone = clean(body.phone, 40);
   const message = String(body.message == null ? "" : body.message).replace(/\r\n?/g, "\n").trim().slice(0, 3000);
   // Art der Anfrage für den Betreff, nur aus einer festen Liste (21.11.2026: Formular der Seite „Individuelle Lösung“)
-  const art = body.art === "loesung" ? "Individuelle Lösung" : "";
+  const art = body.art === "loesung" ? "Individuelle Lösung" : body.art === "verein" ? "Vereinsgedächtnis" : "";
 
   // Falle für Bots: das unsichtbare Feld muss leer bleiben; Menschen brauchen ein paar Sekunden.
   if (clean(body.website, 10)) return json({ ok: true }); // still schlucken
