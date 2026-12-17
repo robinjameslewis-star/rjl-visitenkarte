@@ -191,6 +191,13 @@ article li { margin-bottom: 6px; }
 .lo-form .hinweis { margin: 8px 0 0; }
 .lo-weitere { font-size: 15px; color: var(--ink-soft); }
 @media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }
+.lo-gedaechtnis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); grid-auto-rows: 1fr; margin-top: 16px; }
+.lo-gedaechtnis li { display: grid; padding: 0; border: 0; }
+.lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
+.lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
 .lo-form[hidden], .wz-form[hidden] { display: none; }
 .feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
 :is(.lo-form, .wz-form) [aria-invalid="true"] { border: 2px solid var(--copper); }</style>
@@ -210,13 +217,29 @@ article li { margin-bottom: 6px; }
 <nav aria-label="Seiten"><a href="../werkzeuge/">Werkzeuge</a><a href="../individuelle-loesung/" aria-current="page">Individuelle Lösung</a><a href="../workshops/">Workshops</a><a href="../ueber-mich/">Über mich</a><a href="../#nachricht">Nachricht</a><a href="https://robin.vision/individuelle-loesung/en/" lang="en" hreflang="en">English</a></nav>
 </details>
 </header>
-<div class="goch-kopf" id="goch-kopf" data-gruss="Hier geht es darum, wie Ihr Unternehmen KI-nativ wird. Fragen Sie mich, wie das abläuft." data-fragen="Was ist eine individuelle Lösung?|Wie läuft das ab?|Was heißt KI-nativ?"></div>
+<div class="goch-kopf" id="goch-kopf" data-gruss="Sie möchten mit KI arbeiten? Ich helfe Ihnen bei der Auswahl." data-fragen="Wie fangen wir mit KI an?|Was ist eine individuelle Lösung?|Was heißt KI-nativ?"></div>
 <main id="hauptinhalt" tabindex="-1">
 <article class="loesung">
 <h1>Individuelle Lösung</h1>
 <p class="untertitel">Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?</p>
 <p>Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">Angebot anfragen</a></li><li><a href="../#kontakt">Termin buchen</a></li></ul>
+<h2 id="gedaechtnis">Sie möchten mit KI arbeiten?</h2>
+<p>Dann braucht die KI Ihr Wissen: Abläufe, Regeln und Entscheidungen an einem Ort, in Ihren eigenen Dateien. Ich richte das Gedächtnis und die passenden KI-Assistenten ein und schule Ihr Team.</p>
+<ul class="lo-wahl lo-gedaechtnis">
+<li><a href="../unternehmen/">
+<span class="lo-bereich">Im Unternehmen</span>
+<strong>Unternehmensgedächtnis</strong>
+<span>Für Unternehmen und Kanzleien. Wissen bleibt, auch wenn jemand geht.</span>
+<span class="lo-ansehen">Ansehen</span>
+</a></li>
+<li><a href="../vereine/">
+<span class="lo-bereich">Im Verein</span>
+<strong>Vereinsgedächtnis</strong>
+<span>Für Vereine und gemeinnützige Organisationen. Entlastung für Vorstand und Ehrenamt.</span>
+<span class="lo-ansehen">Ansehen</span>
+</a></li>
+</ul>
 <h2 id="was">Was KI-nativ heißt</h2>
 <p>In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.</p>
 <h2 id="moeglich">Was ich für Sie tun kann</h2>
@@ -225,9 +248,6 @@ article li { margin-bottom: 6px; }
 <li><strong>Bestehendes Unternehmen umbauen</strong><span>Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt.</span></li>
 <li><strong>Einzelnen Bereich auf- oder umbauen</strong><span>Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher.</span></li>
 </ul>
-<h2 id="second-brain">Ihr Second Brain</h2>
-<p>Ein Second Brain ist das gemeinsame Gedächtnis Ihres Unternehmens. Abläufe, Regeln und Entscheidungen stehen als einfache, miteinander verknüpfte Notizen in Ihren eigenen Dateien, ähnlich wie in einem Firmen-Wiki. KI-Assistenten lesen dort nach, beantworten die Fragen Ihres Teams und halten Neues fest. So geht kein Wissen verloren, wenn jemand das Unternehmen verlässt, und neue Kolleginnen und Kollegen finden sich schneller zurecht. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.</p>
-<p>Sie arbeiten in einem Verein oder einer gemeinnützigen Organisation? <a href="../vereine/">Zum Vereinsgedächtnis</a></p>
 <h2 id="ablauf">So läuft es ab</h2>
 <ol class="schritte">
 <li><strong>Sie melden sich</strong><span>Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin.</span></li>

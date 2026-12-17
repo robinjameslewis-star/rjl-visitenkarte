@@ -62,10 +62,34 @@ check(abschnitt.includes('data-href-en="individuelle-loesung/en/" data-i18n="loe
   && abschnitt.includes('<a class="cta-primary" href="individuelle-loesung/#anfrage" data-href-de="individuelle-loesung/#anfrage" data-href-en="individuelle-loesung/en/#anfrage" data-i18n="loesungKnopf">Angebot anfragen</a><a class="cta-secondary" href="#kontakt" data-i18n="loesungTermin">Termin buchen</a>')
   && LOESUNG.every(s => lesen(s.pfad).includes('id="anfrage"')) && /KI-nativ auf- oder umbauen\? Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin\./.test(abschnitt) && sprache.includes("as AI-native? Contact me now for a non-binding quote or book an appointment."), "Abschnitt: Überschrift, Angebot vorab, Knöpfe „Angebot anfragen“ (#anfrage) und „Termin buchen“, DE und EN");
 for (const lang of ["de", "en"]) { // Robin, 10.12.2026: „noch mehr Infos und die Darstellung der Unterseite einbauen“ – dieselben Texte wie auf der Unterseite
-  const t = loesungText(lang), texte = [t.wasTitel, t.was, t.moeglichTitel, ...t.moeglich.flat(), t.secondBrainTitel, t.secondBrain, t.ablaufTitel, ...t.ablauf.flat(), t.vertraulichTitel, t.vertraulich].map(x => x.replace(/'/g, "’"));
+  const t = loesungText(lang), texte = [t.wasTitel, t.was, t.moeglichTitel, ...t.moeglich.flat(), t.ablaufTitel, ...t.ablauf.flat(), t.vertraulichTitel, t.vertraulich].map(x => x.replace(/'/g, "’"));
   check(texte.every(x => sprache.includes(`'${x}'`) && (lang === "en" || abschnitt.replace(/&amp;/g, "&").includes(`>${x}<`))), `Abschnitt: Texte wie auf der Unterseite (${lang})`, texte.filter(x => !sprache.includes(`'${x}'`)));
+  const de = lang === "de", seite = lesen(LOESUNG.find(s => s.lang === lang).pfad);
+  const block = de ? sprache.slice(0, sprache.indexOf("en: {")) : sprache.slice(sprache.indexOf("en: {"));
+  const felder = ["gedaechtnisTitel", "gedaechtnis", "unternehmenZeile", "unternehmenTitel", "unternehmen", "vereineZeile", "vereineTitel", "vereine", "ansehen"];
+  check(felder.every(f => {
+    const key = "loesung" + f[0].toUpperCase() + f.slice(1);
+    return block.includes(`${key}: '${t[f]}'`) && abschnitt.includes(`data-i18n="${key}">${loesungText("de")[f]}<`);
+  }), `Startseite (${lang}): Frage, Einstieg und beide Karten wie auf der Unterseite`);
+  check(t.gedaechtnisTitel === (de ? "Sie möchten mit KI arbeiten?" : "Would you like to work with AI?")
+    && (de ? /Gedächtnis.*KI-Assistenten.*schule Ihr Team/ : /shared memory.*AI assistants.*train your team/).test(t.gedaechtnis)
+    && seite.includes(`<h2 id="gedaechtnis">${t.gedaechtnisTitel}</h2>\n<p>${t.gedaechtnis}</p>`), `Individuelle Lösung (${lang}): mit KI arbeiten, Assistenten und Schulung`);
+  const karten = seite.match(/<ul class="lo-wege">[\s\S]*?<\/ul>\s*<h2 id="gedaechtnis">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h2 id="was">/)?.[1] || "";
+  for (const id of ["unternehmen", "vereine"]) {
+    const ziel = id + (de ? "/" : "/en/"), href = (de ? "../" : "../../") + ziel;
+    const karte = [...karten.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a><\/li>/g)].find(m => m[1] === href)?.[2] || "";
+    check([t[id + "Zeile"], t[id + "Titel"], t[id], de ? "Ansehen" : "Learn more"].every(x => karte.includes(`>${x}<`))
+      && seite.split(`href="${href}"`).length === 2, `Individuelle Lösung (${lang}): eine ganze Karte für ${id} nach den Knöpfen und vor KI-nativ`);
+  }
 }
-check((abschnitt.match(/<li>/g) || []).length === 6 && abschnitt.includes('<ul class="lo-wahl">') && abschnitt.includes('<ol class="lo-schritte">'), "Abschnitt: drei Möglichkeiten und drei Schritte");
+const kartenStart = abschnitt.match(/data-i18n="loesungLead">[^<]*<\/p>\s*<h3 data-i18n="loesungGedaechtnisTitel">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h3 data-i18n="loesungWasTitel">/)?.[1] || "";
+for (const id of ["unternehmen", "vereine"]) {
+  const karte = [...kartenStart.matchAll(/<li><a href="([^"]+)"([^>]*)>([\s\S]*?)<\/a><\/li>/g)].find(m => m[1] === id + "/");
+  check(karte && karte[2].includes(`data-href-de="${id}/"`) && karte[2].includes(`data-href-en="${id}/en/"`)
+    && karte[3].includes(`>${loesungText("de")[id + "Titel"]}<`) && karte[3].includes('data-i18n="loesungAnsehen">Ansehen<'),
+    `Startseite: ganze Karte für ${id} nach dem Vorspann und vor KI-nativ, Ziele DE und EN`);
+}
+check((abschnitt.match(/<li>/g) || []).length === 8 && abschnitt.includes('<ul class="lo-wahl">') && abschnitt.includes('<ol class="lo-schritte">'), "Abschnitt: zwei Angebote, drei Möglichkeiten und drei Schritte");
 const loesungEn = ["loesungTitle", "loesungLead", "loesungKnopf", "loesungTermin"].map(k => (sprache.match(new RegExp(`${k}: '([^']*)'`, "g")) || []).join(" ")).join(" ");
 check(!/€|EUR|Euro|\d/.test(abschnitt.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, "") + loesungEn.replace(/loesung\w+/g, "")), "Abschnitt: keine Preise, keine Fristen, DE und EN");
 

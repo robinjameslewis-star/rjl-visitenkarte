@@ -438,7 +438,7 @@
   const ORTE = unter
     ? { 'k-workshops': 'workshops', 'k-workshop-e-rechnung': 'ws_erechnung', ablauf: 'ablauf', anfrage: 'anfrage', fragen: 'fragen', vergleich: 'vergleich',
         kontakt: 'kontakt', neu: 'neu', 'newsletter-title': 'newsletter_seite' }
-    : { werkzeuge: 'werkzeuge', workshops: 'workshops', 'workshop-e-rechnung': 'ws_erechnung', blog: 'blog', newsletter: 'newsletter', 'ueber-mich': 'ueber_mich',
+    : { werkzeuge: 'werkzeuge', workshops: 'workshops', 'workshop-e-rechnung': 'ws_erechnung', 'individuelle-loesung': 'il_ki', blog: 'blog', newsletter: 'newsletter', 'ueber-mich': 'ueber_mich',
         termin: 'termin', nachricht: 'nachricht', anbieter: 'anbieter' };
   // Eigene Sätze je Unterseite (12.11.2026): Die Kennungen der Überschriften sind allgemein (inhalt, werkzeuge, partner …),
   // deshalb gelten sie nur auf der Seite, zu deren Text der Satz gehört. Deutsch und Englisch tragen dieselben Kennungen.
@@ -446,9 +446,9 @@
     [/\/workshops\/(en\/)?ki-kompetenz\/$/, { zusammenarbeit: 'ki_zusammenarbeit', 'plan-b': 'ki_plan_b', teile: 'ki_teile', unterweisung: 'ki_unterweisung', 'fuer-wen': 'ki_fuer_wen',
       inhalt: 'ki_inhalt', werkzeuge: 'ki_werkzeuge', leitung: 'ki_leitung', formate: 'ki_formate', nachweis: 'ki_nachweis' }],
     // Individuelle Lösung (21.11.2026): eigene Sätze statt der allgemeinen (sonst hieße „anfrage“ dort „den Workshop anfragen“)
-    [/\/individuelle-loesung\/(en\/)?$/, { was: 'il_was', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
-    // Vereinsgedächtnis (17.12.2026): „anfrage“ meint auch hier ein Angebot, keinen Workshop
-    [/\/vereine\/(en\/)?$/, { grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
+    [/\/individuelle-loesung\/(en\/)?$/, { gedaechtnis: 'il_ki', was: 'il_was', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
+    // Bei beiden Gedächtnis-Seiten bezieht sich „anfrage“ auf das Angebot.
+    [/\/(?:unternehmen|vereine)\/(en\/)?$/, { 'mit-ki-arbeiten': 'il_ki', kennen: 'il_kennen', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],
     [/\/werkzeuge\/(en\/)?$/, { ueberblick: 'wz_ueberblick', 'partner-anzeigen': 'wz_partner_anzeigen', 'workshops-hinweis': 'wz_workshops', partner: 'wz_partner' }],
   ];
   const pfad = location.pathname.replace(/index\.html$/, '');
@@ -456,7 +456,7 @@
   const blogseite = /\/blog\//.test(pfad);
   const EIGEN = unter ? (SEITEN.find(([muster]) => muster.test(pfad)) || [0, {}])[1] : {};
   const TITEL = { 'was es kann': 'kann', 'was er kann': 'kann', 'what it does': 'kann', 'so geht es': 'so_geht_es', 'how it works': 'so_geht_es' };
-  const BEDIENBAR = 'button, input, textarea, select, video, summary, a[class*="cta"], .wzs-karte a, .ws-karte a';
+  const BEDIENBAR = 'button, input, textarea, select, video, summary, a[class*="cta"], .wzs-karte a, .ws-karte a, .lo-gedaechtnis a';
   const knopf = mini.querySelector('.goch-mini-knopf'), wort = document.createElement('span');
   wort.className = 'goch-mini-wort'; wort.hidden = true; wort.innerHTML = '<small></small><span></span>';
   mini.append(wort);

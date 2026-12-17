@@ -10,7 +10,9 @@ export const SEITEN = [
   // Individuelle Lösung (individuelle_loesung.js, seit 21.11.2026; Menüpunkt zwischen Werkzeuge und Workshops)
   { id: "individuelle-loesung", lang: "de", adresse: "individuelle-loesung/", stand: "2026-12-17" },
   { id: "individuelle-loesung", lang: "en", adresse: "individuelle-loesung/en/", stand: "2026-12-17" },
-  // Vereinsgedächtnis (vereine.js, 17.12.2026; kein Menüpunkt, Verweis auf „Individuelle Lösung“)
+  // Beide Angebote unter „Individuelle Lösung“ (unternehmen.js, vereine.js)
+  { id: "unternehmen", lang: "de", adresse: "unternehmen/", stand: "2026-12-17" },
+  { id: "unternehmen", lang: "en", adresse: "unternehmen/en/", stand: "2026-12-17" },
   { id: "vereine", lang: "de", adresse: "vereine/", stand: "2026-12-17" },
   { id: "vereine", lang: "en", adresse: "vereine/en/", stand: "2026-12-17" },
   // Übersicht „Workshops“ (seit 10.11.2026: zwei gleichrangige Workshops, Menüpunkt führt hierher; workshops_uebersicht.js)

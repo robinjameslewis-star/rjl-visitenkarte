@@ -21,12 +21,13 @@ export const navigationKopf = up => `<link rel="stylesheet" href="${up}assets/na
 <script src="${up}assets/navigation.js" defer></script>`;
 export const MARKE = `robin<span class="punkt">.</span>vision`;
 
-// lang; up: Weg zur Wurzel („../“); aktiv: "tools" | "loesung" | "posts" | "workshops" | "about" | null; andere: Adresse der anderen Sprachfassung dieser
-// Seite (sonst die Startseite in der anderen Sprache)
+// up führt zur Wurzel. aktiv markiert die Seite mit ihrem Menüschlüssel oder bei Unterseiten nur den Bereich mit { bereich: "loesung" }.
+// andere verweist auf die andere Sprachfassung dieser Seite, sonst auf die Startseite in der anderen Sprache.
 export function kopf(lang, up, { aktiv = null, andere = "", andereText = "" } = {}) {
   const l = lang === "en" ? "en" : "de", t = T[l], z = ZIELE[l], andereLang = l === "en" ? "de" : "en";
   const home = up + z.home;
-  const link = k => `<a href="${up}${z[k]}"${aktiv === k ? ' aria-current="page"' : ""}>${t[k]}</a>`;
+  const markierung = k => aktiv === k ? ' aria-current="page"' : aktiv?.bereich === k ? ' aria-current="true"' : "";
+  const link = k => `<a href="${up}${z[k]}"${markierung(k)}>${t[k]}</a>`;
   const seiten = MENUE.map(link).join("");
   return `<a class="hauptinhalt-link" href="#hauptinhalt">${l === "en" ? "Skip to content" : "Zum Inhalt springen"}</a>
 <header class="kopf">
@@ -52,8 +53,9 @@ export const GOCH_SEITEN = {
     ki: ["Hier geht es um den Workshop KI-Kompetenz. Fragen Sie mich, was Sie wissen möchten.", ["Für wen ist der Workshop?", "Wie läuft der Workshop ab?", "Was bekommen wir am Ende?"]],
     erechnung: ["Hier geht es um den Workshop E-Rechnung. Fragen Sie mich, was Sie wissen möchten.", ["Was lerne ich im Workshop?", "Wie lange dauert er?", "Wie buche ich den Workshop?"]],
     werkzeuge: ["Hier finden Sie die Werkzeuge. Fragen Sie mich, welches zu Ihnen passt.", ["Welches Werkzeug passt zu mir?", "Was ist SmartFormular?", "Wie probiere ich ein Werkzeug aus?"]],
-    loesung: ["Hier geht es darum, wie Ihr Unternehmen KI-nativ wird. Fragen Sie mich, wie das abläuft.", ["Was ist eine individuelle Lösung?", "Wie läuft das ab?", "Was heißt KI-nativ?"]],
-    verein: ["Hier geht es um das Vereinsgedächtnis für gemeinnützige Organisationen. Fragen Sie mich, wie es funktioniert.", ["Was ist ein Vereinsgedächtnis?", "Welche Stufen gibt es?", "Wem gehören die Daten?"]],
+    loesung: ["Sie möchten mit KI arbeiten? Ich helfe Ihnen bei der Auswahl.", ["Wie fangen wir mit KI an?", "Was ist eine individuelle Lösung?", "Was heißt KI-nativ?"]],
+    unternehmen: ["Wie kann Ihr Team mit KI arbeiten? Fragen Sie mich.", ["Wie fangen wir mit KI an?", "Was ist ein Unternehmensgedächtnis?", "Welche Daten sieht die KI?"]],
+    verein: ["Wie kann Ihr Verein mit KI arbeiten? Fragen Sie mich.", ["Wie fangen wir mit KI an?", "Was ist ein Vereinsgedächtnis?", "Welche Daten sieht die KI?"]],
     robin: ["Robin James Lewis entwickelt Werkzeuge für Rechnungswesen und Verwaltung. Fragen Sie mich gern nach dem Studio.", ["Was macht das Studio?", "Welche Werkzeuge bietet robin.vision an?", "Wie frage ich eine individuelle Lösung an?"]],
     impulse: ["Sie können die Impulse per E-Mail lesen. Ich helfe Ihnen beim Newsletter oder bei Fragen zu unseren Werkzeugen.", ["Wie bekomme ich den Newsletter?", "Was kann ich mit SmartFormular machen?", "Welche Workshops gibt es?"]],
     impuls: ["Sie möchten weitere Impulse erhalten? Ich zeige Ihnen den Newsletter und die Werkzeuge des Studios.", ["Wie bekomme ich den Newsletter?", "Welche Werkzeuge bietet robin.vision an?", "Wie frage ich einen Workshop an?"]],
@@ -63,8 +65,9 @@ export const GOCH_SEITEN = {
     ki: ["This page is about the AI literacy workshop. Ask me anything you'd like to know.", ["Who is the workshop for?", "How does the workshop work?", "What do we get at the end?"]],
     erechnung: ["This page is about the e-invoicing workshop. Ask me anything you'd like to know.", ["What will I learn?", "How long does it take?", "How do I book the workshop?"]],
     werkzeuge: ["Here you'll find the tools. Ask me which one suits you.", ["Which tool suits me?", "What is SmartFormular?", "How do I try a tool?"]],
-    loesung: ["This page is about making your business AI-native. Ask me how it works.", ["What is a custom solution?", "How does it work?", "What does AI-native mean?"]],
-    verein: ["This page is about a shared memory for non-profit organisations. Ask me how it works.", ["What is a shared memory?", "Which stages are there?", "Who owns the data?"]],
+    loesung: ["Would you like to work with AI? I can help you find the right service.", ["How do we get started with AI?", "What is a custom solution?", "What does AI-native mean?"]],
+    unternehmen: ["Ask me how your team can work with AI.", ["How do we get started with AI?", "What is a shared memory?", "What data can the AI see?"]],
+    verein: ["Ask me how your non-profit can work with AI.", ["How do we get started with AI?", "What is a shared memory?", "What data can the AI see?"]],
     robin: ["Robin James Lewis develops tools for accounting and administration. You can ask me about the studio.", ["What does the studio do?", "Which tools does robin.vision offer?", "How do I request a custom solution?"]],
     impulse: ["You can read the articles by email. I can help you with the newsletter or questions about our tools.", ["How do I get the newsletter?", "What can I do with SmartFormular?", "Which workshops are available?"]],
     impuls: ["Want to receive more articles? I can show you the newsletter and the studio’s tools.", ["How do I get the newsletter?", "Which tools does robin.vision offer?", "How do I request a workshop?"]],

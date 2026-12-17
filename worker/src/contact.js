@@ -6,12 +6,18 @@
 const perIp = new Map(); // je Instanz: ip -> [timestamps]
 const EMAIL = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 
+const BETREFF = new Map([
+  ["loesung", "Individuelle Lösung"],
+  ["unternehmen", "Unternehmensgedächtnis"],
+  ["verein", "Vereinsgedächtnis"],
+]);
+
 const TEXT = {
   de: {
     invalid: "Bitte Name, eine gültige E-Mail-Adresse und eine Nachricht angeben.",
-    tooFast: "Das ging zu schnell – bitte noch einmal senden.",
-    tooMany: "Für heute reicht es von dieser Adresse – schreib mir gern direkt per E-Mail.",
-    failed: "Das Senden hat nicht geklappt. Bitte schreib mir direkt per E-Mail.",
+    tooFast: "Das ging zu schnell. Bitte versuchen Sie es noch einmal.",
+    tooMany: "Sie haben das Tageslimit für Anfragen erreicht. Schreiben Sie mir bitte direkt per E-Mail.",
+    failed: "Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt per E-Mail.",
   },
   en: {
     invalid: "Please give your name, a valid email address and a message.",
@@ -29,7 +35,7 @@ export async function handleContact(request, env, ctx, cors) {
   const name = clean(body.name, 80), email = clean(body.email, 120).toLowerCase(), phone = clean(body.phone, 40);
   const message = String(body.message == null ? "" : body.message).replace(/\r\n?/g, "\n").trim().slice(0, 3000);
   // Art der Anfrage für den Betreff, nur aus einer festen Liste (21.11.2026: Formular der Seite „Individuelle Lösung“)
-  const art = body.art === "loesung" ? "Individuelle Lösung" : body.art === "verein" ? "Vereinsgedächtnis" : "";
+  const art = BETREFF.get(body.art) || "";
 
   // Falle für Bots: das unsichtbare Feld muss leer bleiben; Menschen brauchen ein paar Sekunden.
   if (clean(body.website, 10)) return json({ ok: true }); // still schlucken

@@ -44,6 +44,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/individuelle-loesung/en/"/>
   </url>
   <url>
+    <loc>https://robin.vision/unternehmen/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/unternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/unternehmen/en/"/>
+  </url>
+  <url>
+    <loc>https://robin.vision/unternehmen/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/unternehmen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robin.vision/unternehmen/en/"/>
+  </url>
+  <url>
     <loc>https://robin.vision/vereine/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://robin.vision/vereine/"/>
