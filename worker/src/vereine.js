@@ -1,6 +1,6 @@
 // Seite „Vereinsgedächtnis“ (vereine/, englisch vereine/en/; Robin, 17.12.2026): Angebot für Vereine und gemeinnützige Organisationen in
-// drei Stufen. Ohne Preise (Robin: „erstmal noch ohne preis wie bei individueller lösung“), kein Name des Pilotvereins ohne dessen Ja,
-// keine Zusagen zu Einsparungen, Vereinstarifen oder Förderung. Formular und Stile aus individuelle_loesung.js, ohne Budgetfrage;
+// drei Stufen. Ohne Preise oder Referenzen. Keine Zusagen zu Einsparungen, Vereinstarifen oder Förderung.
+// Formular und Stile aus individuelle_loesung.js, ohne Budgetfrage.
 // art: "verein" setzt im Worker den Betreff. Kein Menüpunkt; tools/vereine-bauen.mjs schreibt beide Seiten.
 import { ANFRAGE_CSS } from "./anfrage_felder.js";
 import { LO_CSS, anfrageFormular, anfrageSkript } from "./individuelle_loesung.js";
@@ -18,7 +18,7 @@ const TEXT = {
     seitentitel: "Vereinsgedächtnis: KI für Vereine – robin.vision",
     beschr: "Ein digitales Gedächtnis und KI-Assistenten für Vereine und gemeinnützige Organisationen. Unverbindliches Angebot anfragen oder Termin buchen.",
     untertitel: "Wissen, das bleibt. Für Vereine und gemeinnützige Organisationen.",
-    aufruf: "Ich gebe Ihrer Organisation ein digitales Gedächtnis und Unterstützung im Arbeitsalltag, damit mehr Zeit für das bleibt, wofür Sie gegründet wurden.",
+    aufruf: "Ich gebe Ihrer Organisation ein digitales Gedächtnis und Unterstützung im Arbeitsalltag, damit mehr Zeit für das bleibt, wofür sie gegründet wurde.",
     direkt: "Angebot anfragen",
     termin: "Termin buchen",
     kennenTitel: "Kennen Sie das?",
@@ -31,14 +31,12 @@ const TEXT = {
     helfenTitel: "Wobei Ihnen die Assistenten helfen",
     helfen: [["Anträge", "Förderprogramme suchen, Angaben aus Ihren Unterlagen zusammentragen, Entwürfe schreiben."], ["Vorstand", "Sitzungen vorbereiten, Protokolle entwerfen, Aufgaben und Fristen im Blick behalten."], ["Öffentlichkeit", "Einladungen, Anschreiben und Beiträge für Ihre Kanäle vorbereiten."], ["Neue im Amt", "Nachfragen, wie etwas bisher gemacht wurde, und nachlesen, warum."]],
     mensch: "Die KI bereitet vor. Beschlüsse, Erklärungen und das Absenden bleiben immer bei den verantwortlichen Menschen.",
-    praxisTitel: "Aus der Praxis",
-    praxis: "Zurzeit richte ich diese Umgebung bei einem gemeinnützigen Kulturverein ein. Domain und E-Mail-Weiterleitung laufen. Die Anträge auf zwei Vereinstarife habe ich mit KI vorbereitet, geprüft und abgesendet wurden sie von Hand. Die Entscheidungen der Anbieter stehen noch aus. Gedächtnis und Assistenten folgen als Nächstes.",
     ablaufTitel: "So läuft es ab",
     ablauf: [["Wir lernen uns kennen", "Sie erzählen mir, was bei Ihnen gerade am meisten Arbeit macht. Das Gespräch kostet nichts."], ["Sie erhalten ein Angebot", "Darin stehen Umfang, Zeitplan und ein fester Preis. So kann der Vorstand in Ruhe entscheiden."], ["Ich richte ein", "Sie benennen eine Ansprechperson und eine Vertretung und geben die wichtigen Schritte frei."], ["Sie übernehmen", "Wir prüfen alles gemeinsam. Mit dem Handbuch arbeitet Ihr Team auch ohne mich weiter."]],
     datenTitel: "Ihre Daten, Ihre Konten",
     daten: ["Domain, Konten und Dateien laufen auf Ihre Organisation, nicht auf mich oder ein einzelnes Vorstandsmitglied. Wechseln Sie den KI-Anbieter, nehmen Sie Ihr Wissen mit.", "Mitglieder-, Spenden- und Bankdaten kommen nicht in das allgemeine Gedächtnis. Mit vertraulichen Daten arbeite ich erst, wenn Datenschutz und Verschwiegenheit vertraglich geregelt sind. Einige Anbieter verarbeiten Daten in den USA. Was das für Sie heißt, besprechen wir vor der Auswahl."],
     foerderungTitel: "Vereinstarife und Förderung",
-    foerderung: "Einige Softwareanbieter, etwa Google und Claude, haben kostenlose oder vergünstigte Tarife für gemeinnützige Organisationen. Ob Sie einen bekommen, entscheidet der Anbieter. Einige Stiftungen fördern Digitalisierung im Ehrenamt. Meist gilt: erst der Bescheid, dann der Auftrag. Sprechen Sie mich deshalb früh darauf an.",
+    foerderung: "Für gemeinnützige Organisationen gibt es kostenlose oder vergünstigte Tarife, etwa für Google-Dienste und Claude. Ob Sie einen bekommen, entscheidet der Anbieter. Einige Stiftungen fördern Digitalisierung im Ehrenamt. Meist gilt: erst der Bescheid, dann der Auftrag. Sprechen Sie mich deshalb früh darauf an.",
     grenzenTitel: "Was ich nicht mache",
     grenzen: ["keine Steuer- oder Rechtsberatung und keine Zusagen, dass ein Antrag bewilligt wird"],
     anfrageTitel: "Unverbindliches Angebot anfragen",
@@ -60,27 +58,25 @@ const TEXT = {
     seitentitel: "Shared memory for non-profits – robin.vision",
     beschr: "A digital memory and AI assistants for associations and non-profit organisations. Request a non-binding quote or book an appointment.",
     untertitel: "Knowledge that stays. For associations and non-profit organisations.",
-    aufruf: "I give your organisation a digital memory and support in everyday work, so that more time is left for what you were founded to do.",
+    aufruf: "I give your organisation a digital memory and help with day-to-day work. That leaves more time for what it was founded to do.",
     direkt: "Request a quote",
     termin: "Book an appointment",
     kennenTitel: "Does this sound familiar?",
     kennen: ["The statutes are in someone’s inbox, the minutes on a laptop, the grant letter in a folder at home.", "A board member steps down, and everything that was never written down goes with them.", "The next grant application asks for the same details again, and once more someone spends the evening gathering them."],
     gedaechtnisTitel: "A memory for your organisation",
-    gedaechtnis: "Statutes, resolutions, grant documents, contracts and workflows get one shared, orderly place in your own cloud. An AI assistant looks things up there and answers questions with a reference to the document. It sees only what you release. You reach everything in the browser, from any device.",
+    gedaechtnis: "Statutes, resolutions, grant documents, contracts and workflows get one shared, orderly place in your own cloud. An AI assistant looks things up there and answers questions with a reference to the document. It can only see the documents you choose to share with it. You can access everything in a browser on any device.",
     stufenTitel: "Three stages that build on each other",
-    stufen: [["Foundation", "Your own domain, email addresses for the board and treasurer, clear access rights and deputies. I also look for suitable non-profit plans and prepare the applications. You check and submit them."], ["Memory", "Your documents get a clear structure and an AI assistant that looks things up in them. You receive rules for using AI, drafts for your data protection documents and a handbook."], ["Everyday work", "We choose three workflows that cost you the most time, such as grant applications, board meetings or events. I set up assistants for them and train your team on examples of your own."]],
-    danach: "Each stage is complete in itself. If you like, I stay on afterwards with a monthly consultation hour.",
+    stufen: [["Foundation", "Your own domain, email addresses for the board and treasurer, clear access rights and deputies. I also look for suitable non-profit plans and prepare the applications. You check and submit them."], ["Memory", "Your documents get a clear structure and an AI assistant that looks things up in them. You receive rules for using AI, drafts for your data protection documents and a handbook."], ["Everyday work", "We choose the three workflows that take up the most time, such as grant applications, board meetings or events. I set up assistants for them and train your team on examples of your own."]],
+    danach: "Each stage is complete in itself. If you wish, I can offer a monthly consultation afterwards.",
     helfenTitel: "What the assistants help you with",
     helfen: [["Applications", "Looking for grant programmes, gathering details from your documents, writing drafts."], ["Board", "Preparing meetings, drafting minutes, keeping an eye on tasks and deadlines."], ["Public relations", "Preparing invitations, letters and posts for your channels."], ["New in office", "Asking how something has been done so far, and reading up on why."]],
-    mensch: "The AI prepares. Resolutions, declarations and submitting anything always remain with the people responsible.",
-    praxisTitel: "In practice",
-    praxis: "I am currently setting up this environment for a non-profit cultural association. Its domain and email forwarding are running. I prepared the applications for two non-profit plans with AI; they were checked and submitted by hand. The providers have not decided yet. The memory and assistants come next.",
+    mensch: "The AI does the preparatory work. The people responsible always make the decisions, issue declarations and submit documents themselves.",
     ablaufTitel: "How it works",
     ablauf: [["We get to know each other", "You tell me what is causing you the most work at the moment. The conversation is free of charge."], ["You receive a quote", "It sets out the scope, the schedule and a fixed price, so the board can decide in its own time."], ["I set things up", "You name a contact person and a deputy, and approve the important steps."], ["You take over", "We check everything together. With the handbook, your team can carry on without me."]],
     datenTitel: "Your data, your accounts",
-    daten: ["Domain, accounts and files are held by your organisation, not by me or an individual board member. If you change AI provider, you take your knowledge with you.", "Member, donation and bank data do not go into the general memory. I only work with confidential data once data protection and confidentiality have been agreed by contract. Some providers process data in the USA. We discuss what that means for you before choosing one."],
+    daten: ["Your domain, accounts and files are held by your organisation, not by me or an individual board member. If you change AI provider, you take your knowledge with you.", "Member, donation and bank data do not go into the general memory. I only work with confidential data once data protection and confidentiality have been agreed by contract. Some providers process data in the USA. We discuss what that means for you before choosing one."],
     foerderungTitel: "Non-profit plans and funding",
-    foerderung: "Some software providers, such as Google and Claude, offer free or discounted plans for non-profit organisations. The provider decides whether you qualify. Some foundations fund digital projects in volunteering. The rule is usually: approval first, then the order. So please raise it with me early on.",
+    foerderung: "Non-profit organisations can apply for free or discounted plans for Google services and Claude, for example. The provider decides whether you qualify. Some foundations fund digital projects in the voluntary sector. You usually need to wait for the funding decision before commissioning the work. So please raise it with me early on.",
     grenzenTitel: "What I don't do",
     grenzen: ["no tax or legal advice, and no promises that an application will be approved"],
     anfrageTitel: "Request a non-binding quote",
@@ -130,8 +126,6 @@ ${paare(t.stufen)}
 ${paare(t.helfen)}
 </ul>
 <p>${esc(t.mensch)}</p>
-<h2 id="praxis">${esc(t.praxisTitel)}</h2>
-<p>${esc(t.praxis)}</p>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${paare(t.ablauf)}

@@ -668,6 +668,9 @@ nicht mehr rechnungswesen“ (Konzept vom 21.11.2026).
 - **Seite „Individuelle Lösung“** `individuelle-loesung/` und `…/en/` aus `worker/src/individuelle_loesung.js`, bauen mit
   `node tools/individuelle-loesung-bauen.mjs`. Ohne Preise und Fristen; Anfrage über Nachricht, Termin oder E-Mail (kein eigenes
   Formular). In `SEITEN` (Sitemap), `llms.txt`, Gochs Linkliste (`individuelle-loesung`) und `GOCH_SEITEN` (`loesung`).
+- **Seite „Vereinsgedächtnis“** `vereine/` und `vereine/en/` aus `worker/src/vereine.js`, bauen mit `node tools/vereine-bauen.mjs`.
+  Beide Fassungen der „Individuellen Lösung“ verlinken auf das Angebot in drei Stufen. Das Formular sendet ohne Budgetfeld mit
+  `art: 'verein'`. Tests in `tests/vereine_seite_test.mjs` und `tests/vereine_formular_webkit_test.mjs`.
 - **SmartFormular** trägt den Bereich „TaxTech“ (DE und EN, `EIGENE` in `partner.js`). Werkzeuge: Satz zur Offenheit unter der Einleitung
   (`offen` in `uebersicht.js`). Über mich: Absatz „Was robin.vision ist“. Goch: Abschnitt „Was robin.vision ist“ in `worker/profile.md`.
 - Prüfung: `node tests/individuelle_loesung_test.mjs`, dazu `kopf_test`, `auffindbarkeit_test`, `blog_test`, `werkzeuge_uebersicht_test`.
