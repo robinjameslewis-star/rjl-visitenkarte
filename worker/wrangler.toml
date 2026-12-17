@@ -29,7 +29,7 @@ MAX_MESSAGES_PER_IP_PER_DAY = "3"    # Nachrichten an Robin je Besucher und Tag
 MAX_CONTACT_PER_DAY = "30"  # Kontaktformular: Nachrichten je Tag insgesamt
 MAX_DRAHT_PER_DAY = "20"    # Goch: Nachrichten an Robin je Tag insgesamt (Review 25.09.2026)
 MAX_AUFBAU_PER_DAY = "20"   # Werkzeug „Kontoauszug-Konverter“: Aufbau-Meldungen je Tag insgesamt (src/aufbau.js)
-# Lizenzen SmartFormular ab 01.01.2027 (src/lizenz.js): Code per E-Mail, Test vier Wochen, Lizenz ein Jahr je Person.
+# Lizenzen SmartFormular ab 01.03.2027 (src/lizenz.js): Code per E-Mail, Test vier Wochen, Lizenz ein Jahr je Person.
 # Stripe (später, Robin): Secrets STRIPE_SECRET_KEY und STRIPE_WEBHOOK_SECRET; Preis-IDs als STRIPE_PREIS_ERECHNUNG / STRIPE_PREIS_FIBU.
 # Webhook-Ereignisse (21.11.2026): checkout.session.completed, checkout.session.async_payment_succeeded,
 # checkout.session.async_payment_failed, checkout.session.expired, charge.refunded, charge.dispute.created.

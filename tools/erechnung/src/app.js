@@ -86,9 +86,9 @@ const sagen = s => { status.textContent = s; };
 // ---------- Testzeitraum und Lizenz ----------
 // Robin, 08.11.2026: Auf der Seite bleibt der Reiter „Prüfen“ (lesen, prüfen, GiroCode, drucken, Prüfbericht) dauerhaft kostenlos,
 // ohne Anmeldung und ohne Anfrage an die Lizenzprüfung. Kostenpflichtig sind das Erstellen und die Datei zum Herunterladen, frühestens
-// ab 1. Januar 2027 und immer erst nach vier Wochen kostenlosem Test (Anmeldung per Code, tools/lizenz/lizenz-client.js, Worker
-// src/lizenz.js; der Test beginnt mit der ersten Anmeldung). Bis 31.12.2026 ist alles frei.
-// Seite oder Datei entscheidet der Build (bauen.mjs, __SEITE__), nicht die Adresse: Die Datei sperrt ab 2027 beide Reiter, bis das Tor
+// ab 1. März 2027 und immer erst nach vier Wochen kostenlosem Test (Anmeldung per Code, tools/lizenz/lizenz-client.js, Worker
+// src/lizenz.js; der Test beginnt mit der ersten Anmeldung). Bis 28.02.2027 ist alles frei.
+// Seite oder Datei entscheidet der Build (bauen.mjs, __SEITE__), nicht die Adresse: Die Datei sperrt ab 1. März 2027 beide Reiter, bis das Tor
 // offen ist; die Seite sperrt nur „Erstellen“ – das Tor steht dann im Reiter selbst, auch bei #erstellen in der Adresse.
 /* global __SEITE__ */
 const SEITE = typeof __SEITE__ === "boolean" ? __SEITE__ : false;

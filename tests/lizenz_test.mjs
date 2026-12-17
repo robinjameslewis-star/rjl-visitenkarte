@@ -1,4 +1,4 @@
-// Lizenzen ab 2027 (worker/src/lizenz.js und tools/lizenz/lizenz-client.js): Code per E-Mail, Anmeldung, Test vier Wochen,
+// Lizenzen ab 1. März 2027 (worker/src/lizenz.js und tools/lizenz/lizenz-client.js): Code per E-Mail, Anmeldung, Test vier Wochen,
 // Testende, Testkauf, Stripe-Checkout und -Webhook, Geräte je Person, signierter Status und seine Prüfung im Werkzeug.
 // Seit 21.11.2026 (Lücke 2 und 1): Ereignisprotokoll, fehlendes Konto → 500 und späterer Erfolg, Erstattung und Rückbuchung sperren,
 // Entsperren, neuer Kauf hebt die Sperre auf, Erklärungen, Rückkehr mit Sitzungs-ID, täglicher Abgleich, Schloss je Konto.
@@ -15,7 +15,7 @@ let fails = 0;
 const check = (ok, label, detail = "") => { console.log((ok ? "  ok   " : "  FEHLT ") + label + (detail ? ` (${detail})` : "")); if (!ok) fails++; };
 
 const TAG = 86400000;
-let uhr = LIZENZPFLICHT_AB + 2 * TAG; // 3. Januar 2027
+let uhr = LIZENZPFLICHT_AB + 2 * TAG; // 3. März 2027
 const echtesNow = Date.now;
 Date.now = () => uhr;
 
@@ -113,6 +113,17 @@ check(r.status.bis === LIZENZPFLICHT_AB + 30 * TAG, "Test läuft nicht neu an");
 r = await post("status", { werkzeug: "erechnung", sitzung: "f".repeat(64) });
 check(r.status === 401 && r.abgemeldet, "unbekannte Sitzung → neu anmelden");
 
+// Datei mit altem Datum (vor dem 17.12.2026 heruntergeladen) fragt schon ab 1. Januar 2027: der Test zählt trotzdem ab dem 1. März
+{
+  const vorher = uhr; uhr = Date.UTC(2027, 0, 5, 9);
+  await post("code", { werkzeug: "fibu", email: "altedatei@beispiel.de" });
+  const a = await post("anmelden", { werkzeug: "fibu", email: "altedatei@beispiel.de", code: codeAusMail() });
+  check(a.status.typ === "test" && a.status.bis === LIZENZPFLICHT_AB + 28 * TAG, "alte Datei, Anmeldung im Januar: Test bis 29.03.2027", new Date(a.status.bis).toISOString());
+  uhr = Date.UTC(2027, 1, 20, 9);
+  const b = await post("status", { werkzeug: "fibu", sitzung: a.sitzung });
+  check(b.status.typ === "test" && b.status.bis === LIZENZPFLICHT_AB + 28 * TAG, "alte Datei im Februar: weiter frei");
+  uhr = vorher;
+}
 // Testende
 uhr = LIZENZPFLICHT_AB + 31 * TAG;
 r = await post("status", { werkzeug: "erechnung", sitzung: sitzung1 });

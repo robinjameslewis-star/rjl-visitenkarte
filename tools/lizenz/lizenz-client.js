@@ -3,12 +3,12 @@
 // (browser/src/lizenz.js – beim Ändern dort mit übernehmen).
 //
 // lizenzTor({ werkzeug, lang, oeffentlich, wurzel, leiste }) → Promise, die sich erfüllt, sobald das Werkzeug arbeiten darf.
-//   Vor dem 1. Januar 2027 sofort (keine Anmeldung, kein Netz). Danach: gültiger, signierter Status im Gerät → sofort, und im
+//   Vor dem 1. März 2027 sofort (keine Anmeldung, kein Netz). Danach: gültiger, signierter Status im Gerät → sofort, und im
 //   Hintergrund ein frischer Status; sonst Anmeldemaske in `wurzel` (E-Mail → Code), bei Testende oder abgelaufener Lizenz der Weg
 //   zum Kauf. `leiste` (Element, wahlweise) zeigt „Angemeldet als … · Test bis …“.
 // Im Gerät liegen nur Sitzung und signierter Status (localStorage „rvlizenz:<werkzeug>“) – keine Rechnungen, keine Auszüge.
 
-export const LIZENZPFLICHT_AB = Date.UTC(2026, 11, 31, 23); // 1. Januar 2027, 0 Uhr MEZ
+export const LIZENZPFLICHT_AB = Date.UTC(2027, 1, 28, 23); // 1. März 2027, 0 Uhr MEZ
 const TAG = 86400000;
 const WORKER = "https://goch.robin.vision/lizenz/";
 
@@ -16,7 +16,7 @@ const T = {
   de: {
     namen: { erechnung: "SmartFormular E-Rechnung lite", fibu: "SmartFormular FiBu lite" },
     anmeldenTitel: "Anmelden und weiterarbeiten",
-    anmeldenText: n => `Seit dem 1. Januar 2027 braucht ${n} eine Anmeldung. Die ersten vier Wochen sind ein kostenloser Test. Sie bekommen einen Code per E-Mail – ein Passwort gibt es nicht. Ihre Dateien bleiben auf Ihrem Gerät.`,
+    anmeldenText: n => `Seit dem 1. März 2027 braucht ${n} eine Anmeldung. Die ersten vier Wochen sind ein kostenloser Test. Sie bekommen einen Code per E-Mail – ein Passwort gibt es nicht. Ihre Dateien bleiben auf Ihrem Gerät.`,
     email: "E-Mail-Adresse", codeSchicken: "Code schicken", codeLabel: e => `Code aus der E-Mail an ${e} (sechs Ziffern, zehn Minuten gültig)`,
     anmelden: "Anmelden", neuerCode: "Neuen Code", andereAdresse: "Andere Adresse",
     testendeTitel: "Der Test ist beendet", abgelaufenTitel: "Ihre Lizenz ist abgelaufen",
@@ -33,7 +33,7 @@ const T = {
   en: {
     namen: { erechnung: "SmartFormular E-Rechnung lite", fibu: "SmartFormular FiBu lite" },
     anmeldenTitel: "Sign in to keep working",
-    anmeldenText: n => `Since 1 January 2027, ${n} requires signing in. The first four weeks are a free trial. You get a code by email – there is no password. Your files stay on your device.`,
+    anmeldenText: n => `Since 1 March 2027, ${n} requires signing in. The first four weeks are a free trial. You get a code by email – there is no password. Your files stay on your device.`,
     email: "Email address", codeSchicken: "Send code", codeLabel: e => `Code from the email to ${e} (six digits, valid for ten minutes)`,
     anmelden: "Sign in", neuerCode: "New code", andereAdresse: "Different address",
     testendeTitel: "The trial has ended", abgelaufenTitel: "Your licence has expired",

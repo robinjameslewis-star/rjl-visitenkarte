@@ -61,8 +61,8 @@ for (const w of WERKZEUGE) {
   check(html.includes(`href="${f.datei.name}" download="${f.datei.name}"`), "Download-Knopf mit download-Attribut");
   check(html.includes(`<h2 id="nutzungsbedingungen">${s.nutzung}</h2>`) && s.haftung.test(html), "Nutzungsbedingungen auf der Seite");
   check(a.marke.test(html), "Markenhinweis");
-  // E-Rechnung lite: „Prüfen kostenlos“ (Robin, 08.11.2026), FiBu lite weiter „Kostenlos testen bis 31.12.2026“
-  const kennzText = w.app === "erechnung" ? (w.lang === "en" ? "Free to check" : "Prüfen kostenlos") : (w.lang === "en" ? "Free trial until 31 Dec 2026" : "Kostenlos testen bis 31.12.2026");
+  // E-Rechnung lite: „Prüfen kostenlos“ (Robin, 08.11.2026), FiBu lite weiter „Kostenlos testen bis 28.02.2027“
+  const kennzText = w.app === "erechnung" ? (w.lang === "en" ? "Free to check" : "Prüfen kostenlos") : (w.lang === "en" ? "Free trial until 28 Feb 2027" : "Kostenlos testen bis 28.02.2027");
   check(html.includes(`<p class="kennz">${kennzText}</p>\n<h1>`) && !/class="kennz"><a [^>]*>(Anzeige|Ad)<\/a>/.test(html), `Kennzeichen „${kennzText}“ statt „Anzeige“ über dem Titel (Robin, 23.10.2026)`);
   check(!/ADDISON|Kontoauszug-Konverter|Bank Statement Converter|Posting Batch Generator/.test(html), "kein ADDISON-Bezug, kein alter Name");
   const nl = html.indexOf('id="newsletter"'), dl = html.indexOf('id="download"'), nb = html.indexOf('id="nutzungsbedingungen"');
