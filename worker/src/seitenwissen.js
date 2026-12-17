@@ -6,7 +6,7 @@ function angebotsSeite(url, basis) {
   try {
     const ziel = new URL(url);
     return ziel.origin === new URL(basis).origin && !ziel.search && !ziel.hash &&
-      /^\/(?:individuelle-loesung|(?:werkzeuge|workshops)(?:\/(?!en\/)[a-z0-9-]+)?)\/$/.test(ziel.pathname);
+      /^\/(?:individuelle-loesung|vereine|(?:werkzeuge|workshops)(?:\/(?!en\/)[a-z0-9-]+)?)\/$/.test(ziel.pathname);
   } catch { return false; }
 }
 const LEER = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
