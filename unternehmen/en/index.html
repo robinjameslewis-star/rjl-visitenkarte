@@ -196,6 +196,7 @@ article li { margin-bottom: 6px; }
 .lo-form .reihe > div { min-width: 0; }
 .lo-form .reihe > div:has(#l-firma, #l-art) { grid-column: 1 / -1; }
 .ve-vier { grid-template-columns: repeat(2, 1fr); }
+.ve-vier li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 600px) { .ve-vier { grid-template-columns: 1fr; } }
 .lo-form[hidden], .wz-form[hidden] { display: none; }
 .feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
@@ -252,6 +253,7 @@ article li { margin-bottom: 6px; }
 <li><strong>Covering for colleagues</strong><span>Anyone stepping in can see what to do, who to contact and what’s outstanding.</span></li>
 <li><strong>Handovers</strong><span>Work with a colleague to record what they know before they leave.</span></li>
 <li><strong>Routine tasks</strong><span>Prepare drafts, checklists and reports that follow your rules.</span></li>
+<li><strong>Bookkeeping preparation</strong><span>Collect and sort receipts and invoices, list what’s missing and get everything ready for bookkeeping. You or your tax adviser make the entries.</span></li>
 </ul>
 <h2 id="ablauf">How it works</h2>
 <ol class="schritte">
@@ -262,7 +264,7 @@ article li { margin-bottom: 6px; }
 </ol>
 <h2 id="daten">Your data, your accounts</h2>
 <p>Your business owns the accounts and files. If you change AI model or provider, you keep your knowledge.</p>
-<p>We keep staff records, banking details and health data out of the shared memory. I only work with confidential data once we have agreed contract terms covering data protection and confidentiality. For firms, this includes the duty of professional confidentiality. Some providers process data in the USA. We discuss what that means for you before choosing one.</p>
+<p>We keep staff records, banking details and health data out of the shared memory. Receipts and invoices for bookkeeping preparation are kept in a separate, protected area. I only work with confidential data once we have agreed contract terms covering data protection and confidentiality. For firms, this includes the duty of professional confidentiality. Some providers process data in the USA. We discuss what that means for you before choosing one.</p>
 <h2 id="grenzen">What I don&#39;t do</h2>
 <ul class="grenzen">
 <li>no tax or legal advice, and nothing that requires a special licence</li>
