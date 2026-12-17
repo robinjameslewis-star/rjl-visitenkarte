@@ -27,6 +27,7 @@ const TEXT = {
       ["Vertretung", "Wer einspringt, findet Ablauf, Ansprechpersonen und offene Punkte."],
       ["Übergabe", "Vor einem Wechsel das Wissen gemeinsam festhalten, solange die Person noch da ist."],
       ["Wiederkehrendes", "Entwürfe, Checklisten und Auswertungen nach Ihren Regeln vorbereiten."],
+      ["Vorbereitende Buchhaltung", "Belege sammeln und ordnen, Fehlendes auflisten und alles für die Buchhaltung zusammenstellen. Gebucht wird bei Ihnen oder in der Steuerberatung."],
     ],
     ablauf: [
       ["Wir lernen uns kennen", "Sie erzählen mir, wo Sie mit KI arbeiten möchten. Das Gespräch kostet nichts."],
@@ -36,7 +37,7 @@ const TEXT = {
     ],
     daten: [
       "Konten und Dateien gehören Ihrem Unternehmen. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.",
-      "Personal-, Bank- und Gesundheitsdaten kommen nicht in das allgemeine Gedächtnis. Mit vertraulichen Daten arbeite ich erst, wenn Datenschutz und Verschwiegenheit vertraglich geregelt sind. Für Kanzleien gehört die berufliche Verschwiegenheit dazu. Einige Anbieter verarbeiten Daten in den USA. Was das für Sie heißt, besprechen wir vor der Auswahl.",
+      "Personal-, Bank- und Gesundheitsdaten kommen nicht in das allgemeine Gedächtnis. Belege für die vorbereitende Buchhaltung liegen in einem eigenen, geschützten Bereich. Mit vertraulichen Daten arbeite ich erst, wenn Datenschutz und Verschwiegenheit vertraglich geregelt sind. Für Kanzleien gehört die berufliche Verschwiegenheit dazu. Einige Anbieter verarbeiten Daten in den USA. Was das für Sie heißt, besprechen wir vor der Auswahl.",
     ],
     frage: "Welches Wissen fehlt bei Ihnen am häufigsten?",
     platzhalter: "Wie viele Menschen arbeiten in dem Bereich? Wo liegen Ihre Unterlagen heute?",
@@ -67,6 +68,7 @@ const TEXT = {
       ["Covering for colleagues", "Anyone stepping in can see what to do, who to contact and what’s outstanding."],
       ["Handovers", "Work with a colleague to record what they know before they leave."],
       ["Routine tasks", "Prepare drafts, checklists and reports that follow your rules."],
+      ["Bookkeeping preparation", "Collect and sort receipts and invoices, list what’s missing and get everything ready for bookkeeping. You or your tax adviser make the entries."],
     ],
     ablauf: [
       ["We get to know each other", "You tell me where you’d like to use AI. The conversation is free of charge."],
@@ -76,7 +78,7 @@ const TEXT = {
     ],
     daten: [
       "Your business owns the accounts and files. If you change AI model or provider, you keep your knowledge.",
-      "We keep staff records, banking details and health data out of the shared memory. I only work with confidential data once we have agreed contract terms covering data protection and confidentiality. For firms, this includes the duty of professional confidentiality. Some providers process data in the USA. We discuss what that means for you before choosing one.",
+      "We keep staff records, banking details and health data out of the shared memory. Receipts and invoices for bookkeeping preparation are kept in a separate, protected area. I only work with confidential data once we have agreed contract terms covering data protection and confidentiality. For firms, this includes the duty of professional confidentiality. Some providers process data in the USA. We discuss what that means for you before choosing one.",
     ],
     firma: "Business or professional firm",
     frage: "What information does your team most often struggle to find?",

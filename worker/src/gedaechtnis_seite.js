@@ -60,6 +60,7 @@ const CSS = LO_CSS + `
 .lo-form .reihe > div { min-width: 0; }
 .lo-form .reihe > div:has(#l-firma, #l-art) { grid-column: 1 / -1; }
 .ve-vier { grid-template-columns: repeat(2, 1fr); }
+.ve-vier li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 600px) { .ve-vier { grid-template-columns: 1fr; } }
 ` + ANFRAGE_CSS;
 
