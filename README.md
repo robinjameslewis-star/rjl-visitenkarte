@@ -665,12 +665,21 @@ nicht mehr rechnungswesen“ (Konzept vom 21.11.2026).
   Rahmen `werkzeug.js` und `blog.js`).
 - **Seit 10.12.2026 (Robin):** Webhain steht als Karte „KI-Webdesign“ bei den Werkzeugen (`EIGENE` in `partner.js`, Wortmarke über `logoArt: "wh"`).
   „Individuelle Lösung“ heißt: Unternehmen oder Teilbereiche KI-nativ auf- oder umbauen, Angebot oder Termin; ohne Stufen und Beispiele.
-- **Seite „Individuelle Lösung“** `individuelle-loesung/` und `…/en/` aus `worker/src/individuelle_loesung.js`, bauen mit
-  `node tools/individuelle-loesung-bauen.mjs`. Ohne Preise und Fristen; Anfrage über Nachricht, Termin oder E-Mail (kein eigenes
-  Formular). In `SEITEN` (Sitemap), `llms.txt`, Gochs Linkliste (`individuelle-loesung`) und `GOCH_SEITEN` (`loesung`).
-- **Seite „Vereinsgedächtnis“** `vereine/` und `vereine/en/` aus `worker/src/vereine.js`, bauen mit `node tools/vereine-bauen.mjs`.
-  Beide Fassungen der „Individuellen Lösung“ verlinken auf das Angebot in drei Stufen. Das Formular sendet ohne Budgetfeld mit
-  `art: 'verein'`. Tests in `tests/vereine_seite_test.mjs` und `tests/vereine_formular_webkit_test.mjs`.
+- **Individuelle Lösung** bleibt der Menüpunkt für beide Angebote. Auf der Startseite (`index.html`, `language.js`) und unter
+  `individuelle-loesung/` und `individuelle-loesung/en/` führen zwei Karten direkt zu den Angeboten. Die Unterseite mit eigenem
+  Anfrageformular entsteht aus `worker/src/individuelle_loesung.js` mit `node tools/individuelle-loesung-bauen.mjs`.
+- **Mit KI arbeiten (17.12.2026).** Beide Angebote erklären, wie das Team mit den eigenen Unterlagen und KI-Assistenten arbeitet.
+  `worker/src/gedaechtnis_seite.js` enthält den gemeinsamen Aufbau, den Einstieg mit drei Karten und die Formulare ohne Budget.
+  Das Menü markiert „Individuelle Lösung“ als Bereich (`aria-current="true"`). Die beiden Seiten verweisen aufeinander.
+  - **Unternehmensgedächtnis** unter `unternehmen/` und `unternehmen/en/` aus `worker/src/unternehmen.js`.
+    Bau mit `node tools/unternehmen-bauen.mjs`. Goch und Formular verwenden `unternehmen`.
+  - **Vereinsgedächtnis** unter `vereine/` und `vereine/en/` aus `worker/src/vereine.js`.
+    Bau mit `node tools/vereine-bauen.mjs`. Goch und Formular verwenden `verein`, die Linkkennung ist `vereine`.
+  - Bei Änderungen am gemeinsamen Aufbau beide Seiten neu bauen. Nach Änderungen an `sitemap.js` mit
+    `node tools/blog-seiten-bauen.mjs` die Sitemap aktualisieren. Gochs Zuordnung steht in `worker/profile.md` und `worker/links.md`.
+  - Tests mit `node tests/unternehmen_seite_test.mjs` und `node tests/vereine_seite_test.mjs`.
+    Die Formularprüfungen `tests/unternehmen_formular_webkit_test.mjs` und `tests/vereine_formular_webkit_test.mjs`
+    nutzen eine lokale Attrappe. Die Startbefehle stehen in den Testdateien.
 - **SmartFormular** trägt den Bereich „TaxTech“ (DE und EN, `EIGENE` in `partner.js`). Werkzeuge: Satz zur Offenheit unter der Einleitung
   (`offen` in `uebersicht.js`). Über mich: Absatz „Was robin.vision ist“. Goch: Abschnitt „Was robin.vision ist“ in `worker/profile.md`.
 - Prüfung: `node tests/individuelle_loesung_test.mjs`, dazu `kopf_test`, `auffindbarkeit_test`, `blog_test`, `werkzeuge_uebersicht_test`.

@@ -21,5 +21,7 @@
   overscroll-behavior: contain;
 }
 .kopf .menue nav a { display: flex; align-items: center; min-height: 44px; }
-.kopf .menue nav a[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
+.kopf .hauptnav a[aria-current="true"] { color: var(--green); box-shadow: inset 0 -1px 0 var(--copper); }
+.kopf .menue nav a[aria-current="page"],
+.kopf .menue nav a[aria-current="true"] { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: .24em; }
 .kopf .menue nav a:focus-visible { outline-offset: -3px; }

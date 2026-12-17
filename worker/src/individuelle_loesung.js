@@ -22,12 +22,19 @@ const TEXT = {
     untertitel: "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?",
     aufruf: "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.",
     direkt: "Angebot anfragen", termin: "Termin buchen",
+    gedaechtnisTitel: "Sie möchten mit KI arbeiten?",
+    gedaechtnis: "Dann braucht die KI Ihr Wissen: Abläufe, Regeln und Entscheidungen an einem Ort, in Ihren eigenen Dateien. Ich richte das Gedächtnis und die passenden KI-Assistenten ein und schule Ihr Team.",
+    unternehmenZeile: "Im Unternehmen",
+    unternehmenTitel: "Unternehmensgedächtnis",
+    unternehmen: "Für Unternehmen und Kanzleien. Wissen bleibt, auch wenn jemand geht.",
+    vereineZeile: "Im Verein",
+    vereineTitel: "Vereinsgedächtnis",
+    vereine: "Für Vereine und gemeinnützige Organisationen. Entlastung für Vorstand und Ehrenamt.",
+    ansehen: "Ansehen",
     wasTitel: "Was KI-nativ heißt",
     was: "In einem KI-nativen Unternehmen ist die KI von Anfang an in den Abläufen eingeplant. Sie bereitet die Arbeit vor, die Menschen prüfen und entscheiden. Das geht mit einem neuen Unternehmen genauso wie mit einem einzelnen Bereich eines bestehenden, etwa der Verwaltung.",
     moeglichTitel: "Was ich für Sie tun kann",
     moeglich: [["Neues Unternehmen aufbauen", "Abläufe, Werkzeuge und KI-Assistenten werden von Anfang an zusammen geplant."], ["Bestehendes Unternehmen umbauen", "Wir gehen Ihre Abläufe durch und bauen Schritt für Schritt um, was sich lohnt."], ["Einzelnen Bereich auf- oder umbauen", "Etwa die Verwaltung oder das Rechnungswesen. Alles andere läuft weiter wie bisher."]],
-    secondBrainTitel: "Ihr Second Brain",
-    secondBrain: "Ein Second Brain ist das gemeinsame Gedächtnis Ihres Unternehmens. Abläufe, Regeln und Entscheidungen stehen als einfache, miteinander verknüpfte Notizen in Ihren eigenen Dateien, ähnlich wie in einem Firmen-Wiki. KI-Assistenten lesen dort nach, beantworten die Fragen Ihres Teams und halten Neues fest. So geht kein Wissen verloren, wenn jemand das Unternehmen verlässt, und neue Kolleginnen und Kollegen finden sich schneller zurecht. Wechseln Sie das KI-Modell oder den Anbieter, behalten Sie Ihr Wissen.",
     ablaufTitel: "So läuft es ab",
     ablauf: [
       ["Sie melden sich", "Schreiben Sie mir in ein paar Sätzen, was Sie vorhaben, oder buchen Sie gleich einen Termin."],
@@ -52,7 +59,6 @@ const TEXT = {
     fehler: "Das Senden hat nicht geklappt. Schreiben Sie mir bitte direkt an robin@robin.vision.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision",
     lieber: "Lieber im Gespräch?",
-    verein: ["Sie arbeiten in einem Verein oder einer gemeinnützigen Organisation?", "Zum Vereinsgedächtnis"],
     andere: "This page in English",
   },
   en: {
@@ -61,12 +67,19 @@ const TEXT = {
     untertitel: "Would you like to build or rebuild your business, or specific parts of it, as AI-native?",
     aufruf: "Contact me now for a non-binding quote or book an appointment.",
     direkt: "Request a quote", termin: "Book an appointment",
+    gedaechtnisTitel: "Would you like to work with AI?",
+    gedaechtnis: "AI needs to know how you work. We bring your workflows, rules and decisions together in your own files. I set up a shared memory and the right AI assistants, then train your team.",
+    unternehmenZeile: "In your business",
+    unternehmenTitel: "Shared memory for businesses",
+    unternehmen: "For businesses and professional firms. When someone leaves, their knowledge stays with the team.",
+    vereineZeile: "In your non-profit",
+    vereineTitel: "Shared memory for non-profits",
+    vereine: "For associations and non-profit organisations. Support for board members and volunteers.",
+    ansehen: "Learn more",
     wasTitel: "What AI-native means",
     was: "In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.",
     moeglichTitel: "What I can do for you",
     moeglich: [["Build a new business", "Workflows, tools and AI assistants are planned together from the start."], ["Rebuild an existing business", "We go through your workflows and rebuild, step by step, whatever is worth it."], ["Build or rebuild a single area", "Such as administration or accounting. Everything else carries on as before."]],
-    secondBrainTitel: "Your second brain",
-    secondBrain: "A second brain is your business’s shared memory. Workflows, rules and decisions are kept as simple, linked notes in files of your own, much like a company wiki. AI assistants look things up there, answer your team’s questions and record what is new. No knowledge is lost when someone leaves, and new colleagues settle in faster. Change the AI model or the provider, and you keep your knowledge.",
     ablaufTitel: "How it works",
     ablauf: [
       ["You get in touch", "Tell me in a few sentences what you have in mind, or book an appointment straight away."],
@@ -89,7 +102,6 @@ const TEXT = {
     fehler: "Sending did not work. Please email me directly at robin@robin.vision.",
     betreff: "Individuelle Lösung: Anfrage über robin.vision (English)",
     lieber: "Prefer to talk?",
-    verein: ["Do you work for an association or a non-profit organisation?", "See the shared memory for non-profits"],
     andere: "Diese Seite auf Deutsch",
   },
 };
@@ -134,6 +146,14 @@ export const LO_CSS = `.lo-wahl { list-style: none; margin: 0 0 10px; padding: 0
 .lo-weitere { font-size: 15px; color: var(--ink-soft); }
 @media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }`;
 
+const GEDAECHTNIS_CSS = `.lo-gedaechtnis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); grid-auto-rows: 1fr; margin-top: 16px; }
+.lo-gedaechtnis li { display: grid; padding: 0; border: 0; }
+.lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
+.lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }`;
+
 // Formular: prüft im Browser, sendet an Gochs /contact (wie das Kontaktformular der Startseite), meldet das Ergebnis im Statusfeld
 export const anfrageSkript = (lang, t, art = "loesung") => `<script>
 (() => {
@@ -162,7 +182,7 @@ ${ANFRAGE_FELDER}
 })();
 </script>`;
 
-// Anfrageformular, auch für „Vereinsgedächtnis“ (vereine.js); ohne budgetWerte entfällt das Feld „Ihr Budget“
+// Anfrageformular, auch für die beiden Gedächtnis-Seiten; ohne budgetWerte entfällt das Feld „Ihr Budget“
 export const anfrageFormular = (lang, t, up) => `<form class="lo-form" id="loesung-anfrage" method="post" hidden novalidate>
 <div class="reihe">
 <div><label for="l-name">${esc(t.felder.name)}</label><input type="text" id="l-name" name="name" maxlength="80" minlength="2" data-fehler="${esc(ANFRAGE_TEXTE[lang].name)}" required autocomplete="name"></div>
@@ -185,20 +205,29 @@ export function loesungSeite(lang) {
   if (!t) throw new Error("Unbekannte Sprache: " + lang);
   const andere = lang === "en" ? "de" : "en", up = lang === "en" ? "../../" : "../", home = up + (lang === "en" ? "?lang=en" : "");
   const canonical = url(lang);
+  const angebot = (id, zeile, titel, text) => `<li><a href="${up}${SEITEN.find(s => s.id === id && s.lang === lang).adresse}">
+<span class="lo-bereich">${esc(zeile)}</span>
+<strong>${esc(titel)}</strong>
+<span>${esc(text)}</span>
+<span class="lo-ansehen">${esc(t.ansehen)}</span>
+</a></li>`;
   const main = `<article class="loesung">
 <h1>${esc(t.titel)}</h1>
 <p class="untertitel">${esc(t.untertitel)}</p>
 <p>${esc(t.aufruf)}</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">${esc(t.direkt)}</a></li><li><a href="${home}#kontakt">${esc(t.termin)}</a></li></ul>
+<h2 id="gedaechtnis">${esc(t.gedaechtnisTitel)}</h2>
+<p>${esc(t.gedaechtnis)}</p>
+<ul class="lo-wahl lo-gedaechtnis">
+${angebot("unternehmen", t.unternehmenZeile, t.unternehmenTitel, t.unternehmen)}
+${angebot("vereine", t.vereineZeile, t.vereineTitel, t.vereine)}
+</ul>
 <h2 id="was">${esc(t.wasTitel)}</h2>
 <p>${esc(t.was)}</p>
 <h2 id="moeglich">${esc(t.moeglichTitel)}</h2>
 <ul class="lo-wahl">
 ${t.moeglich.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
 </ul>
-<h2 id="second-brain">${esc(t.secondBrainTitel)}</h2>
-<p>${esc(t.secondBrain)}</p>
-<p>${esc(t.verein[0])} <a href="${up}${lang === "en" ? "vereine/en/" : "vereine/"}">${esc(t.verein[1])}</a></p>
 <h2 id="ablauf">${esc(t.ablaufTitel)}</h2>
 <ol class="schritte">
 ${t.ablauf.map(([titel, text]) => `<li><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
@@ -218,5 +247,5 @@ ${newsletterKasten(lang, up, "impuls")}
 </article>
 ${anfrageSkript(lang, t)}`;
   return rahmen({ goch: "loesung", lang, up, titel: t.titel, seitentitel: t.seitentitel, beschr: t.beschr, canonical,
-    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: LO_CSS + "\n" + ANFRAGE_CSS, main, aktiv: "loesung" });
+    alternates: [{ lang, href: canonical }, { lang: andere, href: url(andere) }], css: LO_CSS + "\n" + GEDAECHTNIS_CSS + "\n" + ANFRAGE_CSS, main, aktiv: "loesung" });
 }

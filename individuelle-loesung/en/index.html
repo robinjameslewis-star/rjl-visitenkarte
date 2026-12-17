@@ -191,6 +191,13 @@ article li { margin-bottom: 6px; }
 .lo-form .hinweis { margin: 8px 0 0; }
 .lo-weitere { font-size: 15px; color: var(--ink-soft); }
 @media (max-width: 600px) { .lo-form { padding: 18px 16px 14px; } .lo-form .reihe { grid-template-columns: 1fr; } .lo-form textarea { min-height: 210px; } }
+.lo-gedaechtnis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); grid-auto-rows: 1fr; margin-top: 16px; }
+.lo-gedaechtnis li { display: grid; padding: 0; border: 0; }
+.lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
+.lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
 .lo-form[hidden], .wz-form[hidden] { display: none; }
 .feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
 :is(.lo-form, .wz-form) [aria-invalid="true"] { border: 2px solid var(--copper); }</style>
@@ -210,13 +217,29 @@ article li { margin-bottom: 6px; }
 <nav aria-label="Pages"><a href="../../werkzeuge/en/">Tools</a><a href="../../individuelle-loesung/en/" aria-current="page">Custom solution</a><a href="../../workshops/en/">Workshops</a><a href="../../about/">About</a><a href="../../?lang=en#nachricht">Message</a><a href="https://robin.vision/individuelle-loesung/" lang="de" hreflang="de">Deutsch</a></nav>
 </details>
 </header>
-<div class="goch-kopf" id="goch-kopf" data-gruss="This page is about making your business AI-native. Ask me how it works." data-fragen="What is a custom solution?|How does it work?|What does AI-native mean?"></div>
+<div class="goch-kopf" id="goch-kopf" data-gruss="Would you like to work with AI? I can help you find the right service." data-fragen="How do we get started with AI?|What is a custom solution?|What does AI-native mean?"></div>
 <main id="hauptinhalt" tabindex="-1">
 <article class="loesung">
 <h1>Custom solution</h1>
 <p class="untertitel">Would you like to build or rebuild your business, or specific parts of it, as AI-native?</p>
 <p>Contact me now for a non-binding quote or book an appointment.</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">Request a quote</a></li><li><a href="../../?lang=en#kontakt">Book an appointment</a></li></ul>
+<h2 id="gedaechtnis">Would you like to work with AI?</h2>
+<p>AI needs to know how you work. We bring your workflows, rules and decisions together in your own files. I set up a shared memory and the right AI assistants, then train your team.</p>
+<ul class="lo-wahl lo-gedaechtnis">
+<li><a href="../../unternehmen/en/">
+<span class="lo-bereich">In your business</span>
+<strong>Shared memory for businesses</strong>
+<span>For businesses and professional firms. When someone leaves, their knowledge stays with the team.</span>
+<span class="lo-ansehen">Learn more</span>
+</a></li>
+<li><a href="../../vereine/en/">
+<span class="lo-bereich">In your non-profit</span>
+<strong>Shared memory for non-profits</strong>
+<span>For associations and non-profit organisations. Support for board members and volunteers.</span>
+<span class="lo-ansehen">Learn more</span>
+</a></li>
+</ul>
 <h2 id="was">What AI-native means</h2>
 <p>In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.</p>
 <h2 id="moeglich">What I can do for you</h2>
@@ -225,9 +248,6 @@ article li { margin-bottom: 6px; }
 <li><strong>Rebuild an existing business</strong><span>We go through your workflows and rebuild, step by step, whatever is worth it.</span></li>
 <li><strong>Build or rebuild a single area</strong><span>Such as administration or accounting. Everything else carries on as before.</span></li>
 </ul>
-<h2 id="second-brain">Your second brain</h2>
-<p>A second brain is your business’s shared memory. Workflows, rules and decisions are kept as simple, linked notes in files of your own, much like a company wiki. AI assistants look things up there, answer your team’s questions and record what is new. No knowledge is lost when someone leaves, and new colleagues settle in faster. Change the AI model or the provider, and you keep your knowledge.</p>
-<p>Do you work for an association or a non-profit organisation? <a href="../../vereine/en/">See the shared memory for non-profits</a></p>
 <h2 id="ablauf">How it works</h2>
 <ol class="schritte">
 <li><strong>You get in touch</strong><span>Tell me in a few sentences what you have in mind, or book an appointment straight away.</span></li>
