@@ -450,7 +450,7 @@ Die Anmeldung zum Newsletter und Feedback zu den Werkzeugen nimmt er ebenfalls a
   Adressen enthalten, durch Leerzeichen getrennt: erst die deutsche, dann die englische. Goch verlinkt in der Sprache des
   Gesprächs; die Redaktion prüft beide Adressen.
 - **„Was gibt's Neues?“** (16.10.2026): Startknopf statt „Erzähl mir von deiner Landschaft“. Goch erzählt vom neuesten Werkzeug
-  und von den Impulsen jeden Freitag und gibt zwei Links (`link` und `link2`; nur diese Antwort hat zwei). Kommt ein neues
+  und von den monatlichen Impulsen und gibt zwei Links (`link` und `link2`; nur diese Antwort hat zwei). Kommt ein neues
   Werkzeug dazu, den Satz „derzeit der Buchungsstapel-Generator“ im Profil anpassen.
 - **Newsletter im Gespräch:** action `newsletter`. `goch.js` zeigt unter der Antwort ein Feld für die E-Mail-Adresse. Die
   Adresse geht direkt an `POST /newsletter` (Double-Opt-In wie auf der Seite), nie an das Sprachmodell.
@@ -470,7 +470,7 @@ Die Redaktion baut die Impuls-Seiten beim Veröffentlichen neu; ändert sich nur
 
 ## Newsletter: Impulse und Werkzeuge (15.10.2026, Brevo noch einzurichten)
 
-Inhalt (Robin, 15.10.2026): jeden Freitag der neue Impuls, dazu Neues zu den Werkzeugen (neue Werkzeuge und Fassungen).
+Inhalt (Robin, 15.10.2026): einmal im Monat der neue Impuls, dazu Neues zu den Werkzeugen (neue Werkzeuge und Fassungen).
 Anmeldung auf der Startseite (`#newsletter`) und unter Impulsen und Werkzeugen (Abschnitt oben), alle über
 `newsletter.js` (Startseite in der Du-Form aus `language.js`, Downloadseite in der Sie-Form aus dem Skript selbst).
 Double-Opt-In über Brevo (Sendinblue SAS, Frankreich): Der Worker legt den Kontakt an (`POST /newsletter`,

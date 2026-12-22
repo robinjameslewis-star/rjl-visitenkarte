@@ -8,15 +8,15 @@ export const NEWSLETTER_SKRIPT = "newsletter.js?v=20261130-form";
 
 const TEXT = {
   de: {
-    impuls: ["Impulse, Werkzeuge und Workshops per E-Mail", "Jeden Freitag der neue Impuls, dazu Neues zu den Werkzeugen und Workshops. Jederzeit abbestellbar."],
+    impuls: ["Impulse, Werkzeuge und Workshops per E-Mail", "Einmal im Monat ein neuer Impuls, dazu Neues zu den Werkzeugen und Workshops. Jederzeit abbestellbar."],
     // Werkzeugseiten (Textprüfung, Hebel 9): Versprechen für Werkzeugnutzer, der Impuls als Zusatz
-    werkzeug: ["Neue Fassungen und neue kostenlose Werkzeuge per E-Mail", "Der Newsletter meldet neue Fassungen und neue kostenlose Werkzeuge, dazu jeden Freitag den neuen Impuls und Neues zu den Workshops. Für den Download ist keine Anmeldung nötig.", "Abonnieren"],
+    werkzeug: ["Neue Fassungen und neue kostenlose Werkzeuge per E-Mail", "Der Newsletter meldet neue Fassungen und neue kostenlose Werkzeuge, dazu einmal im Monat den neuen Impuls und Neues zu den Workshops. Für den Download ist keine Anmeldung nötig.", "Abonnieren"],
     email: "E-Mail-Adresse", senden: "Anmelden",
     hinweis: privacy => `Nach dem Absenden kommt eine E-Mail mit einem Bestätigungslink; erst danach sind Sie angemeldet. Versand über Brevo, abbestellen jederzeit über den Link in jeder Ausgabe. Einzelheiten unter <a href="${privacy}">Datenschutz</a>.`,
   },
   en: {
-    impuls: ["Food for Thought, tools and workshops by email", "The new post every Friday, plus news of the tools and workshops. Unsubscribe at any time."],
-    werkzeug: ["New versions and new free tools by email", "The newsletter announces new versions and new free tools, plus the new post every Friday and news of the workshops. No sign-up is needed for the download.", "Subscribe"],
+    impuls: ["Food for Thought, tools and workshops by email", "A new post once a month, plus news of the tools and workshops. Unsubscribe at any time."],
+    werkzeug: ["New versions and new free tools by email", "The newsletter announces new versions and new free tools, plus the new post once a month and news of the workshops. No sign-up is needed for the download.", "Subscribe"],
     email: "Email address", senden: "Subscribe",
     hinweis: privacy => `After sending you will receive an email with a confirmation link; you are subscribed only once you have confirmed. Sent via Brevo; unsubscribe at any time via the link in every issue. Details under <a href="${privacy}">Privacy</a>.`,
   },
