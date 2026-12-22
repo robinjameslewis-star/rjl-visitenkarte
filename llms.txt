@@ -17,7 +17,7 @@ Die Werkzeuge laufen im Browser; Rechnungen und Kontoauszüge werden nicht hochg
 
 ## Weitere Seiten
 
-- [Impulse](https://robin.vision/blog/): Wöchentliche Beiträge zu Rechnungswesen, Verwaltung und KI im Alltag.
+- [Impulse](https://robin.vision/blog/): Monatliche Beiträge zu Rechnungswesen, Verwaltung und KI im Alltag.
 - [Individuelle Lösung](https://robin.vision/individuelle-loesung/): Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen; unverbindliches Angebot anfragen oder Termin buchen. Keine Steuer- oder Rechtsberatung. Englisch: [Custom solution](https://robin.vision/individuelle-loesung/en/).
 - [Unternehmensgedächtnis](https://robin.vision/unternehmen/): Mit KI arbeiten im Unternehmen oder in der Kanzlei. Ein gemeinsames Gedächtnis, KI-Assistenten, klare Regeln und eine Schulung helfen dem Team bei Einarbeitung, Vertretung und Übergabe. [Shared memory for businesses](https://robin.vision/unternehmen/en/).
 - [Vereinsgedächtnis](https://robin.vision/vereine/): Mit KI arbeiten im Verein oder in einer gemeinnützigen Organisation. Vorstand und Ehrenamtliche nutzen gemeinsame Unterlagen und KI-Assistenten nach klaren Regeln. Sie lernen das an eigenen Beispielen. [Shared memory for non-profits](https://robin.vision/vereine/en/).

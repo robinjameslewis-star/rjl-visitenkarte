@@ -203,11 +203,11 @@ export const plainText = md => String(md).replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1
 
 const T = {
   de: { back: "Robin James Lewis", posts: "Impulse", all: "Alle Beiträge", tools: "Werkzeuge", about: "Über mich", legal: "Impressum · Datenschutz", feed: "RSS", english: "English", german: "Deutsch", empty: "Noch keine Beiträge.",
-    liste: "Jeden Freitag ein kurzer Beitrag zu Automatisierung, KI und E-Rechnung im Rechnungswesen – mit Quellen. Von Robin James Lewis.",
-    zeile: "Was Automatisierung und KI im Rechnungswesen ändern – jeden Freitag, mit Quellen." },
+    liste: "Einmal im Monat ein kurzer Beitrag zu Automatisierung, KI und E-Rechnung im Rechnungswesen – mit Quellen. Von Robin James Lewis.",
+    zeile: "Was Automatisierung und KI im Rechnungswesen ändern – einmal im Monat, mit Quellen." },
   en: { back: "Robin James Lewis", posts: "Food for Thought", all: "All posts", tools: "Tools", about: "About", legal: "Legal notice · Privacy", feed: "RSS", english: "English", german: "German", empty: "No posts yet.",
-    liste: "Food for Thought: a short post every Friday on automation, AI and e-invoicing in accounting – with sources. By Robin James Lewis.",
-    zeile: "What automation and AI change in accounting – every Friday, with sources." },
+    liste: "Food for Thought: a short post once a month on automation, AI and e-invoicing in accounting – with sources. By Robin James Lewis.",
+    zeile: "What automation and AI change in accounting – once a month, with sources." },
 };
 
 // Veröffentlichte Sprachfassungen verweisen in beiden Quelldateien mit "translation" aufeinander.

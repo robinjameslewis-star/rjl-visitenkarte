@@ -68,7 +68,7 @@ console.log("Wissen und Links");
 
 console.log("Was gibt's Neues?");
 {
-  modell = { reply: "Neu ist der Buchungsstapel-Generator; jeden Freitag erscheint ein Impuls.", action: null, message: null, link: "buchungsstapel-generator", link2: "impulse" };
+  modell = { reply: "Neu ist der Buchungsstapel-Generator; einmal im Monat erscheint ein Impuls.", action: null, message: null, link: "buchungsstapel-generator", link2: "impulse" };
   let r = await chat(env(), "de", [{ role: "user", content: "Was gibt's Neues?" }]);
   check(/„Was gibt's Neues\?“/.test(prompts.at(-1)?.system?.[0]?.text || "") && /- impulse \(/.test(prompts.at(-1).system[0].text), "Profil und Links kennen die Frage und die Impulse");
   check(r.link?.url === "https://smartformular.ai/buchungsstapel-generator/" && r.link2?.url === "https://robin.vision/blog/" && r.link2.label === "Impulse lesen", "zwei Links auf Deutsch");
