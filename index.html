@@ -361,7 +361,16 @@
   /* Ausweichplätze (goch-gespraech.js, wortPlatz): links neben dem Vogel und weiter oben, wenn am gewohnten Platz etwas Bedienbares läge */
   .goch-mini-wort[data-platz="links"] { right: calc(var(--gm) * .68 + 2vw); bottom: calc(var(--gm) * .16); max-width: min(232px, calc(100vw - var(--gm) * .68 - 2vw - 12px)); }
   .goch-mini-wort[data-platz="links"]::after { right: -7px; bottom: 20px; transform: rotate(-45deg); }
-  .goch-mini-wort[data-platz="hoch"] { bottom: calc(var(--gm) * .5 + 150px); }
+  .goch-mini-wort[data-platz="hoch"] { bottom: calc(var(--gm) * .5 + var(--wort-hoch, 150px)); }
+  /* Im freien Rand neben dem Inhalt (breite Bildschirme): so breit, wie der Rand erlaubt; die Spitze zeigt weiter auf den Kopf */
+  .goch-mini-wort[data-platz="rand"] { right: 16px; max-width: var(--wort-rand, 232px); }
+  .goch-mini-wort[data-platz="rand"]::after { right: min(calc(var(--gm) * .36 + 2vw + 6px), calc(var(--wort-rand, 232px) - 30px)); }
+  /* Handy: unten neben Goch, ganz am Bildrand. „Platz machen“ behält seinen festen Ort und liegt nun in der Sprechblase,
+     so steht dort eine Fläche statt zwei, und oberhalb bleibt der Text frei. */
+  .goch-mini-wort[data-platz="unten"] { right: calc(100% - 6px); bottom: 10px; max-width: min(232px, calc(100vw - var(--gm) * .74 - 2vw - 20px)); padding-bottom: 58px; font-size: 13px; }
+  .goch-mini-wort[data-platz="unten"] small { position: absolute; left: 12px; bottom: 21px; margin: 0; } /* Kennzeichnung in der Zeile von „Platz machen“: eine Zeile weniger Höhe */
+  .goch-mini-wort[data-platz="unten"]::after { right: -7px; bottom: 76px; transform: rotate(-45deg); }
+  .goch-mini.sagt .goch-platz { z-index: 1; }
   .goch-mini-wort::after { content: ""; position: absolute; right: 22px; bottom: -7px; width: 12px; height: 12px; background: inherit; border: 1px solid var(--line); border-width: 0 1px 1px 0; transform: rotate(45deg); }
   .goch-mini-wort small { display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: .04em; color: var(--ink-soft, #5B5B5B); }
   @media (prefers-reduced-motion: reduce) { .goch-mini-wort { transition: none; } }
@@ -668,6 +677,13 @@
      Namen schon vorher), auf breiten Bildschirmen wachsen Rand und Abstand nicht weiter. Einstiegszeile höchstens 5 Zeilen. */
   /* Kernzeile etwas höher, damit sie nicht im Burgberg untergeht (Robin, 28.11.2026) */
   @media (min-width: 721px) { .landscape-on .kernzeile { margin-bottom: 52px; } }
+  /* Dunst hinter Kernzeile und Menü (28.12.2026), nur dort, wo Burgberg und Zweige unter der Schrift liegen: Sie bleiben zu sehen, treten aber zurück.
+     Die Farbe ist --paper, also bei jeder Tages- und Jahreszeit passend. */
+  .landscape-on .kernzeile, .landscape-on .kopf .hauptnav { position: relative; isolation: isolate; }
+  .landscape-on .kernzeile::before, .landscape-on .kopf .hauptnav::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: var(--paper); }
+  .landscape-on .kernzeile::before { inset: 0 -26px -14px 42%; border-radius: 50%; opacity: .62; filter: blur(16px); }
+  .landscape-on .kopf .hauptnav::before { inset: 6px -10px 6px 14%; border-radius: 20px; opacity: .75; filter: blur(8px); }
+  @media (max-width: 720px) { .landscape-on .kernzeile::before { content: none; } }
   @media (min-width: 721px) { .landscape-on .intro .cta { flex-wrap: nowrap; } .landscape-on .intro .cta a { white-space: nowrap; } }
   @media (min-width: 721px) and (max-width: 1023px) { .landscape-on .name { position: static; width: auto; } .landscape-on .intro .cta { flex-wrap: wrap; } }
   @media (min-width: 1600px) { .stage { padding-left: 86px; padding-right: 86px; column-gap: 58px; } .landscape-on .name { left: 86px; } }

@@ -96,11 +96,12 @@ async def main():
                 await send("Page.navigate", {"url": url}); await pump(wait)
             async def viewport(w, h, dpr=1, mobile=False):
                 await send("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": dpr, "mobile": mobile})
+            # Maße ohne Atemzug (offsetWidth), sonst hängt das Ergebnis davon ab, wie tief Goch beim Messen gerade atmet
             zustand = ("(() => { const s = document.getElementById('scene'), l = s.querySelector('.leben');"
                        " return { state: s.dataset.state, leben: s.dataset.leben || '', da: !!l, sichtbar: !!l && getComputedStyle(l).display !== 'none',"
                        " rest: getComputedStyle(s.querySelector('.bird-rest')).visibility,"
                        " ursprung: l ? getComputedStyle(l.querySelector('.leben-knicks')).transformOrigin : '',"
-                       " breite: l ? Math.round(l.getBoundingClientRect().width) : 0, hoehe: l ? l.getBoundingClientRect().height : 0, restBreite: Math.round(s.querySelector('.bird-rest').getBoundingClientRect().width) }; })()")
+                       " breite: l ? l.offsetWidth : 0, hoehe: l ? l.offsetHeight : 0, restBreite: s.querySelector('.bird-rest').offsetWidth }; })()")
             protokoll = ("window.__leben = []; (() => { const s = document.getElementById('scene'), k = s.querySelector('.leben-kopf'), sw = s.querySelector('.leben-schwanz'), n = s.querySelector('.leben-knicks');"
                          " setInterval(() => __leben.push([k.style.transform, sw.style.transform, n.dataset.knickst || '', ([...k.querySelectorAll('img')].find(i => i.style.opacity === '1') || {}).dataset?.kopf || '']), 40); })(); true")
 

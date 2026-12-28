@@ -461,7 +461,9 @@
   wort.className = 'goch-mini-wort'; wort.hidden = true; wort.innerHTML = '<small></small><span></span>';
   mini.append(wort);
   let stationen = null, kandidat = null, kandidatT = 0, wortT = 0, rueckkehr = false, begleiterWartet = false, weichtT = 0, knopfOrt = null, hoch = 0, durch = false, seitWeg = 0;
-  const PLAETZE = ['', 'links', 'hoch']; // Plätze der Sprechblase: über dem Vogel, links neben ihm, weiter oben
+  // Plätze der Sprechblase: im freien Rand neben dem Inhalt (breite Bildschirme), unten neben Goch (Handy, um „Platz machen“
+  // herum), über dem Vogel, links neben ihm, weiter oben (die Zahl: Abstand in px, damit sie eine Lücke im Text findet)
+  const PLAETZE = ['rand', 'unten', '', 'links', 'hoch 40', 'hoch 65', 'hoch 90', 'hoch 120', 'hoch 150', 'hoch 180'];
   // Jeder Abschnitt ist eine Station (Robin, 12.11.2026: keine stumme Station). Hat er keinen eigenen Satz, bietet Goch an,
   // Fragen zur Überschrift zu beantworten – mehr als dort steht, sagt er nicht.
   function stationenSuchen() {
@@ -502,26 +504,52 @@
     return true;
   }
   function wortAus() { clearTimeout(wortT); wort.classList.remove('da'); wort.hidden = true; mini.classList.remove('sagt'); }
-  // Platz der Sprechblase: der erste, an dem sie nichts Bedienbares verdeckt. Ist keiner frei, erscheint sie trotzdem am
-  // gewohnten Platz – sie lässt Tipps durch und geht nach 6,5 s; stumm bleibt Goch an keiner Station.
-  function wortPlatz() {
-    for (const platz of PLAETZE) {
-      wort.dataset.platz = platz;
-      const r = wort.getBoundingClientRect();
-      if (r.left >= 4 && r.top >= 4 && frei(r)) return true;
+  // Wie viel Text liegt unter der Fläche (px²)? Gemessen an den Zeilen selbst, nicht an den Kästen der Absätze.
+  function textDarunter(z) {
+    let summe = 0; const zeile = document.createRange();
+    for (const e of document.querySelectorAll('main :is(h1, h2, h3, h4, p, li, dt, dd, summary, label, figcaption, td, th)')) {
+      const k = e.getBoundingClientRect();
+      if (!k.width || k.bottom <= z.top || k.top >= z.bottom || k.right <= z.left || k.left >= z.right || panel.contains(e) || mini.contains(e)) continue;
+      zeile.selectNodeContents(e);
+      for (const r of zeile.getClientRects()) summe += Math.max(0, Math.min(r.right, z.right) - Math.max(r.left, z.left)) * Math.max(0, Math.min(r.bottom, z.bottom) - Math.max(r.top, z.top));
     }
-    wort.dataset.platz = '';
-    return false;
+    return summe;
+  }
+  // Freier Rand rechts neben dem Inhalt: Dort verdeckt die Sprechblase gar nichts. 0, wenn er zu schmal ist.
+  function randBreite() {
+    const s = kandidat && kandidat.el, kasten = s && (s.closest('main > section') || s.closest('main'));
+    const b = kasten ? document.documentElement.clientWidth - kasten.getBoundingClientRect().right - 28 : 0; // 16 px zum Fenster, 12 px zum Inhalt
+    return b >= 150 ? Math.min(232, Math.floor(b)) : 0;
+  }
+  // Platz der Sprechblase: Sie verdeckt nichts Bedienbares und möglichst wenig Text. Ist kein Platz frei, nimmt sie den mit
+  // dem wenigsten Text darunter – sie lässt Tipps durch und geht nach 6,5 s oder beim Weiterlesen; stumm bleibt Goch an keiner Station.
+  function wortPlatz() {
+    const rand = randBreite(); let best = null, not = null;
+    wort.style.setProperty('--wort-rand', rand + 'px');
+    const setzen = platz => { const [art, px] = platz.split(' '); wort.dataset.platz = art; if (px) wort.style.setProperty('--wort-hoch', px + 'px'); };
+    for (const platz of PLAETZE) {
+      if (platz === 'rand' ? !rand : platz === 'unten' && !schmal.matches) continue;
+      setzen(platz);
+      const r = wort.getBoundingClientRect();
+      if (r.left < 4 || r.top < 4) continue;
+      const text = textDarunter(r);
+      if (!frei(r)) { if (!not || text < not.text) not = { platz, text }; continue; }
+      if (!best || text < best.text * .75) best = { platz, text }; // die Reihenfolge zählt: erst ein deutlich besserer Platz löst ab
+      if (!text) break;
+    }
+    setzen((best || not || { platz: '' }).platz);
+    return !!best;
   }
   function stationSagen(s) {
     if (!begleitet || kandidat !== s) return;
     if (!miniDa || mini.dataset.flug || weicht) { kandidatT = setTimeout(() => stationSagen(s), 400); return; } // er ist noch im Anflug oder macht gerade Platz
     wort.firstChild.textContent = t('gochWortWer'); wort.lastChild.textContent = stationText(s);
-    wort.hidden = false; wortPlatz();
+    wort.hidden = false; wortPlatz(); wortSeit = performance.now(); wortOrt = scrollY;
     // Er bleibt auf dem Ast sitzen (Robin, 12.11.2026): geflogen wird nur beim Astwechsel und beim Wechsel der Seite
     void wort.offsetWidth; wort.classList.add('da'); mini.classList.add('sagt'); // solange er etwas sagt, ruht „Platz machen“
     clearTimeout(wortT); wortT = setTimeout(wortAus, 6500);
   }
+  let wortSeit = 0, wortOrt = 0;
   function stationPruefen() {
     const s = stationJetzt();
     if (s !== kandidat) {
@@ -529,6 +557,8 @@
       kandidat = s; clearTimeout(kandidatT); wortAus();
       if (s) kandidatT = setTimeout(() => stationSagen(s), 300);
     }
+    // Liest der Besucher weiter (gut zwei Sekunden Zeit zum Lesen, dann ein Viertel der Fensterhöhe gescrollt), macht die Sprechblase Platz
+    if (!wort.hidden && performance.now() - wortSeit > 2200 && Math.abs(scrollY - wortOrt) > innerHeight * .25) wortAus();
     if (!wort.hidden && !frei(wort.getBoundingClientRect())) wortPlatz(); // beim Scrollen liegt jetzt etwas darunter: Platz wechseln
     // Er bleibt sitzen (Robin, 12.11.2026: „Der kleine Goch ist einfach da bis er mit Platz machen weggeschickt wird“): kein
     // Abflug, keine neue Höhe. Liegt unter ihm etwas Bedienbares – auch ein gewöhnlicher Verweis –, wird er durchlässig und

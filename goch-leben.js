@@ -26,14 +26,15 @@
 .leben-glied { transition: transform 70ms ease-out; will-change: transform; }
 .leben-teil { opacity: 1; }
 .leben-koerper { clip-path: inset(0 0 2.5% 0); }
-@keyframes leben-atmen { to { transform: scaleY(1.004) scaleX(.998); } }
+@keyframes leben-atmen { to { transform: scaleY(1.009) scaleX(.996); } }
 @media (prefers-reduced-motion: reduce) { .leben { display: none !important; } }`;
     document.head.append(s);
   }
 
   // Baut die Teile in `ziel` (Element über der Sitzpose, gleiche Breite). basis: Ordner des Figurenpakets.
   // sitzt(): darf sich die Figur gerade bewegen (Startseite: nicht im Flug). bereit(): Teile geladen, Sitzpose ausblenden.
-  function bauen({ ziel, basis, teile, breite, hoehe, sitzt = () => true, bereit = () => {} }) {
+  // federt: Elemente, die Vogel und Ast zusammen tragen; sie geben beim Knicks und im Wind gemeinsam nach (siehe federn).
+  function bauen({ ziel, basis, teile, breite, hoehe, sitzt = () => true, bereit = () => {}, federt = [] }) {
     regeln();
     const pz = (v, gesamt) => (v / gesamt * 100).toFixed(3) + '%';
     const ordner = basis + teile.ordner;
@@ -94,7 +95,26 @@
       if (!steuerung.kopf('blinzeln')) return;
       setTimeout(() => { if (!spricht) steuerung.kopf('rest'); }, 110);
     }
+    // Der Ast gibt nach (28.12.2026): Vogel und Ast bekommen dieselbe Verschiebung im selben Bild, die Füße bleiben also genau
+    // auf dem Ast. Eigene Eigenschaft `translate`, damit die transform-Werte von Flug und Landung unberührt bleiben.
+    let federn = [], windT = 0;
+    const ruhe = () => { federn.forEach(f => f.cancel()); federn = []; };
+    function nachgeben(werte, ms) {
+      if (!federt.length || !darf()) return;
+      ruhe();
+      const w = huelle.getBoundingClientRect().width, bilder = werte.map(v => ({ translate: '0 ' + (v * w).toFixed(2) + 'px' }));
+      const start = document.timeline && document.timeline.currentTime;
+      federn = federt.filter(e => e && e.animate).map(e => e.animate(bilder, { duration: ms, easing: 'ease-in-out' }));
+      if (start !== null && start !== undefined) federn.forEach(f => { f.startTime = start; });
+    }
+    // Ein leiser Windstoß, alle 8 bis 16 Sekunden; beim Sprechen und Zuhören ruht der Ast
+    function wind() {
+      clearTimeout(windT);
+      if (!an || !federt.length) return;
+      windT = setTimeout(() => { if (!spricht && !lauscht) nachgeben([0, .003, -.002, .0012, 0], 3600); wind(); }, zufall(8000, 16000));
+    }
     function knicksen() {
+      nachgeben([0, .0065, -.0035, .0016, -.0006, 0], 900);
       knicks.dataset.knickst = '1'; schwanzWinkel(-WS, 90);
       setTimeout(() => { delete knicks.dataset.knickst; }, 120);
       setTimeout(() => schwanzWinkel(0, 220), 170);
@@ -115,8 +135,9 @@
       // Schnabel- und Blinzelköpfe (erst mit der Stimme, goch-stimme.js posenLaden)
       posenLaden() { Object.values(koepfe).forEach(laden); },
       aktiv: () => aktiv,
-      start() { an = true; takt(); },
-      stopp() { an = false; clearTimeout(timer); kopfWinkel(0, 160); schwanzWinkel(0, 160); },
+      ruhe,
+      start() { an = true; takt(); wind(); },
+      stopp() { an = false; clearTimeout(timer); clearTimeout(windT); ruhe(); kopfWinkel(0, 160); schwanzWinkel(0, 160); },
       // Kopf in einer Pose zeigen ('rest', 'halb', 'offen', 'blinzeln'); false, wenn es den Kopf (noch) nicht gibt
       kopf(pose) {
         const img = koepfe[pose];
@@ -151,11 +172,13 @@
     const a = figur && figur.animation, t = a && a.teile, s = a && a.posen && a.posen.sitzend;
     if (!t || !s) return;
     const leben = bauen({ ziel: tilt, basis: wurzel + 'figuren/goch/', teile: t, breite: s.breite, hoehe: s.hoehe,
-      sitzt: () => scene.dataset.state === 'rest',
+      sitzt: () => scene.dataset.state === 'rest', federt: [scene.querySelector('.bird-move'), scene.querySelector('.branch')],
       // war die Stimme schon vor der Landung an (ganze Schnabelposen angefordert), gleich auch die Schnabelköpfe laden
       bereit: () => { scene.dataset.leben = '1'; if (scene.querySelector('.bird-mund[src]')) leben.posenLaden(); } });
     scene.__gochLeben = leben;
     // Zuhören (goch-stimme.js setzt data-lauscht, solange keine eigene Pose dafür da ist)
+    // Hebt er ab, endet das Nachgeben sofort: Der Flug beginnt immer genau auf dem Ast
+    new MutationObserver(() => { if (scene.dataset.state !== 'rest') leben.ruhe(); }).observe(scene, { attributes: true, attributeFilter: ['data-state'] });
     new MutationObserver(() => leben.lauschen(!!scene.dataset.lauscht)).observe(scene, { attributes: true, attributeFilter: ['data-lauscht'] });
     let gestartet = false;
     const los = () => {
