@@ -27,7 +27,7 @@
 .leben-teil { opacity: 1; }
 .leben-teil[data-kopf="blinzeln"] { transition: opacity 60ms ease-in-out; }
 .leben-koerper { clip-path: inset(0 0 2.5% 0); }
-@keyframes leben-atmen { to { transform: scaleY(1.009) scaleX(.998); } }
+@keyframes leben-atmen { to { transform: scaleY(1.008) scaleX(.998); } }
 @media (prefers-reduced-motion: reduce) { .leben { display: none !important; } }`;
     document.head.append(s);
   }
@@ -101,7 +101,7 @@
     }
     function lauf(jetzt) {
       let rest = Math.min(.05, Math.max(0, jetzt - zuletzt) / 1000); zuletzt = jetzt;
-      F.neigung.ziel = F.kopf.ziel * .05; // mehr, und die Füße verlassen ihren Platz auf dem Ast
+      F.neigung.ziel = F.kopf.ziel * .03; // mehr, und die Füße verlassen ihren Platz auf dem Ast
       for (; rest > 0; rest -= 1 / 240) {
         F.ast.ziel = F.hocke.x * .009 + F.wind.x;
         Object.values(F).forEach(f => schritt(f, Math.min(rest, 1 / 240)));

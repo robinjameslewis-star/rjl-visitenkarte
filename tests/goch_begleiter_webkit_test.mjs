@@ -124,7 +124,7 @@ for (const breit of [false, true]) {
       lagen.push(punkte.map(i => { const r = i.getBoundingClientRect(); return [r.left - a.left, r.top - a.top]; }));
       if (kopf) koepfe.push(kopf.getBoundingClientRect().top - a.top);
       const t = now - start;
-      if (knicks) knicks.style.transform = t > 500 && t < 700 ? "rotate(-.3deg) scaleY(.964) skewX(1.1deg)" : ""; // tiefster Knicks samt Neigung (goch-leben.js, malen)
+      if (knicks) knicks.style.transform = t > 500 && t < 700 ? "scaleY(.964) skewX(1.1deg)" : ""; // tiefster Knicks (goch-leben.js, malen); den Kopf dreht der kleine Goch nicht selbst, also neigt er sich auch nicht
       if (kopf && t > 900 && t < 1300) kopf.style.transform = "rotate(5deg)";
       if (t < 1900) requestAnimationFrame(bild);
       else {
