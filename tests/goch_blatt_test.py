@@ -7,6 +7,7 @@ Voraussetzungen wie goch_stimme_test.py (Chrome, websockets, laufende Seite und 
 Aufruf:  python3 tests/goch_blatt_test.py http://localhost:8788/ http://localhost:8787 [Ordner für Bildschirmfotos]"""
 import asyncio, base64, json, os, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 import websockets
+from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
 FAKE = sys.argv[2].rstrip('/')
@@ -92,6 +93,7 @@ async def main():
                     await pump(0.25)
                 await pump(wait)
             async def klick(selector):  # echte Maus (Nutzergeste); meldet, wenn etwas anderes getroffen wird
+                await fenster_holen(ev, punkt, pump, selector)
                 box = await ev(f"(()=>{{const e=document.querySelector({json.dumps(selector)});e.scrollIntoView({{block:'nearest'}});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}})()")
                 ziel = await ev(f"(()=>{{const e=document.elementFromPoint({box[0]},{box[1]});const t=document.querySelector({json.dumps(selector)});return t.contains(e)?'':(e&&(e.id||e.className||e.tagName));}})()")
                 check(not ziel, f"Klick auf {selector} trifft das Ziel", ziel)
@@ -184,6 +186,24 @@ async def main():
                 # seit dem Begleiter mit Stationen (12.11.2026): Ohne offenes Gespräch begleitet der kleine Goch, ein Blatt gibt es nicht
                 check(not await klasse('goch-angeheftet') and await bis("document.documentElement.classList.contains('goch-begleitet') && getComputedStyle(document.getElementById('goch-mini')).display", lambda d: d == 'block') == 'block' and await ev("document.getElementById('goch').hidden"), "Gespräch zu: kein Blatt, der kleine Goch begleitet")
 
+            print("1b. Niedrige Bildschirme: Eingabefeld, Sprachknöpfe und X bleiben auch nach mehreren Antworten im Fenster")
+            for breite, hoehe in ((1366, 625), (1440, 720)):
+                await send("Emulation.setDeviceMetricsOverride", {"width": breite, "height": hoehe, "deviceScaleFactor": 1, "mobile": False})
+                await send("Emulation.setTouchEmulationEnabled", {"enabled": False, "maxTouchPoints": 1})
+                lage = """(()=>{const r=i=>document.getElementById(i).getBoundingClientRect(),h=innerHeight;
+                  return {x:Math.round(r('goch-close').top),senden:Math.round(h-r('goch-send').bottom),sprache:Math.round(h-r('goch-sprache').bottom),y:Math.round(scrollY),ast:!document.documentElement.classList.contains('goch-angeheftet')};})()"""
+                gut = lambda l: l['x'] >= 0 and l['senden'] >= 0 and l['sprache'] >= 0 and l['ast']
+                await goto(BASE + q(f'&t=b1b{hoehe}')); await ev("window.scrollTo(0,0)"); await klick('#scene')
+                l0 = await bis(lage, gut, 4)
+                check(gut(l0), f"{breite} × {hoehe}: beim Öffnen alles im Fenster, Goch bleibt am Ast", l0)
+                await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+                if await sichtbar('#goch-consent'): await klick('#goch-allow')
+                await pump(2.5)
+                for _ in range(3): await ev("window.Goch.ask('Woran arbeitet Robin gerade?')"); await pump(1.6)
+                l1 = await bis(lage, gut, 4)
+                check(gut(l1), f"{breite} × {hoehe}: nach vier Antworten auch", l1)
+                check(l1['y'] == l0['y'], "die Seite ist seit dem Öffnen nicht mehr gesprungen", [l0['y'], l1['y']])
+
             print("2. Handy: kleiner Goch mit Ast")
             await send("Emulation.setDeviceMetricsOverride", {"width": 375, "height": 667, "deviceScaleFactor": 2, "mobile": True})
             await send("Emulation.setTouchEmulationEnabled", {"enabled": True, "maxTouchPoints": 1})
@@ -192,7 +212,9 @@ async def main():
             await ev("window.scrollTo(0,0)"); await klick('#scene')
             await ev("window.scrollTo(0,700)"); await pump(0.3)
             await klick('#goch-laut'); await klick('#goch-stimme-allow'); await pump(0.6)
-            check(await klasse('goch-fokus') and not await klasse('goch-angeheftet'), "Handy: Gesprächsmodus wie bisher")
+            check(await klasse('goch-unterwegs') and not await klasse('goch-angeheftet'), "Handy: Mit der Stimme wird das Gespräch zur Leiste (seit 22.11.2026)")
+            await fenster_holen(ev, punkt, pump, '#goch-zur-seite')
+            check(await klasse('goch-fokus') and not await klasse('goch-angeheftet'), "Handy: Ein Tipp auf die Leiste holt den Gesprächsmodus wie bisher")
             await klick('#goch-zur-seite'); await pump(0.8)
             k = await bis(klein, lambda k: k['ruht'] and k['da'] and k['ast'])
             check(await klasse('goch-unterwegs') and k['da'] and k['ast'] and k['astBisRand'] and k['rand'] == 0 and k['neben'], "kleiner Goch sitzt auf seinem Ast vom rechten Rand, neben der Kapsel", k)

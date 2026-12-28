@@ -232,7 +232,7 @@ async def main():
 
             print("8. Sprachwahl")
             await klick('#k-sprachen button[data-lang="en"]'); await pump(2.5)
-            check(await ev("document.documentElement.lang") == 'en' and 'press the button' in await text('#k-anleitung') and await text('#k-rolle') == "Robin's robin", "Englisch nach Wahl")
+            check(await ev("document.documentElement.lang") == 'en' and 'press the button' in await text('#k-anleitung') and await text('#k-rolle') == "AI guide to the studio and its products", "Englisch nach Wahl")
 
             print("9. Kundenfigur als Logo: Texte aus der Redaktion, Signalton, Puls")
             dienst.terminate(); dienst.wait(); dienst = dienst_starten('kunde-test')

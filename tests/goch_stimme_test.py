@@ -15,6 +15,7 @@ Mikrofon: eine künstliche Stimme im Browser, die der Test mit window.__sprich e
 ihren Stream); Gochs Stimme ist ein kurzer Sinuston der Attrappe."""
 import asyncio, base64, io, json, math, os, re, struct, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request, wave
 import websockets
+from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
 FAKE = sys.argv[2].rstrip('/')
@@ -127,7 +128,11 @@ async def main():
                     if await ev("location.href.startsWith(" + json.dumps(BASE) + ") && document.readyState === 'complete'"): break
                     await pump(0.25)
                 await pump(wait)
+            async def tippen(x, y):
+                for art, taste in (("mouseMoved", {}), ("mousePressed", {"button": "left", "clickCount": 1}), ("mouseReleased", {"button": "left", "clickCount": 1})):
+                    await send("Input.dispatchMouseEvent", {"type": art, "x": x, "y": y, **taste})
             async def real_click(selector, hold=0):  # echte Maus: Nutzergeste für Ton (iOS-artige Freischaltung)
+                await fenster_holen(ev, tippen, pump, selector)
                 box = await ev(f"(()=>{{const e=document.querySelector({json.dumps(selector)});e.scrollIntoView({{block:'center'}});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}})()")
                 ziel = await ev(f"(()=>{{const e=document.elementFromPoint({box[0]},{box[1]});const t=document.querySelector({json.dumps(selector)});return t.contains(e)?'':(e&&(e.id||e.className||e.tagName));}})()")
                 if ziel: print(f"       Hinweis: Klick auf {selector} trifft {ziel}")
@@ -250,7 +255,11 @@ async def main():
             zz = await z(); b = await ev(bubbles)
             check(zz['start'] == starts4 and zz['speak'] == 0, "keine Stimme, auch keine Browserstimme", zz)
             check(b[-2].startswith('goch: Robin lernt') and b[-1] == NUR_CHAT, "Antwort als Text, danach der Hinweis „nur hier im Chat“", b[-1][:70])
-            check(await laut() == 'false' and await ev("document.activeElement.id") == 'goch-input', "Stimme schaltet sich ab, Eingabefeld bereit")
+            check(await laut() == 'false', "Stimme schaltet sich ab")
+            # In der Leiste steht kein Eingabefeld: Der Hinweis ist dort zu lesen, ein Tipp darauf holt das Fenster samt Feld
+            check('nur hier im Chat' in await ev("[...document.querySelectorAll('#goch-log .goch-bubble')].filter(e => e.getClientRects().length).map(e => e.textContent).join(' ')"), "der Hinweis ist zu sehen, auch in der Leiste")
+            await fenster_holen(ev, tippen, pump, '#goch-input')
+            check(await sichtbar('#goch-input') and await ev("document.activeElement.id") == 'goch-input', "Eingabefeld bereit (aus der Leiste mit einem Tipp)", await ev("document.activeElement.id"))
             await real_click('#goch-laut'); await pump(0.3)
             fake('/_modus?stimme=fehler')
             await ev("document.getElementById('goch-input').value='Woran arbeitet Robin?'; document.getElementById('goch-send').click()"); await pump(2)
@@ -353,7 +362,10 @@ async def main():
             check(len(fake('/_chats')) == n3 + 1 and fake('/_chats')[-1].get('anlass') == 'zurueck', "kommt näher und schaut her: Goch spricht an", fake('/_chats')[-1].get('anlass'))
             await ev("clearInterval(window.__gesicht)")
             await real_click('#goch-blick-an'); await pump(0.5)
-            check(await ev("!document.querySelector('#goch-kamera-platz iframe') && document.getElementById('goch-kamera-platz').hidden && !document.getElementById('scene').dataset.kamera"), "Blickkontakt aus: Rahmen und Vorschaubild weg")
+            t0 = time.time()  # der Rahmen geht kurz nach dem „stopp“ an die Kamera, unter Last etwas später
+            while time.time() - t0 < 5 and await ev("!!document.querySelector('#goch-kamera-platz iframe')"): await pump(0.1)
+            aus = await ev("({rahmen: !!document.querySelector('#goch-kamera-platz iframe'), platz: !document.getElementById('goch-kamera-platz').hidden, kamera: document.getElementById('scene').dataset.kamera || '', schalter: document.getElementById('goch-blick-an').getAttribute('aria-pressed'), lage: document.documentElement.className})")
+            check(not aus['rahmen'] and not aus['platz'] and not aus['kamera'], "Blickkontakt aus: Rahmen und Vorschaubild weg", {**aus, 'wartezeit': round(time.time() - t0, 1)})
             await pump(1.0)
             print("6g. Stimme gestört mitten im Gespräch: Mikrofon und Kamera aus, weiter nur im Chat")
             await real_click('#goch-blick-an')
@@ -464,10 +476,11 @@ async def main():
             await goto(BASE + q('&t=13'), wait=2.5)
             await ev("window.scrollTo(0,0)"); await real_click('#scene'); await real_click('#goch-mikro-an'); await real_click('#goch-stimme-allow')
             fits = await ev("(()=>{const p=document.getElementById('goch').getBoundingClientRect();return p.left>=0&&p.right<=innerWidth&&p.bottom<=innerHeight&&getComputedStyle(document.getElementById('goch')).position==='fixed';})()")
-            check(fits and await sichtbar('#goch-mikro'), "Blatt am unteren Rand mit Mikrofonknopf, passt auf den Bildschirm")
+            check(fits and await sichtbar('#goch-l-mikro') and await ev("document.getElementById('goch-l-mikro').getAttribute('aria-pressed')") == 'true', "Leiste am unteren Rand mit Mikrofonknopf, passt auf den Bildschirm")
             await shot("05_handy")
+            await fenster_holen(ev, tippen, pump, '#goch-mikro-knopf'); await pump(0.6)
             print("13b. Gesprächsmodus auf dem Handy: Goch im Fokus, zeigt eine Stelle, kommt zurück")
-            check(await ev("document.documentElement.classList.contains('goch-fokus')"), "Sprechmodus an: Goch rückt in den Fokus")
+            check(await ev("document.documentElement.classList.contains('goch-fokus')"), "Tipp auf die Leiste im Sprechmodus: Goch rückt in den Fokus")
             gross = await ev("""(()=>{const s=document.getElementById('scene'),r=s.getBoundingClientRect(),p=document.getElementById('goch').getBoundingClientRect();return {fest:getComputedStyle(s).position==='fixed',imFenster:r.top>=0,ueberBlatt:Math.round(p.top-r.bottom),frei:s.contains(document.elementFromPoint(r.left+r.width*.35,r.top+r.height*.4))};})()""")
             check(gross['fest'] and gross['imFenster'] and gross['frei'] and -26 <= gross['ueberBlatt'] <= 40, "Goch sitzt groß direkt über dem Blatt (seit 11.11.2026, vorher fest oben), nicht vom Gespräch verdeckt", gross)
             check(await ev("getComputedStyle(document.documentElement).overflow") == 'hidden' and await sichtbar('#goch-zur-seite'), "Seite steht still, „Seite ansehen“ da")

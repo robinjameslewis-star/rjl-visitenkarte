@@ -7,6 +7,7 @@ Voraussetzungen wie goch_stimme_test.py (Chrome, websockets, laufende Seite und 
 Aufruf:  python3 tests/goch_seite_test.py http://localhost:8788/ http://localhost:8787 [Ordner für Bildschirmfotos]"""
 import asyncio, base64, json, os, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 import websockets
+from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
 FAKE = sys.argv[2].rstrip('/')
@@ -98,6 +99,7 @@ async def main():
                     await pump(0.25)
                 await pump(wait)
             async def klick(selector):  # echte Maus (Nutzergeste); meldet, wenn etwas anderes getroffen wird
+                await fenster_holen(ev, punkt, pump, selector)
                 box = await ev(f"(()=>{{const e=document.querySelector({json.dumps(selector)});e.scrollIntoView({{block:'nearest'}});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}})()")
                 ziel = await ev(f"(()=>{{const e=document.elementFromPoint({box[0]},{box[1]});const t=document.querySelector({json.dumps(selector)});return t.contains(e)?'':(e&&(e.id||e.className||e.tagName));}})()")
                 check(not ziel, f"Klick auf {selector} trifft das Ziel", ziel)
@@ -216,6 +218,8 @@ async def main():
                         await shot(f"unterseite_{name}_offen")
                         if mobil:
                             await klick('#goch-laut'); await pump(0.6)
+                            check(await klasse('goch-unterwegs'), "„Goch spricht“ am Handy: zuerst die Leiste (seit 22.11.2026)")
+                            await fenster_holen(ev, punkt, pump, '#goch-zur-seite'); await pump(0.6)
                             o = await ev("""(()=>{const s=document.getElementById('scene'),r=s.getBoundingClientRect(),p=document.getElementById('goch').getBoundingClientRect();return {fest:getComputedStyle(s).position==='fixed',imFenster:r.top>=0,ueberBlatt:Math.round(p.top-r.bottom),frei:s.contains(document.elementFromPoint(r.left+r.width*.35,r.top+r.height*.4))};})()""")
                             check(await klasse('goch-fokus') and o['fest'] and o['imFenster'] and o['frei'] and -26 <= o['ueberBlatt'] <= 40, "„Goch spricht“ am Handy: Goch groß, direkt über dem Blatt, nicht verdeckt", o)
                             await shot(f"unterseite_{name}_fokus")
@@ -303,7 +307,9 @@ async def main():
             await ev("window.scrollTo(0,0)"); await bis("document.getElementById('scene').dataset.state", lambda x: x == 'rest'); await klick('#scene')
             check(len(await ev(bubbles)) == 3, "der Verlauf ist beim Öffnen da")
             await klick('#goch-laut'); await klick('#goch-stimme-allow'); await pump(0.6)
-            check(await klasse('goch-fokus'), "„Goch spricht“ an: großer Goch")
+            check(await klasse('goch-unterwegs'), "„Goch spricht“ an: zuerst die Leiste (seit 22.11.2026)")
+            await fenster_holen(ev, punkt, pump, '#goch-zur-seite')
+            check(await klasse('goch-fokus'), "ein Tipp auf die Leiste: großer Goch")
             await goto(BASE + 'blog/' + q('&merken=1&t=h3')); check(await bereit(), "Seite 3 mit Sprachmodus: Goch ist da")
             kap = await bis("[document.documentElement.classList.contains('goch-unterwegs'), document.documentElement.classList.contains('goch-fokus'), !document.getElementById('goch').hidden, Math.round(document.getElementById('goch').getBoundingClientRect().height)]", lambda k: k[0], 6)
             check(kap[0] and not kap[1] and kap[2] and kap[3] <= 130 and (await z())['gum'] == 0, "mit Sprachmodus: Goch ist als Leiste wieder da (am Handy zweizeilig), nicht groß, kein Mikrofon", kap)
