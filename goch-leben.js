@@ -1,6 +1,7 @@
 // Goch lebt (Robin, 24.10.2026): Kopf und Schwanz sind eigene Teile aus der Sitzpose (tools/figur-teile.py, figur.json
-// animation.teile). Die Seite bewegt sie einzeln wie bei einem echten Rotkehlchen: kurze, ruckartige Kopfbewegungen mit
-// Pausen, Knicksen mit Schwanzzucken, Blinzeln, kaum sichtbares Atmen. Schnabel und Blinzeln wechseln nur den Kopf. Nur transform
+// animation.teile). Die Seite bewegt sie einzeln: Kopfdrehen mit Pausen, Knicksen mit Schwanzzucken, Blinzeln, leises Atmen.
+// Seit 28.12.2026 (Robin) weich: Jede Bewegung ist eine Feder, die sanft anläuft und ausschwingt, statt eines festen Rucks;
+// dazwischen sitzt Goch still. Schnabel und Blinzeln wechseln nur den Kopf. Nur transform, translate
 // und opacity (Grafikkarte, kein Video). Die Teile laden erst, wenn Goch sitzt (rund 90 KB, Schnabelköpfe erst mit der
 // Stimme); bis dahin, ohne Skript und bei reduzierter Bewegung bleibt die Sitzpose. Startseite: baut sich selbst in
 // #scene; Messegerät: figur.js ruft GochLeben.bauen.
@@ -19,21 +20,32 @@
     s.id = 'goch-leben-css';
     s.textContent = `
 .leben { position: absolute; left: 0; top: 0; width: 100%; display: none; pointer-events: none; transform-origin: 44% 94%; }
-.leben[data-an] { display: block; animation: leben-atmen 1.5s ease-in-out infinite alternate; }
+.leben[data-an] { display: block; animation: leben-atmen 2.1s ease-in-out infinite alternate; }
 .leben-knicks, .leben-glied, .leben-teil { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; }
-.leben-knicks { transform-origin: 44% 94%; transition: transform 170ms ease-out; }
-.leben-knicks[data-knickst] { transform: scaleY(.965) skewX(1.2deg); transition: transform 100ms ease-in; }
-.leben-glied { transition: transform 70ms ease-out; will-change: transform; }
+.leben-knicks { transform-origin: 44% 94%; }
+.leben-knicks, .leben-glied { will-change: transform; }
 .leben-teil { opacity: 1; }
+.leben-teil[data-kopf="blinzeln"] { transition: opacity 60ms ease-in-out; }
 .leben-koerper { clip-path: inset(0 0 2.5% 0); }
-@keyframes leben-atmen { to { transform: scaleY(1.009) scaleX(.996); } }
+@keyframes leben-atmen { to { transform: scaleY(1.009) scaleX(.998); } }
 @media (prefers-reduced-motion: reduce) { .leben { display: none !important; } }`;
     document.head.append(s);
   }
 
+  // Eine Feder mit sanftem Anlauf: Erst wird das Ziel geglättet (`lauf`, Sekunden), dann folgt ihm die Feder. omega: Tempo,
+  // daempfung: 1 kommt ohne Nachschwingen an, darunter schwingt sie nach. genug: ab dieser Abweichung steht sie still.
+  const feder = (omega, daempfung, lauf, genug) => ({ x: 0, v: 0, z: 0, ziel: 0, omega, daempfung, lauf, genug });
+  function schritt(f, dt) {
+    f.z += (f.ziel - f.z) * Math.min(1, dt / f.lauf);
+    f.v += (f.omega * f.omega * (f.z - f.x) - 2 * f.daempfung * f.omega * f.v) * dt;
+    f.x += f.v * dt;
+  }
+  const still = f => Math.abs(f.ziel - f.x) < f.genug && Math.abs(f.v) < f.genug * f.omega;
+  const grenze = (x, w) => Math.max(-w, Math.min(w, x));
+
   // Baut die Teile in `ziel` (Element über der Sitzpose, gleiche Breite). basis: Ordner des Figurenpakets.
   // sitzt(): darf sich die Figur gerade bewegen (Startseite: nicht im Flug). bereit(): Teile geladen, Sitzpose ausblenden.
-  // federt: Elemente, die Vogel und Ast zusammen tragen; sie geben beim Knicks und im Wind gemeinsam nach (siehe federn).
+  // federt: Elemente, die Vogel und Ast zusammen tragen; sie geben beim Knicks und im Wind gemeinsam nach.
   function bauen({ ziel, basis, teile, breite, hoehe, sitzt = () => true, bereit = () => {}, federt = [] }) {
     regeln();
     const pz = (v, gesamt) => (v / gesamt * 100).toFixed(3) + '%';
@@ -69,15 +81,47 @@
 
     const W = teile.kopf.winkel || 6, WS = teile.schwanz.winkel || 8;
     let aktiv = false, an = false, timer = 0, basisWinkel = 0, lauscht = false, spricht = false, pegel = 0;
-    const kopfWinkel = (grad, ms) => { kopf.style.transitionDuration = ms + 'ms'; kopf.style.transform = 'rotate(' + grad.toFixed(2) + 'deg)'; };
-    const schwanzWinkel = (grad, ms) => { schwanz.style.transitionDuration = ms + 'ms'; schwanz.style.transform = 'rotate(' + grad.toFixed(2) + 'deg)'; };
+    const F = {
+      kopf: feder(15, .78, .055, .01),      // Grad; gut 0,3 s bis zum neuen Blick
+      neigung: feder(7, .9, .09, .005),     // Grad; der Körper folgt dem Kopf ein wenig und etwas später
+      schwanz: feder(17, .55, .04, .01),    // Grad; schwingt einmal nach
+      hocke: feder(13, .62, .05, .001),     // Knicks: 0 steht, 1 geduckt
+      wind: feder(3, .9, .2, .00005),       // Anteil der Vogelbreite
+      ast: feder(9.5, .22, .06, .00005),    // Anteil der Vogelbreite; wippt aus
+    };
+    // Alle Federn in einem Bild: Vogel und Ast bekommen denselben Weg (`translate`, damit transform von Flug und Landung
+    // unberührt bleibt), die Füße bleiben also genau auf dem Ast. Steht alles still, läuft nichts.
+    let laeuft = 0, zuletzt = 0, breitePx = 0;
+    function malen() {
+      kopf.style.transform = 'rotate(' + grenze(F.kopf.x, W).toFixed(2) + 'deg)';
+      schwanz.style.transform = 'rotate(' + grenze(F.schwanz.x, WS).toFixed(2) + 'deg)';
+      knicks.style.transform = `rotate(${F.neigung.x.toFixed(3)}deg) scaleY(${(1 - .036 * F.hocke.x).toFixed(4)}) skewX(${(1.1 * F.hocke.x).toFixed(3)}deg)`;
+      const weg = F.ast.x ? '0 ' + (F.ast.x * breitePx).toFixed(2) + 'px' : '';
+      federt.forEach(e => { if (e) e.style.translate = weg; });
+    }
+    function lauf(jetzt) {
+      let rest = Math.min(.05, Math.max(0, jetzt - zuletzt) / 1000); zuletzt = jetzt;
+      F.neigung.ziel = F.kopf.ziel * .05; // mehr, und die Füße verlassen ihren Platz auf dem Ast
+      for (; rest > 0; rest -= 1 / 240) {
+        F.ast.ziel = F.hocke.x * .009 + F.wind.x;
+        Object.values(F).forEach(f => schritt(f, Math.min(rest, 1 / 240)));
+      }
+      const fertig = Object.values(F).every(still);
+      if (fertig) Object.values(F).forEach(f => { f.x = f.z = f.ziel; f.v = 0; });
+      if (fertig && !F.hocke.ziel && !F.wind.ziel) F.ast.x = F.ast.z = F.ast.ziel = 0;
+      malen();
+      laeuft = fertig ? 0 : requestAnimationFrame(lauf);
+    }
+    function los() { if (!laeuft) { zuletzt = performance.now(); breitePx = huelle.offsetWidth; laeuft = requestAnimationFrame(lauf); } }
+    const kopfWinkel = grad => { F.kopf.ziel = grenze(grad, W); los(); };
+    const schwanzWinkel = grad => { F.schwanz.ziel = grenze(grad, WS); los(); };
     const laden = img => {
       if (!img.getAttribute('src')) img.src = img.dataset.src;
       return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
     };
     const darf = () => aktiv && an && !ruhig.matches && !document.hidden && sitzt();
 
-    // Ruheverhalten: alle ein bis drei Sekunden eine kleine Handlung – meist ein Kopfruck (schnell hin, dann still),
+    // Ruheverhalten: alle ein bis drei Sekunden eine kleine Handlung – meist ein neuer Blick (weich hin, dann still),
     // manchmal ein Knicks mit gehobenem Schwanz, ein Schwanzzucken oder ein Blinzeln, oft gar nichts.
     function takt() {
       clearTimeout(timer);
@@ -86,42 +130,39 @@
     }
     function handlung() {
       const r = Math.random();
-      if (r < .48) { basisWinkel = Math.random() < .3 ? 0 : zufall(-W, W * .6); kopfWinkel(basisWinkel, 70); }
+      if (r < .48) { basisWinkel = Math.random() < .3 ? 0 : zufall(-W, W * .6); kopfWinkel(basisWinkel); }
       else if (r < .64) knicksen();
       else if (r < .82) schwanzZucken(Math.random() < .3);
       else if (r < .94) blinzeln();
     }
     function blinzeln() {
       if (!steuerung.kopf('blinzeln')) return;
-      setTimeout(() => { if (!spricht) steuerung.kopf('rest'); }, 110);
+      setTimeout(() => { if (!spricht) steuerung.kopf('rest'); }, 130);
     }
-    // Der Ast gibt nach (28.12.2026): Vogel und Ast bekommen dieselbe Verschiebung im selben Bild, die Füße bleiben also genau
-    // auf dem Ast. Eigene Eigenschaft `translate`, damit die transform-Werte von Flug und Landung unberührt bleiben.
-    let federn = [], windT = 0;
-    const ruhe = () => { federn.forEach(f => f.cancel()); federn = []; };
-    function nachgeben(werte, ms) {
-      if (!federt.length || !darf()) return;
-      ruhe();
-      const w = huelle.getBoundingClientRect().width, bilder = werte.map(v => ({ translate: '0 ' + (v * w).toFixed(2) + 'px' }));
-      const start = document.timeline && document.timeline.currentTime;
-      federn = federt.filter(e => e && e.animate).map(e => e.animate(bilder, { duration: ms, easing: 'ease-in-out' }));
-      if (start !== null && start !== undefined) federn.forEach(f => { f.startTime = start; });
+    // Hebt er ab, endet Knicks und Nachgeben sofort
+    let windT = 0, stoss = [], knicksT = [];
+    function ruhe() {
+      [...stoss, ...knicksT].forEach(clearTimeout); delete knicks.dataset.knickst;
+      [F.hocke, F.schwanz, F.wind, F.ast].forEach(f => { f.x = f.v = f.z = f.ziel = 0; });
+      malen();
     }
     // Ein leiser Windstoß, alle 8 bis 16 Sekunden; beim Sprechen und Zuhören ruht der Ast
     function wind() {
       clearTimeout(windT);
       if (!an || !federt.length) return;
-      windT = setTimeout(() => { if (!spricht && !lauscht) nachgeben([0, .003, -.002, .0012, 0], 3600); wind(); }, zufall(8000, 16000));
+      windT = setTimeout(() => {
+        if (darf() && !spricht && !lauscht) stoss = [[0, .0035], [1100, -.0022], [2100, .001], [2900, 0]].map(([ms, z]) => setTimeout(() => { F.wind.ziel = z; los(); }, ms));
+        wind();
+      }, zufall(8000, 16000));
     }
     function knicksen() {
-      nachgeben([0, .0065, -.0035, .0016, -.0006, 0], 900);
-      knicks.dataset.knickst = '1'; schwanzWinkel(-WS, 90);
-      setTimeout(() => { delete knicks.dataset.knickst; }, 120);
-      setTimeout(() => schwanzWinkel(0, 220), 170);
+      knicksT.forEach(clearTimeout);
+      knicks.dataset.knickst = '1'; F.hocke.ziel = 1; schwanzWinkel(-WS * .9);
+      knicksT = [setTimeout(() => { delete knicks.dataset.knickst; F.hocke.ziel = 0; los(); }, 210), setTimeout(() => schwanzWinkel(0), 290)];
     }
     function schwanzZucken(doppelt) {
-      schwanzWinkel(-zufall(WS * .5, WS), 70);
-      setTimeout(() => { schwanzWinkel(0, 170); if (doppelt) setTimeout(() => schwanzZucken(false), 230); }, 110);
+      schwanzWinkel(-zufall(WS * .5, WS * .9));
+      setTimeout(() => { schwanzWinkel(0); if (doppelt) setTimeout(() => schwanzZucken(false), 330); }, 190);
     }
 
     const steuerung = {
@@ -137,12 +178,13 @@
       aktiv: () => aktiv,
       ruhe,
       start() { an = true; takt(); wind(); },
-      stopp() { an = false; clearTimeout(timer); clearTimeout(windT); ruhe(); kopfWinkel(0, 160); schwanzWinkel(0, 160); },
+      stopp() { an = false; clearTimeout(timer); clearTimeout(windT); ruhe(); kopfWinkel(0); schwanzWinkel(0); },
       // Kopf in einer Pose zeigen ('rest', 'halb', 'offen', 'blinzeln'); false, wenn es den Kopf (noch) nicht gibt
       kopf(pose) {
         const img = koepfe[pose];
         if (!aktiv || !img || !img.complete || !img.naturalWidth) return false;
-        Object.values(koepfe).forEach(i => { i.style.opacity = i === img ? '1' : '0'; });
+        // Beim Blinzeln bleibt der offene Kopf darunter stehen: Das Lid blendet weich darüber, ohne dass der Hals durchscheint
+        Object.values(koepfe).forEach(i => { i.style.opacity = i === img || (pose === 'blinzeln' && i === koepfe.rest) ? '1' : '0'; });
         return true;
       },
       // Mit der Stimme nickt der Kopf leicht (je Bild, goch-audio.js bewegung)
@@ -150,11 +192,11 @@
         if (!darf()) return;
         spricht = true;
         pegel = pegel * .7 + rms * .3;
-        kopfWinkel(basisWinkel * .4 - Math.min(2.5, pegel * 14), 80);
+        kopfWinkel(basisWinkel * .4 - Math.min(2.5, pegel * 14));
       },
-      ende() { spricht = false; pegel = 0; if (aktiv) kopfWinkel(lauscht ? -W * .7 : basisWinkel * .4, 160); },
+      ende() { spricht = false; pegel = 0; if (aktiv) kopfWinkel(lauscht ? -W * .7 : basisWinkel * .4); },
       // Zuhören: Kopf aufmerksam leicht gesenkt
-      lauschen(ja) { lauscht = !!ja; if (aktiv && !ruhig.matches) kopfWinkel(lauscht ? -W * .7 : 0, 120); },
+      lauschen(ja) { lauscht = !!ja; if (aktiv && !ruhig.matches) kopfWinkel(lauscht ? -W * .7 : 0); },
     };
     return steuerung;
   }

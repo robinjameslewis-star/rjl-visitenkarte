@@ -103,7 +103,7 @@ async def main():
                        " ursprung: l ? getComputedStyle(l.querySelector('.leben-knicks')).transformOrigin : '',"
                        " breite: l ? l.offsetWidth : 0, hoehe: l ? l.offsetHeight : 0, restBreite: s.querySelector('.bird-rest').offsetWidth }; })()")
             protokoll = ("window.__leben = []; (() => { const s = document.getElementById('scene'), k = s.querySelector('.leben-kopf'), sw = s.querySelector('.leben-schwanz'), n = s.querySelector('.leben-knicks');"
-                         " setInterval(() => __leben.push([k.style.transform, sw.style.transform, n.dataset.knickst || '', ([...k.querySelectorAll('img')].find(i => i.style.opacity === '1') || {}).dataset?.kopf || '']), 40); })(); true")
+                         " setInterval(() => __leben.push([k.style.transform, sw.style.transform, n.dataset.knickst || '', ([...k.querySelectorAll('img')].reverse().find(i => i.style.opacity === '1') || {}).dataset?.kopf || '']), 40); })(); true")
 
             await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable")
             await viewport(1280, 900)
