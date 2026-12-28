@@ -15,7 +15,9 @@ let fails = 0;
 const check = (ok, label, info) => { console.log((ok ? "  ok   " : "  FAIL ") + label + (info !== undefined ? " (" + (typeof info === "string" ? info : JSON.stringify(info)) + ")" : "")); if (!ok) fails++; };
 const TASTE = p => p.evaluate(() => { const m = document.getElementById("goch-mini"), t = document.getElementById("goch-platz"), r = t.getBoundingClientRect(), w = document.querySelector(".goch-mini-wort"), wr = w.getBoundingClientRect();
           const da = getComputedStyle(t).display !== "none" && r.width > 0, oben = da && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          const blase = !w.hidden && w.classList.contains("da") && wr.right > r.left && wr.left < r.right && wr.bottom > r.top && wr.top < r.bottom;
+          // Platz „unten“ (28.12.2026): Die Sprechblase umschließt die Taste; dann darf sie nur deren Fläche nicht mit Text belegen
+          const zeile = document.createRange(); zeile.selectNodeContents(w); const text = w.dataset.platz === "unten" ? [...zeile.getClientRects()].filter(k => k.width < wr.width - 4 && k.right > r.left && k.left < r.right && k.bottom > r.top && k.top < r.bottom).length : 1;
+          const blase = text > 0 && !w.hidden && w.classList.contains("da") && wr.right > r.left && wr.left < r.right && wr.bottom > r.top && wr.top < r.bottom;
           const vogel = m.querySelector(".goch-mini-tier").getBoundingClientRect(), ueberVogel = r.right > vogel.left + vogel.width * .236;
           return { da, trifft: oben === t, durch: m.classList.contains("platz-durch"), h: Math.round(r.height), imBild: r.left >= 0 && r.bottom <= innerHeight, blase, ueberVogel, sagt: m.classList.contains("sagt") }; });
 const q = "?goch=" + encodeURIComponent(attrappe + "/chat") + "&stimme=an&zwitschertakt=60000&zeit=2026-11-11T12:00";
@@ -122,7 +124,7 @@ for (const breit of [false, true]) {
       lagen.push(punkte.map(i => { const r = i.getBoundingClientRect(); return [r.left - a.left, r.top - a.top]; }));
       if (kopf) koepfe.push(kopf.getBoundingClientRect().top - a.top);
       const t = now - start;
-      if (knicks) { if (t > 500 && t < 700) knicks.dataset.knickst = "1"; else delete knicks.dataset.knickst; }
+      if (knicks) knicks.style.transform = t > 500 && t < 700 ? "scaleY(.964) skewX(1.1deg)" : ""; // tiefster Knicks (goch-leben.js, malen); den Kopf dreht der kleine Goch nicht selbst, also neigt er sich auch nicht
       if (kopf && t > 900 && t < 1300) kopf.style.transform = "rotate(5deg)";
       if (t < 1900) requestAnimationFrame(bild);
       else {
@@ -142,7 +144,7 @@ for (const breit of [false, true]) {
   // Keine stumme Station: alle Abschnitte der Startseite hinunter und wieder hinauf, je Abschnitt eine Sprechblase
   {
     const starts0 = (await stand(p)).starts; // Flüge bis hierher: die Übergabe hin, zurück und wieder hin
-    const WEG = [["#workshops", .75, "Werkzeuge"], ["#workshops", .4, "leitet Robin"], ["#workshop-e-rechnung", .4, "führe ich"], ["#blog", .4, "Freitag"], ["#newsletter", .4, "per E-Mail"],
+    const WEG = [["#workshops", .75, "Werkzeuge"], ["#workshops", .4, "leitet Robin"], ["#workshop-e-rechnung", .4, "führe ich"], ["#blog", .4, "im Monat"], ["#newsletter", .4, "per E-Mail"],
       ["#ueber-mich", .4, "entwickelt Werkzeuge"], ["section.contact", .4, "Gespräch mit Robin"], ["#nachricht", .4, "antwortet"], ["#anbieter", .4, "vorstellen"]];
     const da = await p.evaluate(w => w.map(([z]) => { const e = document.querySelector(z); return !!e && !e.hidden; }), WEG);
     const weg = WEG.filter((_, i) => da[i]);
