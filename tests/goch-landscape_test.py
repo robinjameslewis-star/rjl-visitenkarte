@@ -1,4 +1,4 @@
-"""Regressionsprüfung: tiefer Anflug, konstante Nachtfilter und mobiles Chatfenster über Kalender.
+"""Regressionsprüfung: tiefer Anflug, gleichbleibender Nachtfilter am Ast, Goch hell, und mobiles Chatfenster über Kalender.
 Aufruf: python3 tests/goch-landscape_test.py http://127.0.0.1:8788 /tmp/goch-reparatur
 Chrome + websockets; Kalender wird lokal als iframe nachgebildet, keine Fremdanfrage.
 """
@@ -47,9 +47,10 @@ async def main():
       if mode=='an' and t in [700,1600,2600,5200]:await shot(f'{width}-nacht-{t}')
      assert states[-1]['state']=='rest'
      if mode=='an':
-      assert all(len(set(s['filter']+[s['branch']]))==1 for s in states),states
+      # Seit 03.11.2026 (Robin): nachts wird nur der Ast dunkler, Goch bleibt hell – im Anflug wie im Sitzen
+      assert all(set(s['filter'])=={'none'} for s in states),states
       assert all(s['move']=='none' for s in states)
-      assert all('brightness(0.6)' in s['filter'][0] for s in states)
+      assert len({s['branch'] for s in states})==1 and 'brightness(0.6)' in states[0]['branch'],states
       assert states[0]['route']=='under-branch'
      else:assert states[0]['route']==''
      # Lokaler Kalender mit eigenem Stacking Context, wie bei einer Einbettung.

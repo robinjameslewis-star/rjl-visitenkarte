@@ -1005,6 +1005,10 @@ wenn die Datenschutztexte freigegeben und Stimme und Spracheingabe in der Redakt
 - **Weicher bewegt (28.12.2026, `goch-leben.js`):** Kopf, Körper, Schwanz, Knicks und Ast sind Federn (`F`), die sanft anlaufen und
   ausschwingen, statt fester Übergänge. Vogel und Ast bekommen im selben Bild denselben Weg (`translate`), die Füße bleiben also
   auf dem Ast. Steht alles still, läuft kein Bild. Bei reduzierter Bewegung bleibt die Sitzpose.
+- **Gespräch bleibt im Fenster (28.12.2026, `goch.js`, `imBild`):** Am Rechner hängt das Gespräch an Gochs Ast. Auf niedrigen
+  Bildschirmen rückt die Seite beim Öffnen so weit, dass Eingabefeld und Sprachknöpfe sichtbar bleiben, auch nach vielen Antworten.
+- **Tests und Gesprächsleiste (28.12.2026):** `tests/goch_fenster.py` tippt wie ein Besucher zuerst auf die Leiste, wenn ein Knopf
+  im Fenster liegt. Jeder Test braucht seinen eigenen Ersatz-Worker; unter Last nicht mehr als drei zugleich.
 - **Gochs Studiowissen (02.12.2026).** Goch erklärt Werkzeuge, individuelle Lösungen und Workshops. Der freigegebene Auszug aus „Über mich“ erklärt Robins beruflichen Hintergrund, Beispiele aus dem Arbeitsalltag und Gochs Namen. Der Worker liest deutsche Angebotsseiten aus der Sitemap und kennt ihre englischen Zieladressen. Die Kopie in `content:studio-v1:seiten` wird nach sechs Stunden im Hintergrund aktualisiert. „Jetzt neu einlesen“ in der Redaktion stößt die Aktualisierung direkt an. Tests in `tests/goch_seitenwissen_test.mjs`.
 - **Clips mit Goch (24.10.2026, `tools/goch-clip.py`):** aus einem Drehbuch (JSON: Sätze, Aussprache, Karten,
   Kopfhaltung) ein MP4 in 4:5 – jeder Satz einzeln vertont über die Attrappe (`POST /_vertonen`, Stimme aus

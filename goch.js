@@ -194,19 +194,31 @@
       panel.style.maxHeight = Math.max(mindesthoehe(), 240, Math.min(560, nameBox.top + scrollY - 24)) + 'px';
     }
   }
+  // Am Rechner hängt das Gespräch an Gochs Ast und wächst nach unten. Auf niedrigen Bildschirmen rutschte das Eingabefeld
+  // unter den Fensterrand (28.12.2026): Beim Öffnen rückt die Seite so weit, dass Feld und Sprachknöpfe auch in voller Höhe
+  // hineinpassen, danach nur noch, wenn sie fehlen. Nicht weiter, sonst verlöre Goch den Kopf: Die Fußnote darf unter den Rand
+  // reichen. Der Kopf des Fensters mit dem X bleibt immer im Bild.
+  function imBild(offen) {
+    if (panel.hidden || panel.parentNode !== panelHome) return; // das Blatt liegt ohnehin fest im Fenster
+    const r = panel.getBoundingClientRect(), rand = 12, sprache = document.getElementById('goch-sprache');
+    const fuss = r.bottom - Math.max(form.getBoundingClientRect().bottom, sprache ? sprache.getBoundingClientRect().bottom : 0);
+    const hoehe = offen && !form.hidden ? Math.max(r.height, parseFloat(panel.style.maxHeight) || 0) : r.height;
+    const weg = Math.min(r.top + hoehe - (form.hidden ? 0 : fuss) + rand - innerHeight, r.top - rand);
+    if (weg < 1 && !(offen && r.top < 0)) return;
+    scrollBy({ top: weg, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
   function open(still) { // still: wieder geöffnet nach einem Seitenwechsel – ohne Fokus (am Handy ginge die Tastatur auf) und ohne Scrollen
     if (!panel.hidden) { input.focus(); return; }
     returnFocus = document.activeElement;
     panel.hidden = false;
     vorwaermen();
     place();
-    if (still !== true) panel.scrollIntoView({ block: 'nearest' });
     scene.setAttribute('aria-expanded', 'true');
     if (!opened) { opened = true; bubble('goch', document.body.dataset.gochGruss || t('gochGreeting')); }
     if (choice && !choice.allowed) bubble('goch', t('gochDeniedNote'));
     setAvailability();
     // Handy: Das Gespräch öffnet als kleines Fenster (goch-gespraech.js) – kein Fokus ins Textfeld, sonst ginge die Tastatur auf und gleich wieder zu
-    if (still !== true) (form.hidden || narrow.matches ? closeButton : input).focus();
+    if (still !== true) { (form.hidden || narrow.matches ? closeButton : input).focus({ preventScroll: true }); requestAnimationFrame(() => imBild(true)); } // erst dann stehen die Sprachknöpfe und die volle Höhe
     merken();
   }
   function close(still) { // still: „Platz machen“ – ohne Fokus auf Goch, sonst spränge die Seite zu ihm
@@ -280,7 +292,7 @@
       const p = bubble('goch', t('gochError') + ' ');
       p.append(link('mailto:robin@robin.vision', 'robin@robin.vision'));
       history.pop();
-      busy = false; setAvailability(); input.focus();
+      busy = false; setAvailability(); input.focus({ preventScroll: true }); imBild();
       window.dispatchEvent(new CustomEvent('goch-fertig'));
       return;
     }
@@ -309,7 +321,7 @@
     if (nl) log.append(nl);
     log.scrollTop = log.scrollHeight;
     busy = false; setAvailability();
-    (nl ? nl.querySelector('input') : input).focus();
+    (nl ? nl.querySelector('input') : input).focus({ preventScroll: true }); imBild();
     window.dispatchEvent(new CustomEvent('goch-fertig')); // goch-stimme.js: danach wieder zuhören
   }
 
