@@ -997,8 +997,8 @@ wenn die Datenschutztexte freigegeben und Stimme und Spracheingabe in der Redakt
 - **Goch lebt (24.10.2026, `goch-leben.js`):** Körper, Kopf und Schwanz sind eigene Teile aus der Sitzpose
   (`tools/figur-teile.py`, `figur.json` → `animation.teile`); zusammengesetzt ergeben sie genau die Sitzpose. Sitzt Goch,
   übernehmen sie: kurze, ruckartige Kopfbewegungen mit Pausen, Knicksen mit gehobenem Schwanz, Schwanzzucken,
-  Blinzeln, kaum sichtbares Atmen – um die Fußlinie, die Füße bleiben auf dem Ast. Mit der Stimme nickt der Kopf,
-  beim Zuhören senkt er sich leicht; Schnabel und Blinzeln wechseln nur den Kopf (statt ganzer Posen). Daten: rund
+  Blinzeln, kaum sichtbares Atmen – um die Fußlinie, die Füße bleiben auf dem Ast. Beim Sprechen ruhen Körper
+  und Kopf, nur der Schnabel folgt der Stimme (seit 30.12.2026, Robin), beim Zuhören senkt er sich leicht; Schnabel und Blinzeln wechseln nur den Kopf (statt ganzer Posen). Daten: rund
   90 KB beim ersten Laden, die Schnabelköpfe (je 18 KB) erst mit der Stimme; nur `transform` und `opacity`. Ohne
   Skript, bei reduzierter Bewegung und im Flug bleibt alles wie vorher. Das Messegerät nutzt dieselben Teile
   (`figur.js`). Test: `python3 tests/goch_leben_test.py http://localhost:8788/`.

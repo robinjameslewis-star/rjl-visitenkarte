@@ -301,7 +301,6 @@
      nach links oben ab. Flugposen wie auf der Bühne (Lage in Prozent der Sitzpose). Bei reduzierter Bewegung kein Flug. */
   .goch-mini-flug { position: absolute; width: 133.2177%; max-width: none; height: auto; opacity: 0; pointer-events: none; }
   .goch-mini-tier.fliegt > :not(.goch-mini-flug) { visibility: hidden !important; }
-  .goch-mini.spricht .goch-mini-tier.fliegt { animation: none; }
   .goch-mini.fliegt-ab.fliegt-ab { display: block !important; }
   .goch-mini.fliegt-ab .goch-mini-knopf { pointer-events: none; }
   .goch-mini.durch .goch-mini-knopf, .goch-mini.durch .goch-platz { pointer-events: none; } /* kein freier Platz am Rand: Er sitzt, Tipps gehen durch ihn zur Seite */
@@ -380,9 +379,7 @@
   .tal-on #werkzeuge { margin-top: 15vh; }
   @media (max-width: 720px) { .tal-on #werkzeuge { margin-top: 25vh; } }
   .goch-mini.goch-mini-weg { display: none !important; } /* solange der große Goch im Bild ist: nie zwei Gochs zugleich */
-  .goch-mini.spricht .goch-mini-tier { animation: goch-mini 0.45s ease-in-out infinite alternate; }
-  @keyframes goch-mini { to { transform: rotate(-2deg); } }
-  @media (prefers-reduced-motion: reduce) { .goch-mini.spricht .goch-mini-tier { animation: none; } .goch-mini[data-leben] .goch-mini-vogel { visibility: visible; } }
+  @media (prefers-reduced-motion: reduce) { .goch-mini[data-leben] .goch-mini-vogel { visibility: visible; } }
   /* Tablet und Rechner: Goch ist aus dem Bild, das Blatt läuft unten rechts mit (goch-gespraech.js) */
   @media (min-width: 721px) {
     html.goch-angeheftet .goch { position: fixed; z-index: 20; inset: auto 20px calc(20px + var(--goch-unten, 0px)) auto; width: min(380px, calc(100vw - 40px)); max-height: min(72dvh, 620px); }
@@ -1421,8 +1418,8 @@
 <script src="language.js?v=20261222-impulse-monatlich" defer></script>
 <script src="site.js?v=20261130" defer></script>
 <script src="goch.js?v=20261228" defer></script>
-<script src="goch-audio.js?v=20261106" defer></script>
-<script src="goch-leben.js?v=20261112" defer></script>
+<script src="goch-audio.js?v=20261230" defer></script>
+<script src="goch-leben.js?v=20261230" defer></script>
 <script src="goch-stimme.js?v=20261120" defer></script>
 <script src="goch-zwitschern.js?v=20261111" defer></script>
 <script src="goch-gespraech.js?v=20261222-impulse-monatlich" defer></script>

@@ -274,16 +274,16 @@
     };
   }
 
-  // Bewegung zur Stimme (Robin, 23.10.2026: mehr Leben beim Sprechen). Goch neigt sich mit betonten Silben leicht nach vorn
-  // und hebt sich ein wenig, wechselt an Satzpausen die Kopfhaltung und schaut in Gesprächspausen ab und zu kurz zur Seite.
+  // Haltung im Gespräch. Beim Sprechen sitzt der Körper still, nur der Schnabel folgt der Stimme (Robin, 30.12.2026: „goch
+  // wackelt so viel wenn er spricht das gefällt mir nicht“); in Gesprächspausen schaut Goch ab und zu kurz zur Seite.
   // Setzt nur CSS-Variablen (--goch-neigung in Grad, --goch-streck als Faktor) und data-bewegt am Element; per CSS geneigt
   // und gestreckt über der Fußlinie, damit die Füße auf dem Ast bleiben. richten() gibt eine Grundhaltung vor (Blickkontakt: Goch wendet sich dem Gegenüber zu); alles
   // andere spielt um sie herum. Bei reduzierter Bewegung nichts.
   function bewegung(ziel) {
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
-    let huelle = 0, haltung = 0, leiseSeit = 0, gewechselt = true, blickAn = false, timer = 0, aus = 0, imBlick = false;
+    let blickAn = false, timer = 0, aus = 0, imBlick = false;
     let basis = 0, basisHub = 0;
-    const leben = () => window.GochLeben && window.GochLeben.fuer(ziel); // Kopf nickt mit (goch-leben.js)
+    const leben = () => window.GochLeben && window.GochLeben.fuer(ziel); // Kopfhaltung beim Sprechen (goch-leben.js)
     const setzen = (neigung, hub) => {
       clearTimeout(aus); ziel.dataset.bewegt = '1';
       ziel.style.setProperty('--goch-neigung', neigung.toFixed(2) + 'deg');
@@ -307,14 +307,7 @@
     return {
       stimme(rms) { // je Bild, solange die Stimme spielt
         if (ruhig.matches) return;
-        ziel.dataset.spricht = '1';
-        huelle = huelle * .8 + rms * .2;
-        const jetzt = performance.now();
-        if (rms < .02) {
-          if (!leiseSeit) leiseSeit = jetzt;
-          if (!gewechselt && jetzt - leiseSeit > 250) { haltung = (Math.random() * 2 - 1) * 1.1; gewechselt = true; }
-        } else { leiseSeit = 0; gewechselt = false; }
-        setzen(basis + haltung - Math.min(1.4, huelle * 9), basisHub - Math.min(.5, huelle * 3));
+        if (!ziel.dataset.spricht) { ziel.dataset.spricht = '1'; setzen(basis, basisHub); }
         const l = leben(); if (l) l.stimme(rms);
       },
       richten(grad, hub = 0) { // Grundhaltung, z. B. dem Gegenüber zugewandt (goch-blick.js)
@@ -322,7 +315,7 @@
         basis = grad; basisHub = hub;
         if (!ziel.dataset.spricht && !imBlick) zurueck();
       },
-      ende() { huelle = 0; haltung = 0; const l = leben(); if (l) l.ende(); if (ziel.dataset.spricht) { delete ziel.dataset.spricht; zurueck(); } },
+      ende() { const l = leben(); if (l) l.ende(); if (ziel.dataset.spricht) { delete ziel.dataset.spricht; zurueck(); } },
       blicken(an) {
         if (an === blickAn) return;
         blickAn = an;
