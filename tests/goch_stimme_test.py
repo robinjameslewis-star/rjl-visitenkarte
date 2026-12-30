@@ -18,6 +18,7 @@ import websockets
 from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
+FRAGE = "(t => { const i = document.getElementById('goch-input'); i.value = t; document.getElementById('goch-form').requestSubmit(); })('%s')"  # seit 30.12.2026 ohne vorgeschlagene Fragen (Robin)
 FAKE = sys.argv[2].rstrip('/')
 OUT = sys.argv[3] if len(sys.argv) > 3 else tempfile.mkdtemp(prefix='rjl-goch-stimme-fotos-')
 os.makedirs(OUT, exist_ok=True)
@@ -226,7 +227,7 @@ async def main():
             check(await ev("Object.keys(localStorage).every(k => !/einwill|consent-stimme|stimme/i.test(k)) && Object.keys(sessionStorage).filter(k => /stimme|einwill/i.test(k)).every(k => k === 'rjl-goch-stimme' || k.startsWith('rjl-goch-test-'))"), "Einwilligung nur für den Besuch gemerkt (sessionStorage, endet mit dem Tab), nicht dauerhaft (seit 11.11.2026, vorher gar nicht)")
 
             print("4. Frage mit Stimme: KI-Hinweis, Ton, Schnabel; Text bleibt")
-            await ev("document.querySelector('.goch-starter').click()"); await pump(0.4)
+            await ev(FRAGE % 'Was macht das Studio?'); await pump(0.4)
             await ev("document.getElementById('goch-allow').click()"); await pump(2.5)
             last = fake('/_chats')[-1]
             check(last.get('stimme') == {'erste': True, 'teile': True} and last.get('figur') == 'goch', "Anfrage mit stimme.erste, teile und figur", {k: last.get(k) for k in ('stimme', 'figur', 'gesprochen')})
@@ -424,7 +425,7 @@ async def main():
             check(await ev("+(document.getElementById('scene').dataset.zwitschern || 0)") == 1 and await ev("getComputedStyle(document.querySelector('.bird-tilt')).animationName") == 'none', "Zwitschern ohne Schnabelzucken")
             check(await ev("getComputedStyle(document.querySelector('#goch-noten span')).opacity") == '1' or await ev("document.getElementById('goch-noten').hidden"), "Noten stehen still")
             await ev("window.scrollTo(0,0)"); await real_click('#scene'); await real_click('#goch-laut'); await real_click('#goch-stimme-allow')
-            await ev("__mund.length = 0; document.querySelector('.goch-starter').click()"); await pump(2.5)
+            await ev("__mund.length = 0; " + FRAGE % 'Was macht das Studio?'); await pump(2.5)
             check((await z())['start'] >= 1 and not any(m in ('offen', 'halb') for m in await ev("__mund")), "Stimme spielt, Schnabel bleibt ruhig", await ev("__mund"))
             await send("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-reduced-motion", "value": "no-preference"}]})
 
@@ -435,7 +436,7 @@ async def main():
             check(labels[:2] == ['Goch listens', 'Goch speaks'], "Schalter auf Englisch", labels)
             await real_click('#goch-laut')
             check((await ev("document.querySelector('#goch-stimme-consent p').textContent")).startswith('Talking to Goch:'), "Einwilligung auf Englisch")
-            await real_click('#goch-stimme-allow'); await ev("document.querySelector('.goch-starter').click()"); await pump(2.5)
+            await real_click('#goch-stimme-allow'); await ev(FRAGE % 'Was macht das Studio?'); await pump(2.5)
             check((await ev(bubbles))[-1].startswith("goch: Just so you know: I'm an AI") and await ev("document.getElementById('goch-ki').textContent") == 'AI · synthetic voice', "KI-Hinweis auf Englisch")
 
             print("11b. Zwitschern in Gesprächspausen: unregelmäßig, höchstens viermal, hörbar nur mit Stimme, nie beim Tippen")

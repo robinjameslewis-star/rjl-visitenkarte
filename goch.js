@@ -11,7 +11,6 @@
   const form = document.getElementById('goch-form');
   const input = document.getElementById('goch-input');
   const send = document.getElementById('goch-send');
-  const starters = document.getElementById('goch-starters');
   const consentBox = document.getElementById('goch-consent');
   const withdraw = document.getElementById('goch-withdraw');
   const closeButton = document.getElementById('goch-close');
@@ -144,7 +143,7 @@
   }
   function setAvailability() {
     const denied = choice && !choice.allowed;
-    form.hidden = denied; starters.hidden = denied || history.length > 0;
+    form.hidden = denied;
     withdraw.hidden = !choice;
     withdraw.textContent = denied ? t('gochReconsider') : t('gochWithdraw');
     input.disabled = busy; send.disabled = busy;
@@ -233,7 +232,7 @@
   function askConsent(text) {
     pending = text;
     consentBox.hidden = false;
-    form.hidden = true; starters.hidden = true;
+    form.hidden = true;
     document.getElementById('goch-allow').focus();
   }
   // Sprechender Goch (23.10.2026): goch-stimme.js ergänzt die Anfrage nur, wenn der Besucher Spracheingabe oder Stimme
@@ -360,9 +359,6 @@
   form.addEventListener('submit', event => { event.preventDefault(); const v = input.value; input.value = ''; ask(v); });
   input.addEventListener('keydown', event => {
     if ((event.key === 'Enter' || event.keyCode === 13) && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); }
-  });
-  starters.addEventListener('click', event => {
-    const b = event.target.closest('button'); if (b) ask(b.textContent);
   });
   document.getElementById('goch-allow').addEventListener('click', () => {
     store(true); consentBox.hidden = true; setAvailability();

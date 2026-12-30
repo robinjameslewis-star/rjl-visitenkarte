@@ -175,7 +175,7 @@
   .goch-title small { font-size: 13px; color: var(--ink-soft); font-family: var(--sans); letter-spacing: 0; }
   .goch-close { border: 0; background: transparent; color: var(--ink-soft); font: 400 22px/1 var(--serif); cursor: pointer; padding: 2px 6px; margin: -4px -8px 0 0; }
   .goch-close:hover { color: var(--ink); }
-  .goch-close:focus-visible, .goch-starter:focus-visible, .goch-send:focus-visible, #goch-input:focus-visible { outline: 1px solid var(--copper); outline-offset: 2px; }
+  .goch-close:focus-visible, .goch-send:focus-visible, #goch-input:focus-visible { outline: 1px solid var(--copper); outline-offset: 2px; }
   .goch-log { overflow-y: auto; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
   .goch-bubble { margin: 0; max-width: 92%; padding: 8px 11px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .goch-goch { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
@@ -185,13 +185,10 @@
   .goch-consent p { margin: 0 0 10px; font-size: 14px; }
   /* Einwilligungen zu Stimme und Kamera im Gespräch: Die Beispielfragen weichen, der Text scrollt bei Bedarf, die Knöpfe
      bleiben immer im Fenster (Robin, 23.10.2026: Knöpfe rutschten über den Seitentext) */
-  .goch:has(#goch-stimme-consent:not([hidden])) :is(#goch-starters, #goch-form), .goch:has(#goch-kamera-consent:not([hidden])) :is(#goch-starters, #goch-form) { display: none; }
+  .goch:has(#goch-stimme-consent:not([hidden])) #goch-form, .goch:has(#goch-kamera-consent:not([hidden])) #goch-form { display: none; }
   #goch-stimme-consent:not([hidden]), #goch-kamera-consent:not([hidden]) { display: flex; flex-direction: column; min-height: 0; flex-shrink: .1; } /* erst weicht der Verlauf */
   #goch-stimme-consent p, #goch-kamera-consent p { min-height: 0; overflow-y: auto; }
   #goch-stimme-consent .consent-actions, #goch-kamera-consent .consent-actions { flex: none; }
-  .goch-starters { display: flex; flex-wrap: wrap; gap: 6px; }
-  .goch-starter { border: 1px solid var(--copper); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; padding: 5px 11px; cursor: pointer; }
-  .goch-starter:hover { background: var(--hover); }
   .goch-form { display: flex; gap: 8px; align-items: flex-end; }
   #goch-input { flex: 1 1 auto; min-height: 44px; resize: none; padding: 9px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
   .goch-send { min-height: 44px; border: 1px solid var(--copper); border-radius: 3px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; padding: 9px 14px; cursor: pointer; }
@@ -270,12 +267,9 @@
     html.goch-fokus .scene { position: fixed; z-index: 19; left: 5vw; top: calc(env(safe-area-inset-top) + 28px); width: 90vw; }
     html.goch-fokus .goch { max-height: min(56dvh, calc(100dvh - 90vw * 0.616 - 52px)) !important; } /* Goch oben bleibt frei */
     html.goch-fokus .goch-log .goch-bubble { font-size: 16px; }
-    /* Im Sprechmodus reichte die Höhe auf dem iPhone nicht: Vorschläge, Eingabe und Mikrofon schoben die Schalter unter den
-       Bildschirmrand (Robin, 02.11.2026). Vorschläge daher in einer waagrechten Zeile zum Wischen; was trotzdem nicht passt,
+    /* Im Sprechmodus reichte die Höhe auf dem iPhone nicht: Eingabe und Mikrofon schoben die Schalter unter den
+       Bildschirmrand (Robin, 02.11.2026). Was nicht passt,
        lässt sich im Blatt scrollen. */
-    html.goch-fokus #goch-starters { flex-wrap: nowrap; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
-    html.goch-fokus #goch-starters::-webkit-scrollbar { display: none; }
-    html.goch-fokus .goch-starter { flex: 0 0 auto; white-space: nowrap; }
     html.goch-fokus .goch { overflow-y: auto; overscroll-behavior: contain; }
     /* Griff am Blatt: nach unten wischen gibt die Seite frei, nach oben holt Goch zurück (11.11.2026) */
     html.goch-fokus .goch-head, html.goch-unterwegs .goch-head { position: relative; padding-top: 10px; touch-action: none; }
@@ -283,7 +277,7 @@
     html.goch-unterwegs .goch { cursor: pointer; }
     /* Goch zeigt etwas: klein in der Ecke, das Gespräch als schmale Leiste */
     html.goch-unterwegs .goch { max-height: 32svh !important; }
-    html.goch-unterwegs .goch-log > :not(:last-child), html.goch-unterwegs #goch-starters, html.goch-unterwegs #goch-form,
+    html.goch-unterwegs .goch-log > :not(:last-child), html.goch-unterwegs #goch-form,
       html.goch-unterwegs #goch-sprache, html.goch-unterwegs .goch-note { display: none; }
     html.goch-unterwegs .goch-mini:not([hidden]) { display: block; bottom: calc(var(--goch-blatt-h, 32svh) + var(--goch-unten, 0px) + 14px); }
   }
@@ -388,7 +382,7 @@
     html.goch-angeheftet .goch-head::before { content: ""; position: absolute; top: 0; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line); }
     html.goch-angeheftet .goch-mini:not([hidden]) { display: block; bottom: calc(var(--goch-blatt-h, 300px) + var(--goch-unten, 0px) + 20px); }
     html.goch-zeile .goch { max-height: 32svh; cursor: pointer; }
-    html.goch-zeile .goch-log > :not(:last-child), html.goch-zeile #goch-starters, html.goch-zeile #goch-form, html.goch-zeile #goch-sprache, html.goch-zeile .goch-note { display: none; }
+    html.goch-zeile .goch-log > :not(:last-child), html.goch-zeile #goch-form, html.goch-zeile #goch-sprache, html.goch-zeile .goch-note { display: none; }
   }
   /* Begleitzeile als Kapsel wie im Entwurf vom 11.11.2026 (Schritt 4c): eine Zeile links neben dem kleinen Goch – Mikrofon
      (Pause, Weiter zuhören, Fertig), „Goch“, letzter Satz, Schließen. Dieselben Knöpfe wie im Blatt, nur anders angeordnet;
@@ -1027,12 +1021,6 @@
           <button class="consent-button" id="goch-allow" type="button" data-i18n="gochAllow">Gespräch erlauben</button>
           <button class="consent-link" id="goch-deny" type="button" data-i18n="gochDeny">Lieber nicht</button>
         </div>
-      </div>
-      <div class="goch-starters" id="goch-starters">
-        <button class="goch-starter" type="button" data-i18n="gochQ1">Was macht das Studio?</button>
-        <button class="goch-starter" type="button" data-i18n="gochQ2">Was kann ich mit SmartFormular machen?</button>
-        <button class="goch-starter" type="button" data-i18n="gochQ3">Wie frage ich eine individuelle Lösung an?</button>
-        <button class="goch-starter" type="button" data-i18n="gochQ4">Wie bekomme ich den Newsletter?</button>
       </div>
       <form class="goch-form" id="goch-form">
         <label class="visually-hidden" for="goch-input" data-i18n="gochLabel">Ihre Nachricht an Goch</label>

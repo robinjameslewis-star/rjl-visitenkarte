@@ -322,7 +322,7 @@ Mondphasen nach USNO, Bühne, Jahreszeiten, Zeitzonen, URL-Parameter) – auch i
 
 ## Goch, das Rotkehlchen von Robin (Stand 17.09.2026)
 
-Klick auf den Vogel öffnet eine Sprechblase am Ast: Gruß, drei Einstiegsfragen, Textfeld. Goch
+Klick auf den Vogel öffnet eine Sprechblase am Ast: Gruß und Textfeld (vorgeschlagene Fragen seit 30.12.2026 entfernt, Robin). Goch
 spricht für Robin aus `worker/profile.md` und `worker/aktuell.md` – sonst weiß er nichts und sagt
 das. Er duzt; wer Englisch schreibt, bekommt Englisch. Vor dem ersten Wort fragt die Sprechblase um
 Einwilligung (eigene Stufe `rjl-goch-consent`, 180 Tage, Widerruf in der Sprechblase); vorher geht
