@@ -8,13 +8,14 @@ Aufruf:  python3 tests/goch_test.py http://localhost:8788/ http://localhost:8787
 
 Geprüft wird: ohne Endpunkt bleibt die Seite wie vor Goch (Klick = Anflug); mit Endpunkt öffnet der
 Klick die Sprechblase; keine Anfrage an den Endpunkt vor der Einwilligung; Ablehnen, Erlauben,
-Widerruf; Einstiegsfragen; Antwort mit Kalender- und Kontaktverweis; Nachricht an Robin (Zusammen-
+Widerruf; keine vorgeschlagenen Fragen; Antwort mit Kalender- und Kontaktverweis; Nachricht an Robin (Zusammen-
 fassung, Bestätigung, Versand an die Attrappe); Serverfehler; Escape; Englisch; Handy-Ansicht;
 Kalender-Einwilligung unberührt; keine Konsolenfehler."""
 import asyncio, json, base64, os, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 import websockets
 
 BASE = sys.argv[1].rstrip('/') + '/'
+FRAGE = "(t => { const i = document.getElementById('goch-input'); i.value = t; document.getElementById('goch-form').requestSubmit(); })('%s')"  # seit 30.12.2026 ohne vorgeschlagene Fragen (Robin)
 FAKE = sys.argv[2].rstrip('/')
 OUT = sys.argv[3] if len(sys.argv) > 3 else tempfile.mkdtemp(prefix='rjl-goch-fotos-')
 os.makedirs(OUT, exist_ok=True)
@@ -96,7 +97,7 @@ async def main():
             state = ("({open: !document.getElementById('goch').hidden, chat: document.getElementById('scene').dataset.chat || '',"
                      " label: document.getElementById('scene').getAttribute('aria-label'), expanded: document.getElementById('scene').getAttribute('aria-expanded'),"
                      " consent: !document.getElementById('goch-consent').hidden, form: !document.getElementById('goch-form').hidden,"
-                     " starters: !document.getElementById('goch-starters').hidden, withdraw: !document.getElementById('goch-withdraw').hidden,"
+                     " starters: !!document.querySelector('#goch-starters, .goch-starter'), withdraw: !document.getElementById('goch-withdraw').hidden,"
                      " withdrawText: document.getElementById('goch-withdraw').textContent, store: localStorage.getItem('rjl-goch-consent'),"
                      " calStore: localStorage.getItem('rjl-calendar-consent'), lang: document.documentElement.lang,"
                      " active: document.activeElement && document.activeElement.id, fixed: getComputedStyle(document.getElementById('goch')).position,"
@@ -129,11 +130,11 @@ async def main():
             check(s['fixed'] == 'absolute', "am Ast (absolut), nicht als Blatt")
             b = await ev(bubbles)
             check(len(b) == 1 and b[0].startswith('Ich bin Goch, das Rotkehlchen von robin.vision.'), f"Gruß ({b})")
-            check(s['starters'] and s['form'] and not s['consent'], "Einstiegsfragen und Eingabe sichtbar")
+            check(not s['starters'] and s['form'] and not s['consent'], "Eingabe sichtbar, keine vorgeschlagenen Fragen")
             check(s['active'] == 'goch-input', "Fokus im Eingabefeld")
             check(not await ev("document.getElementById('scene').classList.contains('is-flying')"), "kein Anflug beim Klick")
             await shot("01_offen")
-            await click('.goch-starter'); await pump(0.5)
+            await ev(FRAGE % 'Was macht das Studio?'); await pump(0.5)
             s = await ev(state)
             check(s['consent'] and not s['form'] and not s['starters'], "Einwilligung erscheint vor dem ersten Wort")
             check(posts() == [], "keine Anfrage an den Endpunkt vor Zustimmung")
@@ -155,14 +156,14 @@ async def main():
             check(s['store'] is None and s['form'], "Entscheidung gelöscht, Eingabe wieder da")
 
             print("4. Erlauben: die wartende Frage geht raus, Antwort erscheint")
-            await click('#goch-starters button:nth-child(2)'); await pump(0.5)
+            await ev(FRAGE % 'Was kann ich mit SmartFormular machen?'); await pump(0.5)
             await click('#goch-allow'); await pump(2)
             s = await ev(state); b = await ev(bubbles)
             st = json.loads(s['store'] or 'null')
             check(st and st['allowed'] is True, "Zustimmung gespeichert")
             check(len(posts()) == 1, f"genau eine Anfrage ({len(posts())})")
             check(b[-2] == 'Was kann ich mit SmartFormular machen?' and 'SmartFormular' in b[-1], f"Frage und Antwort im Verlauf ({b[-1][:50]})")
-            check(not s['starters'] and s['form'] and s['withdraw'] and s['withdrawText'] == 'Einwilligung widerrufen', "Einstiegsfragen weg, Widerruf sichtbar")
+            check(not s['starters'] and s['form'] and s['withdraw'] and s['withdrawText'] == 'Einwilligung widerrufen', "Eingabe und Widerruf sichtbar")
             check(await ev("document.getElementById('goch-log').scrollTop > 0 || document.getElementById('goch-log').scrollHeight <= document.getElementById('goch-log').clientHeight + 1"), "Verlauf am Ende")
             await shot("03_antwort")
 
@@ -227,8 +228,7 @@ async def main():
             s = await ev(state); b = await ev(bubbles)
             check(s['lang'] == 'en' and b[0].startswith("I'm Goch, the robin at robin.vision"), f"englischer Gruß ({b[0][:40]})")
             check("Goch" in s['label'], "englische Beschriftung am Vogel")
-            check(await ev("document.querySelector('.goch-starter').textContent") == 'What does the studio do?', "englische Einstiegsfrage")
-            await click('.goch-starter'); await pump(0.3); await click('#goch-allow'); await pump(2)
+            await ev(FRAGE % 'What can I do with SmartFormular?'); await pump(0.3); await click('#goch-allow'); await pump(2)
             b = await ev(bubbles)
             check('SmartFormular' in b[-1], f"englische Antwort ({b[-1][:40]})")
             check(await ev("document.querySelector('[data-i18n=\"privacyGoch\"]').textContent.startsWith('Conversation with Goch')"), "englischer Datenschutzabsatz")

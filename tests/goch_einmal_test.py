@@ -8,6 +8,7 @@ import asyncio, base64, json, os, shutil, subprocess, sys, tempfile, time, urlli
 import websockets
 
 BASE = sys.argv[1].rstrip('/') + '/'
+FRAGE = "(t => { const i = document.getElementById('goch-input'); i.value = t; document.getElementById('goch-form').requestSubmit(); })('%s')"  # seit 30.12.2026 ohne vorgeschlagene Fragen (Robin)
 FAKE = sys.argv[2].rstrip('/')
 OUT = sys.argv[3] if len(sys.argv) > 3 else tempfile.mkdtemp(prefix='rjl-goch-einmal-fotos-')
 os.makedirs(OUT, exist_ok=True)
@@ -135,7 +136,7 @@ async def main():
                 labels = await ev("[...document.querySelectorAll('#goch-sprache button')].slice(0,2).map(b=>b.textContent)")
                 check(labels == ['Goch hört', 'Goch spricht'], "Schalter heißen „Goch hört“ und „Goch spricht“", labels)
                 vorher = len(neu_listen())
-                await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+                await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
                 if await sichtbar('#goch-consent'): await klick('#goch-allow')  # Einwilligung ins Gespräch (beim ersten Durchlauf)
                 await pump(2.5)
                 zz = await z()

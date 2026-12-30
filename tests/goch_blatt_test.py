@@ -10,6 +10,7 @@ import websockets
 from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
+FRAGE = "(t => { const i = document.getElementById('goch-input'); i.value = t; document.getElementById('goch-form').requestSubmit(); })('%s')"  # seit 30.12.2026 ohne vorgeschlagene Fragen (Robin)
 FAKE = sys.argv[2].rstrip('/')
 OUT = sys.argv[3] if len(sys.argv) > 3 else tempfile.mkdtemp(prefix='rjl-goch-blatt-fotos-')
 os.makedirs(OUT, exist_ok=True)
@@ -142,7 +143,7 @@ async def main():
                 await send("Emulation.setTouchEmulationEnabled", {"enabled": touch, "maxTouchPoints": 1})
                 await goto(BASE + q('&t=b1' + name))
                 await ev("window.scrollTo(0,0)"); await klick('#scene')
-                await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+                await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
                 if await sichtbar('#goch-consent'): await klick('#goch-allow')
                 await pump(2.5)
                 f = await ev(frei)
@@ -196,7 +197,7 @@ async def main():
                 await goto(BASE + q(f'&t=b1b{hoehe}')); await ev("window.scrollTo(0,0)"); await klick('#scene')
                 l0 = await bis(lage, gut, 4)
                 check(gut(l0), f"{breite} × {hoehe}: beim Öffnen alles im Fenster, Goch bleibt am Ast", l0)
-                await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+                await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
                 if await sichtbar('#goch-consent'): await klick('#goch-allow')
                 await pump(2.5)
                 for _ in range(3): await ev("window.Goch.ask('Woran arbeitet Robin gerade?')"); await pump(1.6)

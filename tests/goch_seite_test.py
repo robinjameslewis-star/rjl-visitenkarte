@@ -10,6 +10,7 @@ import websockets
 from goch_fenster import fenster_holen
 
 BASE = sys.argv[1].rstrip('/') + '/'
+FRAGE = "(t => { const i = document.getElementById('goch-input'); i.value = t; document.getElementById('goch-form').requestSubmit(); })('%s')"  # seit 30.12.2026 ohne vorgeschlagene Fragen (Robin)
 FAKE = sys.argv[2].rstrip('/')
 OUT = sys.argv[3] if len(sys.argv) > 3 else tempfile.mkdtemp(prefix='rjl-goch-seite-fotos-')
 os.makedirs(OUT, exist_ok=True)
@@ -197,14 +198,13 @@ async def main():
                     v = await ev(vogel)
                     check(v['frei'] and v['astBisRand'], "Goch und sein Ast bleiben frei, wenn das Blatt offen ist", v)
                     gruss = (await ev(bubbles))[0]
-                    soll = await ev("[document.getElementById('goch-kopf').dataset.gruss || '', (document.getElementById('goch-kopf').dataset.fragen || '').split('|')]")
+                    soll = await ev("[document.getElementById('goch-kopf').dataset.gruss || '', ['Was macht das Studio?']]")
                     check(len(soll[0]) > 10 and gruss == 'goch: ' + soll[0], "Goch grüßt passend zur Seite, in ihrer Sprache", gruss[:60])
-                    fragen = await ev("[...document.querySelectorAll('#goch-starters .goch-starter')].map(b => b.textContent)")
-                    check(len(soll[1]) == 3 and fragen == soll[1], "Einstiegsfragen passen zur Seite", fragen)
+                    check(await ev("!document.querySelector('#goch-starters, .goch-starter')"), "keine vorgeschlagenen Fragen im Gespräch")
                     check(zum_worker() == [], "geöffnet: weiter keine Anfrage – Goch begrüßt nicht über den Worker")
                     check(await ev("[...document.querySelectorAll('#goch a[href*=\"#privacy\"]')].every(a => a.href.startsWith(" + json.dumps(BASE) + "))"), "„Impressum & Datenschutz“ führt zur Startseite")
                     n0 = len(fake('/_chats'))
-                    await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+                    await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
                     if await sichtbar('#goch-consent'): await klick('#goch-allow')
                     await pump(2.5)
                     ch = fake('/_chats')
@@ -262,7 +262,7 @@ async def main():
             await goto(BASE + 'workshops/' + q('&t=w1')); check(await bereit(), "Rechner, Seite 1: Goch ist da")
             await bis("document.getElementById('scene').dataset.state", lambda x: x == 'rest')
             await ev("window.scrollTo(0,0)"); await klick('#scene')
-            await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+            await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
             if await sichtbar('#goch-consent'): await klick('#goch-allow')
             await pump(2.5)
             vorher = await ev(bubbles)
@@ -298,7 +298,7 @@ async def main():
             await goto(BASE + 'workshops/' + q('&t=h1')); check(await bereit(), "Handy, Seite 1: Goch ist da")
             await bis("document.getElementById('scene').dataset.state", lambda x: x == 'rest')
             await ev("window.scrollTo(0,0)"); await klick('#scene')
-            await ev("document.querySelector('.goch-starter').click()"); await pump(0.3)
+            await ev(FRAGE % 'Was macht das Studio?'); await pump(0.3)
             if await sichtbar('#goch-consent'): await klick('#goch-allow')
             await pump(2.5)
             await goto(BASE + 'ueber-mich/' + q('&merken=1&t=h2')); check(await bereit(), "Seite 2 ohne Sprachmodus: Goch ist da")

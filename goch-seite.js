@@ -95,10 +95,9 @@
     const blatt = uebernehmen(quelle.blatt);
     blatt.hidden = true;
     blatt.querySelectorAll('#goch-blick-an, #goch-kamera-consent, #goch-stumm').forEach(e => e.remove()); // Blickkontakt und Zwitschern gibt es nur auf der Startseite
-    // Goch kennt die Seite (Schritt 5): Gruß und Einstiegsfragen stehen im Rahmen der Seite (data-gruss, data-fragen)
-    const gruss = platz.dataset.gruss || '', fragen = (platz.dataset.fragen || '').split('|').filter(Boolean);
+    // Goch kennt die Seite (Schritt 5): Der Gruß steht im Rahmen der Seite (data-gruss). Vorgeschlagene Fragen zeigt Goch seit 30.12.2026 nicht mehr (Robin)
+    const gruss = platz.dataset.gruss || '';
     if (gruss) body.dataset.gochGruss = gruss;
-    if (fragen.length) blatt.querySelectorAll('#goch-starters .goch-starter').forEach((k, i) => { k.removeAttribute('data-i18n'); if (fragen[i]) k.textContent = fragen[i]; else k.remove(); });
     blatt.querySelectorAll('a[href^="#"]').forEach(a => a.setAttribute('href', body.dataset.gochHeim + a.getAttribute('href'))); // Impressum & Datenschutz stehen auf der Startseite
     body.append(uebernehmen(quelle.papier), uebernehmen(quelle.mini), blatt);
 
