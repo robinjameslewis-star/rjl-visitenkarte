@@ -239,7 +239,7 @@ async def main():
             check('offen' in mund and 'halb' in mund, "Schnabel folgt der Lautstärke: Posen halb und offen im Wechsel", mund[:8])
             check(await ev("!document.getElementById('scene').dataset.mund && [...document.querySelectorAll('.bird-mund')].every(f => f.style.opacity !== '1') && document.querySelector('.bird-rest').style.opacity === '1' && [...document.querySelectorAll('.leben-kopf img')].every(f => (f.style.opacity === '1') === (f.dataset.kopf === 'rest'))"), "nach dem Ende wieder geschlossen (Sitzpose bzw. Kopf in Ruhe)")
             bewegt = await ev("__bewegt")
-            check(any(b.strip() not in ('', '0.00deg', '0deg') for b in bewegt), "Goch bewegt sich mit der Stimme (Neigung)", bewegt[:4])
+            check(all(b.strip() in ('', '0.00deg', '0deg') for b in bewegt), "beim Sprechen sitzt der Körper still, nur der Schnabel bewegt sich (Robin, 30.12.2026)", bewegt[:4])
             check(await ev("!document.getElementById('scene').dataset.spricht && (document.getElementById('scene').style.getPropertyValue('--goch-neigung') || '0.00deg') === '0.00deg'"), "danach wieder aufrecht")
             await shot("03_antwort_stimme")
             await ev("document.getElementById('goch-input').value='Wer ist Robin?'; document.getElementById('goch-send').click()"); await pump(2)

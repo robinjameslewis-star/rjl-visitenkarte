@@ -80,9 +80,10 @@
     ziel.append(huelle);
 
     const W = teile.kopf.winkel || 6, WS = teile.schwanz.winkel || 8;
-    let aktiv = false, an = false, timer = 0, basisWinkel = 0, lauscht = false, spricht = false, pegel = 0;
+    let aktiv = false, an = false, timer = 0, basisWinkel = 0, lauscht = false, spricht = false, leiseSeit = 0, gewendet = 0;
+    const KOPF_TEMPO = 15;
     const F = {
-      kopf: feder(15, .78, .055, .01),      // Grad; gut 0,3 s bis zum neuen Blick
+      kopf: feder(KOPF_TEMPO, .78, .055, .01),      // Grad; gut 0,3 s bis zum neuen Blick
       neigung: feder(7, .9, .09, .005),     // Grad; der Körper folgt dem Kopf ein wenig und etwas später
       schwanz: feder(17, .55, .04, .01),    // Grad; schwingt einmal nach
       hocke: feder(13, .62, .05, .001),     // Knicks: 0 steht, 1 geduckt
@@ -187,14 +188,17 @@
         Object.values(koepfe).forEach(i => { i.style.opacity = i === img || (pose === 'blinzeln' && i === koepfe.rest) ? '1' : '0'; });
         return true;
       },
-      // Mit der Stimme nickt der Kopf leicht (je Bild, goch-audio.js bewegung)
+      // Beim Sprechen (je Bild, solange die Stimme spielt) ruht der Kopf, statt mit den Silben zu nicken (Robin, 30.12.2026).
+      // Nur in einer Sprechpause und höchstens alle fünf Sekunden wendet er sich langsam um ein, zwei Grad.
       stimme(rms) {
         if (!darf()) return;
-        spricht = true;
-        pegel = pegel * .7 + rms * .3;
-        kopfWinkel(basisWinkel * .4 - Math.min(2.5, pegel * 14));
+        const jetzt = performance.now();
+        if (!spricht) { spricht = true; gewendet = jetzt; leiseSeit = 0; F.kopf.omega = 5; kopfWinkel(basisWinkel * .4); }
+        if (rms >= .02) leiseSeit = 0;
+        else if (!leiseSeit) leiseSeit = jetzt;
+        else if (jetzt - leiseSeit > 250 && jetzt - gewendet > 5000) { gewendet = jetzt; kopfWinkel(zufall(-1.6, 1.2)); }
       },
-      ende() { spricht = false; pegel = 0; if (aktiv) kopfWinkel(lauscht ? -W * .7 : basisWinkel * .4); },
+      ende() { spricht = false; F.kopf.omega = KOPF_TEMPO; if (aktiv) kopfWinkel(lauscht ? -W * .7 : basisWinkel * .4); },
       // Zuhören: Kopf aufmerksam leicht gesenkt
       lauschen(ja) { lauscht = !!ja; if (aktiv && !ruhig.matches) kopfWinkel(lauscht ? -W * .7 : 0); },
     };

@@ -643,7 +643,7 @@
   new MutationObserver(begleiterPruefen).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
   new MutationObserver(begleiterBald).observe(scene, { attributes: true, attributeFilter: ['data-chat'] });
   begleiterBald();
-  // Der kleine Goch wippt, solange Goch spricht (data-spricht an der Szene, goch-audio.js, bewegung)
+  // Die Klasse „spricht“ sagt nur, dass Goch gerade spricht; der kleine Goch sitzt dabei still, nur der Schnabel bewegt sich (Robin, 30.12.2026)
   new MutationObserver(() => mini.classList.toggle('spricht', !!scene.dataset.spricht)).observe(scene, { attributes: true, attributeFilter: ['data-spricht'] });
   // ---------- „Platz machen“ (Entwurf vom 11.11.2026) ----------
   // Knopf über dem kleinen Goch. Goch antwortet kurz (fester Satz der Seite, keine Anfrage), das Gespräch geht zu – damit ist auch
