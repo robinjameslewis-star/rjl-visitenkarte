@@ -49,7 +49,7 @@ check(t["og:image"] === site + "blog/bilder/foto.jpg", "Bild im Beitrag hat Vorr
   const feedEn = blog.renderFeed([de, en], settings, site, "en");
   check(feedEn.includes("English post") && !feedEn.includes("Deutscher Beitrag") && feedEn.includes("<language>en</language>"), "englischer Feed nur englisch");
   const pageEn = blog.renderPostPage(en, settings, site, undefined);
-  check(pageEn.includes('class="marke" href="../../?lang=en"') && pageEn.includes('<a href="../../blog/en/">Food for Thought</a>') && !pageEn.includes('aria-current="page">') && pageEn.includes('href="../../blog/en/feed.xml"'), "englischer Beitrag verweist auf englische Startseite, Liste (Fußzeile, seit 21.11.2026 nicht mehr im Menü) und Feed (Seitenkopf aus kopf.js)");
+  check(pageEn.includes('class="marke" href="../../?lang=en"') && pageEn.includes('<a href="../../blog/en/" aria-current="page">Food for Thought</a>') && pageEn.includes('<a href="../../blog/en/">Food for Thought</a>') && pageEn.includes('href="../../blog/en/feed.xml"'), "englischer Beitrag verweist auf englische Startseite, Liste (Menü seit 30.12.2026 und Fußzeile) und Feed (Seitenkopf aus kopf.js)");
   const pageDe = blog.renderPostPage(de, settings, site, undefined);
   check(pageDe.includes('class="marke" href="../../"') && pageDe.includes('<a href="../../blog/">Impulse</a>') && pageDe.includes('href="../../individuelle-loesung/">Individuelle Lösung') && pageDe.includes('href="../../#kontakt">Termin'), "deutscher Beitrag verweist auf deutsche Startseite, Liste und Termin");
   const home = (await import("node:fs")).readFileSync(new URL("../index.html", import.meta.url), "utf8");

@@ -22,7 +22,7 @@
       privacyAuthority: "Landesbeauftragter für den Datenschutz und die Informationsfreiheit Baden-Württemberg",
 
       skipContent: 'Zum Inhalt springen',
-      navContact: 'Termin', navTools: 'Werkzeuge', navLoesung: 'Individuelle Lösung', navPages: 'Seiten', menuLabel: 'Menü',
+      navContact: 'Termin', navTools: 'Werkzeuge', navLoesung: 'Individuelle Lösung', navPosts: 'Impulse', navPages: 'Seiten', menuLabel: 'Menü',
       navMessage: 'Nachricht', messageTitle: 'Nachricht schreiben',
       messageLead: 'Ich antworte persönlich per E-Mail.',
       fieldName: 'Name', fieldEmail: 'E-Mail-Adresse', fieldPhone: 'Telefon', optional: '(freiwillig)', fieldMessage: 'Nachricht',
@@ -195,7 +195,7 @@
       privacyAuthority: "Data protection authority for Baden-Württemberg",
 
       skipContent: 'Skip to content',
-      navContact: 'Appointment', navTools: "Tools", navLoesung: 'Custom solution', navPages: 'Pages', menuLabel: 'Menu',
+      navContact: 'Appointment', navTools: "Tools", navLoesung: 'Custom solution', navPosts: 'Food for Thought', navPages: 'Pages', menuLabel: 'Menu',
       navMessage: 'Message', messageTitle: 'Write a message',
       messageLead: 'I reply personally by email.',
       fieldName: 'Name', fieldEmail: 'Email address', fieldPhone: 'Phone', optional: '(optional)', fieldMessage: 'Message',

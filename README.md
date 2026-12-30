@@ -660,8 +660,8 @@ nicht mehr rechnungswesen“ (Konzept vom 21.11.2026).
 - **Nachtrag (Robin, 21.11.2026, nach PR 176):** keine Kacheln (Abschnitt `saeulen` entfernt), nach der Bühne direkt die Leiste der
   Werkzeuge; keine Kanzlei-Agenten; SmartFormular trägt „Vorgeschlagen · robin.vision“, auf der Unterseite der Hinweis „Vorgeschlagen:
   robin.vision entwickelt diese Lösung selbst.“ Kein Werkzeug trägt mehr das Kennzeichen „Anzeige“ (Impressum-Absatz unverändert).
-- **Menü** (`MENUE` in `worker/src/kopf.js`, Startseite von Hand): Werkzeuge · Individuelle Lösung · Workshops · Über mich. „Impulse“ steht
-  nicht mehr im Menü, sondern in den Fußzeilen (Startseite: Marken `redaktion:blog-link`, die `updateHomepage` weiter beschreibt;
+- **Menü** (`MENUE` in `worker/src/kopf.js`, Startseite von Hand): Werkzeuge · Individuelle Lösung · Workshops · Impulse · Über mich. „Impulse“
+  steht seit 30.12.2026 wieder im Menü (Robin) und weiter in den Fußzeilen (Startseite: Marken `redaktion:blog-link`, die `updateHomepage` weiter beschreibt;
   Rahmen `werkzeug.js` und `blog.js`).
 - **Seit 10.12.2026 (Robin):** Webhain steht als Karte „KI-Webdesign“ bei den Werkzeugen (`EIGENE` in `partner.js`, Wortmarke über `logoArt: "wh"`).
   „Individuelle Lösung“ heißt: Unternehmen oder Teilbereiche KI-nativ auf- oder umbauen, Angebot oder Termin; ohne Stufen und Beispiele.

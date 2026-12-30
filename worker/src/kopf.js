@@ -4,14 +4,14 @@
 // und blog.js (shell); die Startseite trägt denselben Aufbau von Hand (index.html: Sprachwahl statt Wortmarke, Texte je Sprache
 // über language.js), tests/kopf_test.mjs hält beides zusammen. Seit Welle 2 der Textprüfung heißt der Werkzeugkasten
 // „Robins Werkzeugkasten“ (Robin, 23.10.2026), seit 03.11.2026 „Werkzeuge“, englisch „Tools“ (Robin).
-// Seit 21.11.2026 (neues Konzept, Robin: Menü „Werkzeuge · Individuelle Lösung (neu) · Workshops · Über mich“): „Impulse“ steht nicht mehr
-// im Menü; die Impulse bleiben über den Abschnitt der Startseite, die Fußzeile und ihre eigenen Seiten erreichbar.
+// Seit 21.11.2026 (neues Konzept, Robin: Menü „Werkzeuge · Individuelle Lösung (neu) · Workshops · Über mich“): „Impulse“ stand nur
+// noch in der Fußzeile. Seit 30.12.2026 wieder im Menü, zwischen „Workshops“ und „Über mich“ (Robin: „Impulse gibt es gar nicht mehr in der navigation“).
 const T = {
   de: { tools: "Werkzeuge", loesung: "Individuelle Lösung", posts: "Impulse", workshops: "Workshops", about: "Über mich", termin: "Termin", nachricht: "Nachricht", menue: "Menü", andere: "English", seiten: "Seiten" },
   en: { tools: "Tools", loesung: "Custom solution", posts: "Food for Thought", workshops: "Workshops", about: "About", termin: "Appointment", nachricht: "Message", menue: "Menu", andere: "Deutsch", seiten: "Pages" },
 };
 // Reihenfolge der Seiten im Menü (Kopf und Menü auf schmalen Bildschirmen)
-export const MENUE = ["tools", "loesung", "workshops", "about"];
+export const MENUE = ["tools", "loesung", "workshops", "posts", "about"];
 // Ziele je Sprache, relativ zur Wurzel der Website
 export const ZIELE = {
   de: { home: "", tools: "werkzeuge/", loesung: "individuelle-loesung/", posts: "blog/", workshops: "workshops/", about: "ueber-mich/" },

@@ -74,7 +74,7 @@ for (const s of WORKSHOPS) {
 
 console.log("\nStartseite, Sitemap, Goch");
 const start = lesen("index.html");
-check((start.match(/<a href="workshops\/" data-href-de="workshops\/" data-href-en="workshops\/en\/" data-i18n="navWorkshops">Workshops<\/a><a href="ueber-mich\/"/g) || []).length === 2, "Startseite: Menüpunkt „Workshops“ in beiden Navigationen vor „Über mich“");
+check((start.match(/<a href="workshops\/" data-href-de="workshops\/" data-href-en="workshops\/en\/" data-i18n="navWorkshops">Workshops<\/a><a href="blog\/"/g) || []).length === 2, "Startseite: Menüpunkt „Workshops“ in beiden Navigationen vor „Impulse“");
 check(start.includes('<section class="blog-teaser workshops" id="workshops" aria-labelledby="workshops-title">') && start.indexOf('id="workshops"') > start.indexOf('id="werkzeuge"') && start.indexOf('id="workshops"') < start.indexOf('id="ueber-mich"'), "Startseite: Abschnitt zwischen SmartFormularen und Über mich");
 check(/data-i18n="workshopsMore">Mehr zum Workshop<\/a>/.test(start) && /data-i18n="workshopsLead">[^<]*mit Unterweisung nach EU AI Act/.test(start)
   && /href="workshops\/ki-kompetenz\/#anfrage" data-href-de="workshops\/ki-kompetenz\/#anfrage" data-href-en="workshops\/en\/ki-kompetenz\/#anfrage" data-i18n="workshopsAnfrage">Workshop anfragen<\/a>/.test(start)
