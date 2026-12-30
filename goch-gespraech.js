@@ -443,7 +443,7 @@
   // Eigene Sätze je Unterseite (12.11.2026): Die Kennungen der Überschriften sind allgemein (inhalt, werkzeuge, partner …),
   // deshalb gelten sie nur auf der Seite, zu deren Text der Satz gehört. Deutsch und Englisch tragen dieselben Kennungen.
   const SEITEN = [
-    [/\/workshops\/(en\/)?ki-kompetenz\/$/, { zusammenarbeit: 'ki_zusammenarbeit', 'plan-b': 'ki_plan_b', teile: 'ki_teile', unterweisung: 'ki_unterweisung', 'fuer-wen': 'ki_fuer_wen',
+    [/\/workshops\/(en\/)?ki-kompetenz\/$/, { zusammenarbeit: 'ki_zusammenarbeit', teile: 'ki_teile', unterweisung: 'ki_unterweisung', 'fuer-wen': 'ki_fuer_wen',
       inhalt: 'ki_inhalt', werkzeuge: 'ki_werkzeuge', leitung: 'ki_leitung', formate: 'ki_formate', nachweis: 'ki_nachweis' }],
     // Individuelle Lösung (21.11.2026): eigene Sätze statt der allgemeinen (sonst hieße „anfrage“ dort „den Workshop anfragen“)
     [/\/individuelle-loesung\/(en\/)?$/, { gedaechtnis: 'il_ki', was: 'il_was', grenzen: 'il_grenzen', anfrage: 'il_anfrage' }],

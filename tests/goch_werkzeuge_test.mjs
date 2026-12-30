@@ -63,7 +63,7 @@ console.log("Wissen und Links");
   check(r.link && r.link.url === "https://robin.vision/werkzeuge/en/#partner" && r.link.label === "Suggest your software", "Software vorschlagen auf Englisch");
   const sys2 = prompts.at(-1)?.system?.[0]?.text || "";
   check(/Software vorschlagen/.test(sys2) && /Nach eigenem Test/.test(sys2) && /Fachmessen/.test(sys2) && /garantiert weder Veröffentlichung noch Empfehlung/.test(sys2), "Softwarevorschlag: Einreichung, Prüfung und mögliche Vorstellung");
-  check(/baut Robin mit dem Team für einen konkreten Engpass ein Plan-B-Tool/.test(sys2), "Workshop: gemeinsam ein Werkzeug für den Ausfall bauen");
+  check(!/Plan-B-Tool/.test(sys2), "Goch nennt kein Plan-B-Tool mehr (Robin, 30.12.2026)");
 }
 
 console.log("Was gibt's Neues?");
