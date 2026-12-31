@@ -4,6 +4,7 @@
   z-index: 100;
   inset: 10px auto auto 12px;
   transform: translateY(calc(-100% - 16px));
+  opacity: 0; /* iOS Safari zeigt die Seite auch hinter der Statusleiste; Verschieben allein reicht dort nicht. */
   padding: 10px 16px;
   border: 2px solid var(--green);
   border-radius: 4px;
@@ -11,7 +12,7 @@
   color: var(--green);
   font: 600 15px/1.4 var(--sans);
 }
-.hauptinhalt-link:focus { transform: none; }
+.hauptinhalt-link:focus { transform: none; opacity: 1; }
 .kopf :is(a, summary):focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .kopf .menue nav {
   max-width: calc(100vw - 24px);
