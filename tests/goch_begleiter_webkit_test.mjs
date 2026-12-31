@@ -264,7 +264,7 @@ for (const [pfad, ziel, re, name] of [["workshops/ki-kompetenz/", "#ablauf", "Sc
 }
 // Eigene Sätze je Unterseite (12.11.2026): Jeder Abschnitt mit eigenem Satz sagt ihn – und nur auf der Seite, zu der er gehört
 const EIGEN = [
-  ["workshops/ki-kompetenz/", "Workshop KI-Kompetenz", [["zusammenarbeit", "unverbindliches Gespräch"], ["plan-b", "Ablauf hakt"], ["teile", "90 Minuten"], ["unterweisung", "Art. 4"], ["fuer-wen", "Vorkenntnisse"], ["inhalt", "Sieben Kapitel"],
+  ["workshops/ki-kompetenz/", "Workshop KI-Kompetenz", [["zusammenarbeit", "unverbindliches Gespräch"], ["teile", "90 Minuten"], ["unterweisung", "Art. 4"], ["fuer-wen", "Vorkenntnisse"], ["inhalt", "Sieben Kapitel"],
     ["werkzeuge", "Beispieldaten"], ["leitung", "Robin James Lewis"], ["formate", "Zwei Formate"], ["nachweis", "keine amtliche"], ["recht", "Fragen zu"], ["newsletter-title", "Newsletter"]]],
   ["workshops/en/ki-kompetenz/", "Workshop KI-Kompetenz (englisch)", [["teile", "90 minutes"], ["nachweis", "not an official"], ["fuer-wen", "No prior knowledge"]]],
   ["ueber-mich/", "Über mich", [["kontakt", "erreichen Sie Robin"], ["newsletter-title", "Newsletter"]]],
