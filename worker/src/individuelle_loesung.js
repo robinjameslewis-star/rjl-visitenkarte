@@ -22,10 +22,11 @@ const TEXT = {
     untertitel: "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?",
     aufruf: "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.",
     direkt: "Angebot anfragen", termin: "Termin buchen",
-    // Robin, 01.01.2027: Unternehmen und Steuerkanzleien mit ihrem Alltagsproblem ansprechen. Gebucht wird nicht hier (§ 6 Abs. 1 Nr. 1 StBerG).
-    buchhaltungTitel: "Vorbereitende Buchhaltung",
+    // Robin, 01.01.2027: „ein teil davon oder ein konkretes beispiel dafür“, deshalb als Beispiel unter den beiden Gedächtniskarten. Gebucht wird nicht hier (§ 6 Abs. 1 Nr. 1 StBerG).
+    buchhaltungTitel: "Ein konkretes Beispiel: Vorbereitende Buchhaltung",
+    buchhaltungEinstieg: "Ihr Gedächtnis weiß, welche Belege wann gebraucht werden. Der KI-Assistent sammelt und ordnet sie und meldet, was fehlt.",
     buchhaltung: [
-      ["Für Unternehmen", "Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?", "Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache die vorbereitende Buchhaltung in Ihrem Unternehmen oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen. Gebucht wird weiterhin dort oder bei Ihnen."],
+      ["Für Unternehmen und Vereine", "Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?", "Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache Ihre vorbereitende Buchhaltung oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen. Gebucht wird weiterhin dort oder bei Ihnen."],
       ["Für Steuerkanzleien", "Ihre Mandanten liefern unregelmäßig, unvollständig oder jedes Mal anders?", "Dann verbringt Ihr Team viel Zeit mit Nachfragen und Sortieren. Ich richte mit Ihnen einen festen Ablauf ein: Ihre Mandanten wissen, was wann gebraucht wird, und Fehlendes fällt früh auf."],
     ],
     buchhaltungSchluss: "Lassen Sie uns darüber sprechen.",
@@ -74,9 +75,10 @@ const TEXT = {
     untertitel: "Would you like to build or rebuild your business, or specific parts of it, as AI-native?",
     aufruf: "Contact me now for a non-binding quote or book an appointment.",
     direkt: "Request a quote", termin: "Book an appointment",
-    buchhaltungTitel: "Bookkeeping preparation",
+    buchhaltungTitel: "A practical example: bookkeeping preparation",
+    buchhaltungEinstieg: "Your shared memory knows which documents are needed and when. The AI assistant collects and sorts them and tells you what is missing.",
     buchhaltung: [
-      ["For businesses", "Is preparing documents for your tax adviser taking up too much of your time?", "Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify bookkeeping preparation in your business or take it over entirely. Your tax adviser receives complete, well-organised documents. The bookkeeping entries are still made there or by you."],
+      ["For businesses and non-profits", "Is preparing documents for your tax adviser taking up too much of your time?", "Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify your bookkeeping preparation or take it over entirely. Your tax adviser receives complete, well-organised documents. The bookkeeping entries are still made there or by you."],
       ["For tax firms", "Do your clients send documents irregularly, incompletely or differently every time?", "Then your team spends a lot of time chasing and sorting. Together we set up a fixed process: your clients know what is needed and when, and anything missing is noticed early."],
     ],
     buchhaltungSchluss: "Let's talk about it.",
@@ -232,17 +234,18 @@ export function loesungSeite(lang) {
 <p class="untertitel">${esc(t.untertitel)}</p>
 <p>${esc(t.aufruf)}</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">${esc(t.direkt)}</a></li><li><a href="${home}#kontakt">${esc(t.termin)}</a></li></ul>
-<h2 id="vorbereitende-buchhaltung">${esc(t.buchhaltungTitel)}</h2>
-<ul class="lo-wahl lo-buchhaltung">
-${t.buchhaltung.map(([zeile, titel, text]) => `<li><span class="lo-bereich">${esc(zeile)}</span><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
-</ul>
-<p class="lo-sprechen"><strong>${esc(t.buchhaltungSchluss)}</strong> <a href="${home}#kontakt">${esc(t.termin)}</a></p>
 <h2 id="gedaechtnis">${esc(t.gedaechtnisTitel)}</h2>
 <p>${esc(t.gedaechtnis)}</p>
 <ul class="lo-wahl lo-gedaechtnis">
 ${angebot("unternehmen", t.unternehmenZeile, t.unternehmenTitel, t.unternehmen)}
 ${angebot("vereine", t.vereineZeile, t.vereineTitel, t.vereine)}
 </ul>
+<h2 id="vorbereitende-buchhaltung">${esc(t.buchhaltungTitel)}</h2>
+<p>${esc(t.buchhaltungEinstieg)}</p>
+<ul class="lo-wahl lo-buchhaltung">
+${t.buchhaltung.map(([zeile, titel, text]) => `<li><span class="lo-bereich">${esc(zeile)}</span><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
+</ul>
+<p class="lo-sprechen"><strong>${esc(t.buchhaltungSchluss)}</strong> <a href="${home}#kontakt">${esc(t.termin)}</a></p>
 <h2 id="was">${esc(t.wasTitel)}</h2>
 <p>${esc(t.was)}</p>
 <h2 id="moeglich">${esc(t.moeglichTitel)}</h2>

@@ -33,13 +33,13 @@ for (const s of LOESUNG) {
   check(main.includes(de ? "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?" : "Would you like to build or rebuild your business, or specific parts of it, as AI-native?")
     && main.includes(de ? "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin." : "Contact me now for a non-binding quote or book an appointment."), `${s.pfad}: Frage und Aufruf`);
   check(main.includes(`<a class="anfrage-link" href="#anfrage">${de ? "Angebot anfragen" : "Request a quote"}</a>`) && main.includes(`#kontakt">${de ? "Termin buchen" : "Book an appointment"}</a></li></ul>`), `${s.pfad}: zwei Wege, Angebot und Termin`);
-  check(!/Zum Beispiel|For example|beispiel|Stufe|marktreif|market-ready|webhain|undefined/i.test(main.replace(ANFRAGE_TEXTE[s.lang].email, "")), `${s.pfad}: keine Beispiele, keine Stufen, kein Webhain`);
+  check(!/Zum Beispiel|For example|beispiel|Stufe|marktreif|market-ready|webhain|undefined/i.test(main.replace(ANFRAGE_TEXTE[s.lang].email, "").replace(loesungText(s.lang).buchhaltungTitel, "")), `${s.pfad}: nur das eine Beispiel Buchhaltung (Robin, 01.01.2027), keine Stufen, kein Webhain`);
   const art = [...((main.match(/<select id="l-art"[\s\S]*?<\/select>/) || [""])[0]).matchAll(/<option>([^<]*)<\/option>/g)].map(m => m[1]);
   check(art.length === 4, `${s.pfad}: Feld „Worum geht es?“ mit vier Möglichkeiten`, art);
 }
-// Vorbereitende Buchhaltung für Unternehmen und Steuerkanzleien (Robin, 01.01.2027): zwei Karten, gebucht wird nicht hier
+// Vorbereitende Buchhaltung für Unternehmen und Steuerkanzleien (Robin, 01.01.2027): als Beispiel unter den Gedächtniskarten, gebucht wird nicht hier
 for (const s of LOESUNG) {
-  const t = loesungText(s.lang), teil = lesen(s.pfad).match(/<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="gedaechtnis">/)?.[0] || "";
+  const t = loesungText(s.lang), teil = lesen(s.pfad).match(/<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="was">/)?.[0] || "";
   check((teil.match(/<li>/g) || []).length === 2 && t.buchhaltung.flat().every(x => teil.includes(`>${x}<`)) && /Gebucht wird weiterhin dort oder bei Ihnen|entries are still made there or by you/.test(teil)
     && teil.includes(`#kontakt">${t.termin}</a>`), `${s.pfad}: vorbereitende Buchhaltung, zwei Karten, Grenze und Termin`);
 }
@@ -80,7 +80,7 @@ for (const lang of ["de", "en"]) { // Robin, 10.12.2026: „noch mehr Infos und 
   check(t.gedaechtnisTitel === (de ? "Sie möchten mit KI arbeiten?" : "Would you like to work with AI?")
     && (de ? /Gedächtnis.*KI-Assistenten.*schule Ihr Team/ : /shared memory.*AI assistants.*train your team/).test(t.gedaechtnis)
     && seite.includes(`<h2 id="gedaechtnis">${t.gedaechtnisTitel}</h2>\n<p>${t.gedaechtnis}</p>`), `Individuelle Lösung (${lang}): mit KI arbeiten, Assistenten und Schulung`);
-  const karten = seite.match(/<ul class="lo-wege">[\s\S]*?<\/ul>\s*<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="gedaechtnis">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h2 id="was">/)?.[1] || "";
+  const karten = seite.match(/<ul class="lo-wege">[\s\S]*?<\/ul>\s*<h2 id="gedaechtnis">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h2 id="vorbereitende-buchhaltung">/)?.[1] || "";
   for (const id of ["unternehmen", "vereine"]) {
     const ziel = id + (de ? "/" : "/en/"), href = (de ? "../" : "../../") + ziel;
     const karte = [...karten.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a><\/li>/g)].find(m => m[1] === href)?.[2] || "";

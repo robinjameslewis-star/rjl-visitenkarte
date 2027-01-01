@@ -11,10 +11,10 @@ export const SEITEN = [
   { id: "individuelle-loesung", lang: "de", adresse: "individuelle-loesung/", stand: "2027-01-01" },
   { id: "individuelle-loesung", lang: "en", adresse: "individuelle-loesung/en/", stand: "2027-01-01" },
   // Beide Angebote unter „Individuelle Lösung“ (unternehmen.js, vereine.js)
-  { id: "unternehmen", lang: "de", adresse: "unternehmen/", stand: "2026-12-17" },
-  { id: "unternehmen", lang: "en", adresse: "unternehmen/en/", stand: "2026-12-17" },
-  { id: "vereine", lang: "de", adresse: "vereine/", stand: "2026-12-17" },
-  { id: "vereine", lang: "en", adresse: "vereine/en/", stand: "2026-12-17" },
+  { id: "unternehmen", lang: "de", adresse: "unternehmen/", stand: "2027-01-01" },
+  { id: "unternehmen", lang: "en", adresse: "unternehmen/en/", stand: "2027-01-01" },
+  { id: "vereine", lang: "de", adresse: "vereine/", stand: "2027-01-01" },
+  { id: "vereine", lang: "en", adresse: "vereine/en/", stand: "2027-01-01" },
   // Übersicht „Workshops“ (seit 10.11.2026: zwei gleichrangige Workshops, Menüpunkt führt hierher; workshops_uebersicht.js)
   { id: "workshops-uebersicht", lang: "de", adresse: "workshops/", stand: "2026-11-10" },
   { id: "workshops-uebersicht", lang: "en", adresse: "workshops/en/", stand: "2026-11-10" },
