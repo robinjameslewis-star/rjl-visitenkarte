@@ -62,7 +62,7 @@ export async function pruefeSeiten({ id, art, titel, seiten, baue, text, inhalt 
     const ziel = id === "vereine" ? "unternehmen" : "vereine";
     check(main.indexOf(`href="${up}${ziel}${suffix}"`) > main.indexOf("</form>"), `${pfad}: Querverweis nach dem Formular in derselben Sprache`);
     const nav = [...html.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)].map(m => m[1]);
-    check(main.includes(`<strong>${lang === "de" ? "Vorbereitende Buchhaltung" : "Bookkeeping preparation"}</strong>`) && /Gebucht wird bei Ihnen oder in der Steuerberatung|You or your tax adviser make the entries/.test(main), `${pfad}: vorbereitende Buchhaltung, gebucht wird woanders`);
+    check(main.includes(`<strong>${lang === "de" ? "Vorbereitende Buchhaltung" : "Bookkeeping preparation"}</strong>`) && !/Gebucht wird|make the entries/.test(main), `${pfad}: vorbereitende Buchhaltung ohne den Satz zum Buchen`);
     check(main.includes(`${LOESUNG.find(s => s.lang === lang).adresse}#vorbereitende-buchhaltung">`), `${pfad}: Verweis auf das Beispiel Buchhaltung`);
     check(nav.length === 2 && nav.every(n => n.includes(`href="${up}${loesung.adresse}" aria-current="true"`)
       && !n.includes('aria-current="page"')), `${pfad}: „Individuelle Lösung“ in beiden Menüs als Bereich markiert`);

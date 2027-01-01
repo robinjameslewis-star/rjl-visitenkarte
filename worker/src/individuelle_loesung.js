@@ -22,11 +22,11 @@ const TEXT = {
     untertitel: "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?",
     aufruf: "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.",
     direkt: "Angebot anfragen", termin: "Termin buchen",
-    // Robin, 01.01.2027: „ein teil davon oder ein konkretes beispiel dafür“, deshalb als Beispiel unter den beiden Gedächtniskarten. Gebucht wird nicht hier (§ 6 Abs. 1 Nr. 1 StBerG).
+    // Robin, 01.01.2027: „ein teil davon oder ein konkretes beispiel dafür“, deshalb als Beispiel unter den beiden Gedächtniskarten. Angeboten wird nur das Sammeln und Ordnen, nicht das Buchen (§ 6 Abs. 1 Nr. 1 StBerG). Den Satz „Gebucht wird …“ hat Robin am 01.01.2027 gestrichen.
     buchhaltungTitel: "Ein konkretes Beispiel: Vorbereitende Buchhaltung",
     buchhaltungEinstieg: "Ihr Gedächtnis weiß, welche Belege wann gebraucht werden. Der KI-Assistent sammelt und ordnet sie und meldet, was fehlt.",
     buchhaltung: [
-      ["Für Unternehmen und Vereine", "Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?", "Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache Ihre vorbereitende Buchhaltung oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen. Gebucht wird weiterhin dort oder bei Ihnen."],
+      ["Für Unternehmen und Vereine", "Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?", "Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache Ihre vorbereitende Buchhaltung oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen."],
       ["Für Steuerkanzleien", "Ihre Mandanten liefern unregelmäßig, unvollständig oder jedes Mal anders?", "Dann verbringt Ihr Team viel Zeit mit Nachfragen und Sortieren. Ich richte mit Ihnen einen festen Ablauf ein: Ihre Mandanten wissen, was wann gebraucht wird, und Fehlendes fällt früh auf."],
     ],
     buchhaltungSchluss: "Lassen Sie uns darüber sprechen.",
@@ -78,7 +78,7 @@ const TEXT = {
     buchhaltungTitel: "A practical example: bookkeeping preparation",
     buchhaltungEinstieg: "Your shared memory knows which documents are needed and when. The AI assistant collects and sorts them and tells you what is missing.",
     buchhaltung: [
-      ["For businesses and non-profits", "Is preparing documents for your tax adviser taking up too much of your time?", "Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify your bookkeeping preparation or take it over entirely. Your tax adviser receives complete, well-organised documents. The bookkeeping entries are still made there or by you."],
+      ["For businesses and non-profits", "Is preparing documents for your tax adviser taking up too much of your time?", "Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify your bookkeeping preparation or take it over entirely. Your tax adviser receives complete, well-organised documents."],
       ["For tax firms", "Do your clients send documents irregularly, incompletely or differently every time?", "Then your team spends a lot of time chasing and sorting. Together we set up a fixed process: your clients know what is needed and when, and anything missing is noticed early."],
     ],
     buchhaltungSchluss: "Let's talk about it.",

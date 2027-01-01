@@ -37,10 +37,10 @@ for (const s of LOESUNG) {
   const art = [...((main.match(/<select id="l-art"[\s\S]*?<\/select>/) || [""])[0]).matchAll(/<option>([^<]*)<\/option>/g)].map(m => m[1]);
   check(art.length === 4, `${s.pfad}: Feld „Worum geht es?“ mit vier Möglichkeiten`, art);
 }
-// Vorbereitende Buchhaltung für Unternehmen und Steuerkanzleien (Robin, 01.01.2027): als Beispiel unter den Gedächtniskarten, gebucht wird nicht hier
+// Vorbereitende Buchhaltung für Unternehmen und Steuerkanzleien (Robin, 01.01.2027): als Beispiel unter den Gedächtniskarten, ohne den Satz zum Buchen
 for (const s of LOESUNG) {
   const t = loesungText(s.lang), teil = lesen(s.pfad).match(/<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="was">/)?.[0] || "";
-  check((teil.match(/<li>/g) || []).length === 2 && t.buchhaltung.flat().every(x => teil.includes(`>${x}<`)) && /Gebucht wird weiterhin dort oder bei Ihnen|entries are still made there or by you/.test(teil)
+  check((teil.match(/<li>/g) || []).length === 2 && t.buchhaltung.flat().every(x => teil.includes(`>${x}<`)) && !/Gebucht wird|entries are still made/.test(teil) && !/Ich (?:buche|übernehme das Buchen)|I (?:make|post) the entries/.test(teil)
     && teil.includes(`#kontakt">${t.termin}</a>`), `${s.pfad}: vorbereitende Buchhaltung, zwei Karten, Grenze und Termin`);
 }
 const sitemap = lesen("sitemap.xml");
