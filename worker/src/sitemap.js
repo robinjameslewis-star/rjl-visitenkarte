@@ -8,8 +8,8 @@ export const SEITEN = [
   { id: "ueber-mich", lang: "de", adresse: "ueber-mich/", stand: "2026-11-21" },
   { id: "ueber-mich", lang: "en", adresse: "about/", stand: "2026-11-21" },
   // Individuelle Lösung (individuelle_loesung.js, seit 21.11.2026; Menüpunkt zwischen Werkzeuge und Workshops)
-  { id: "individuelle-loesung", lang: "de", adresse: "individuelle-loesung/", stand: "2026-12-17" },
-  { id: "individuelle-loesung", lang: "en", adresse: "individuelle-loesung/en/", stand: "2026-12-17" },
+  { id: "individuelle-loesung", lang: "de", adresse: "individuelle-loesung/", stand: "2027-01-01" },
+  { id: "individuelle-loesung", lang: "en", adresse: "individuelle-loesung/en/", stand: "2027-01-01" },
   // Beide Angebote unter „Individuelle Lösung“ (unternehmen.js, vereine.js)
   { id: "unternehmen", lang: "de", adresse: "unternehmen/", stand: "2026-12-17" },
   { id: "unternehmen", lang: "en", adresse: "unternehmen/en/", stand: "2026-12-17" },

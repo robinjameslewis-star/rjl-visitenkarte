@@ -196,7 +196,10 @@ article li { margin-bottom: 6px; }
 .lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
 .lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-buchhaltung { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lo-sprechen { margin-top: 14px; }
+.lo-sprechen a { display: inline-flex; align-items: center; min-height: 44px; }
+.lo-gedaechtnis .lo-bereich, .lo-buchhaltung .lo-bereich { margin: 0 0 4px; font-size: 13px; }
 .lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
 .lo-form[hidden], .wz-form[hidden] { display: none; }
 .feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
@@ -224,6 +227,12 @@ article li { margin-bottom: 6px; }
 <p class="untertitel">Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?</p>
 <p>Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">Angebot anfragen</a></li><li><a href="../#kontakt">Termin buchen</a></li></ul>
+<h2 id="vorbereitende-buchhaltung">Vorbereitende Buchhaltung</h2>
+<ul class="lo-wahl lo-buchhaltung">
+<li><span class="lo-bereich">Für Unternehmen</span><strong>Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?</strong><span>Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache die vorbereitende Buchhaltung in Ihrem Unternehmen oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen. Gebucht wird weiterhin dort oder bei Ihnen.</span></li>
+<li><span class="lo-bereich">Für Steuerkanzleien</span><strong>Ihre Mandanten liefern unregelmäßig, unvollständig oder jedes Mal anders?</strong><span>Dann verbringt Ihr Team viel Zeit mit Nachfragen und Sortieren. Ich richte mit Ihnen einen festen Ablauf ein: Ihre Mandanten wissen, was wann gebraucht wird, und Fehlendes fällt früh auf.</span></li>
+</ul>
+<p class="lo-sprechen"><strong>Lassen Sie uns darüber sprechen.</strong> <a href="../#kontakt">Termin buchen</a></p>
 <h2 id="gedaechtnis">Sie möchten mit KI arbeiten?</h2>
 <p>Dann braucht die KI Ihr Wissen: Abläufe, Regeln und Entscheidungen an einem Ort, in Ihren eigenen Dateien. Ich richte das Gedächtnis und die passenden KI-Assistenten ein und schule Ihr Team.</p>
 <ul class="lo-wahl lo-gedaechtnis">

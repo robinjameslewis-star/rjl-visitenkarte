@@ -37,6 +37,12 @@ for (const s of LOESUNG) {
   const art = [...((main.match(/<select id="l-art"[\s\S]*?<\/select>/) || [""])[0]).matchAll(/<option>([^<]*)<\/option>/g)].map(m => m[1]);
   check(art.length === 4, `${s.pfad}: Feld „Worum geht es?“ mit vier Möglichkeiten`, art);
 }
+// Vorbereitende Buchhaltung für Unternehmen und Steuerkanzleien (Robin, 01.01.2027): zwei Karten, gebucht wird nicht hier
+for (const s of LOESUNG) {
+  const t = loesungText(s.lang), teil = lesen(s.pfad).match(/<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="gedaechtnis">/)?.[0] || "";
+  check((teil.match(/<li>/g) || []).length === 2 && t.buchhaltung.flat().every(x => teil.includes(`>${x}<`)) && /Gebucht wird weiterhin dort oder bei Ihnen|entries are still made there or by you/.test(teil)
+    && teil.includes(`#kontakt">${t.termin}</a>`), `${s.pfad}: vorbereitende Buchhaltung, zwei Karten, Grenze und Termin`);
+}
 const sitemap = lesen("sitemap.xml");
 check(sitemap.includes("<loc>https://robin.vision/individuelle-loesung/</loc>") && sitemap.includes("<loc>https://robin.vision/individuelle-loesung/en/</loc>"), "sitemap.xml kennt beide Fassungen");
 const llms = lesen("llms.txt");
@@ -74,7 +80,7 @@ for (const lang of ["de", "en"]) { // Robin, 10.12.2026: „noch mehr Infos und 
   check(t.gedaechtnisTitel === (de ? "Sie möchten mit KI arbeiten?" : "Would you like to work with AI?")
     && (de ? /Gedächtnis.*KI-Assistenten.*schule Ihr Team/ : /shared memory.*AI assistants.*train your team/).test(t.gedaechtnis)
     && seite.includes(`<h2 id="gedaechtnis">${t.gedaechtnisTitel}</h2>\n<p>${t.gedaechtnis}</p>`), `Individuelle Lösung (${lang}): mit KI arbeiten, Assistenten und Schulung`);
-  const karten = seite.match(/<ul class="lo-wege">[\s\S]*?<\/ul>\s*<h2 id="gedaechtnis">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h2 id="was">/)?.[1] || "";
+  const karten = seite.match(/<ul class="lo-wege">[\s\S]*?<\/ul>\s*<h2 id="vorbereitende-buchhaltung">[\s\S]*?<h2 id="gedaechtnis">[\s\S]*?<ul class="lo-wahl lo-gedaechtnis">([\s\S]*?)<\/ul>\s*<h2 id="was">/)?.[1] || "";
   for (const id of ["unternehmen", "vereine"]) {
     const ziel = id + (de ? "/" : "/en/"), href = (de ? "../" : "../../") + ziel;
     const karte = [...karten.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a><\/li>/g)].find(m => m[1] === href)?.[2] || "";

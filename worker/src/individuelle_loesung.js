@@ -22,6 +22,13 @@ const TEXT = {
     untertitel: "Sie möchten Ihr Unternehmen oder bestimmte Teilbereiche KI-nativ auf- oder umbauen?",
     aufruf: "Kontaktieren Sie mich jetzt für ein unverbindliches Angebot oder buchen Sie einen Termin.",
     direkt: "Angebot anfragen", termin: "Termin buchen",
+    // Robin, 01.01.2027: Unternehmen und Steuerkanzleien mit ihrem Alltagsproblem ansprechen. Gebucht wird nicht hier (§ 6 Abs. 1 Nr. 1 StBerG).
+    buchhaltungTitel: "Vorbereitende Buchhaltung",
+    buchhaltung: [
+      ["Für Unternehmen", "Die Unterlagen für Ihre Steuerberatung kosten Sie zu viel Zeit?", "Belege suchen, Rückfragen klären, Fehlendes nachreichen: Das hält Sie von Ihrer eigentlichen Arbeit ab. Ich vereinfache die vorbereitende Buchhaltung in Ihrem Unternehmen oder übernehme sie ganz. Ihre Steuerberatung bekommt geordnete, vollständige Unterlagen. Gebucht wird weiterhin dort oder bei Ihnen."],
+      ["Für Steuerkanzleien", "Ihre Mandanten liefern unregelmäßig, unvollständig oder jedes Mal anders?", "Dann verbringt Ihr Team viel Zeit mit Nachfragen und Sortieren. Ich richte mit Ihnen einen festen Ablauf ein: Ihre Mandanten wissen, was wann gebraucht wird, und Fehlendes fällt früh auf."],
+    ],
+    buchhaltungSchluss: "Lassen Sie uns darüber sprechen.",
     gedaechtnisTitel: "Sie möchten mit KI arbeiten?",
     gedaechtnis: "Dann braucht die KI Ihr Wissen: Abläufe, Regeln und Entscheidungen an einem Ort, in Ihren eigenen Dateien. Ich richte das Gedächtnis und die passenden KI-Assistenten ein und schule Ihr Team.",
     unternehmenZeile: "Im Unternehmen",
@@ -67,6 +74,12 @@ const TEXT = {
     untertitel: "Would you like to build or rebuild your business, or specific parts of it, as AI-native?",
     aufruf: "Contact me now for a non-binding quote or book an appointment.",
     direkt: "Request a quote", termin: "Book an appointment",
+    buchhaltungTitel: "Bookkeeping preparation",
+    buchhaltung: [
+      ["For businesses", "Is preparing documents for your tax adviser taking up too much of your time?", "Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify bookkeeping preparation in your business or take it over entirely. Your tax adviser receives complete, well-organised documents. The bookkeeping entries are still made there or by you."],
+      ["For tax firms", "Do your clients send documents irregularly, incompletely or differently every time?", "Then your team spends a lot of time chasing and sorting. Together we set up a fixed process: your clients know what is needed and when, and anything missing is noticed early."],
+    ],
+    buchhaltungSchluss: "Let's talk about it.",
     gedaechtnisTitel: "Would you like to work with AI?",
     gedaechtnis: "AI needs to know how you work. We bring your workflows, rules and decisions together in your own files. I set up a shared memory and the right AI assistants, then train your team.",
     unternehmenZeile: "In your business",
@@ -151,7 +164,10 @@ const GEDAECHTNIS_CSS = `.lo-gedaechtnis { grid-template-columns: repeat(auto-fi
 .lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
 .lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-buchhaltung { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lo-sprechen { margin-top: 14px; }
+.lo-sprechen a { display: inline-flex; align-items: center; min-height: 44px; }
+.lo-gedaechtnis .lo-bereich, .lo-buchhaltung .lo-bereich { margin: 0 0 4px; font-size: 13px; }
 .lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }`;
 
 // Formular: prüft im Browser, sendet an Gochs /contact (wie das Kontaktformular der Startseite), meldet das Ergebnis im Statusfeld
@@ -216,6 +232,11 @@ export function loesungSeite(lang) {
 <p class="untertitel">${esc(t.untertitel)}</p>
 <p>${esc(t.aufruf)}</p>
 <ul class="lo-wege"><li><a class="anfrage-link" href="#anfrage">${esc(t.direkt)}</a></li><li><a href="${home}#kontakt">${esc(t.termin)}</a></li></ul>
+<h2 id="vorbereitende-buchhaltung">${esc(t.buchhaltungTitel)}</h2>
+<ul class="lo-wahl lo-buchhaltung">
+${t.buchhaltung.map(([zeile, titel, text]) => `<li><span class="lo-bereich">${esc(zeile)}</span><strong>${esc(titel)}</strong><span>${esc(text)}</span></li>`).join("\n")}
+</ul>
+<p class="lo-sprechen"><strong>${esc(t.buchhaltungSchluss)}</strong> <a href="${home}#kontakt">${esc(t.termin)}</a></p>
 <h2 id="gedaechtnis">${esc(t.gedaechtnisTitel)}</h2>
 <p>${esc(t.gedaechtnis)}</p>
 <ul class="lo-wahl lo-gedaechtnis">
