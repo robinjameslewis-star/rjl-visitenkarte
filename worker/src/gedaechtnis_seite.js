@@ -1,6 +1,6 @@
 // Gemeinsamer Aufbau der beiden Angebote unter „Individuelle Lösung“.
 import { ANFRAGE_CSS } from "./anfrage_felder.js";
-import { LO_CSS, loesungText, anfrageFormular, anfrageSkript } from "./individuelle_loesung.js";
+import { LOESUNG, LO_CSS, loesungText, anfrageFormular, anfrageSkript } from "./individuelle_loesung.js";
 import { rahmen } from "./werkzeug.js";
 import { newsletterKasten } from "./kasten.js";
 import { SEITEN } from "./sitemap.js";
@@ -55,6 +55,7 @@ export function gedaechtnisText(lang, angebot) {
 }
 
 const CSS = LO_CSS + `
+.lo-mehr { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
 .loesung h1 { hyphens: auto; overflow-wrap: anywhere; }
 @media (max-width: 400px) { .loesung h1 { font-size: clamp(27px, 8.4vw, 34px); } }
 .lo-form .reihe > div { min-width: 0; }
@@ -100,7 +101,7 @@ ${paare(t.stufen)}
 <p>${esc(t.danach)}</p>
 <h2 id="helfen">${esc(t.helfenTitel)}</h2>
 <ul class="lo-wahl ve-vier">
-${paare(t.helfen)}
+${paare(t.helfen).replace(/(<li><strong>(?:Vorbereitende Buchhaltung|Bookkeeping preparation)<\/strong><span>[^<]*<\/span>)/, `$1<a class="lo-mehr" href="${up}${LOESUNG.find(s => s.lang === lang).adresse}#vorbereitende-buchhaltung">${lang === "de" ? "Mehr dazu" : "Learn more"}</a>`)}
 </ul>
 ${t.mensch ? `<p>${esc(t.mensch)}</p>
 ` : ""}<h2 id="ablauf">${esc(t.ablaufTitel)}</h2>

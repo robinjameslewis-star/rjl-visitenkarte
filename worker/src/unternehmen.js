@@ -27,7 +27,7 @@ const TEXT = {
       ["Vertretung", "Wer einspringt, findet Ablauf, Ansprechpersonen und offene Punkte."],
       ["Übergabe", "Vor einem Wechsel das Wissen gemeinsam festhalten, solange die Person noch da ist."],
       ["Wiederkehrendes", "Entwürfe, Checklisten und Auswertungen nach Ihren Regeln vorbereiten."],
-      ["Vorbereitende Buchhaltung", "Belege sammeln und ordnen, Fehlendes auflisten und alles für die Buchhaltung zusammenstellen. Gebucht wird bei Ihnen oder in der Steuerberatung."],
+      ["Vorbereitende Buchhaltung", "Belege sammeln und ordnen, Fehlendes auflisten und alles für die Buchhaltung zusammenstellen."],
     ],
     ablauf: [
       ["Wir lernen uns kennen", "Sie erzählen mir, wo Sie mit KI arbeiten möchten. Das Gespräch kostet nichts."],
@@ -68,7 +68,7 @@ const TEXT = {
       ["Covering for colleagues", "Anyone stepping in can see what to do, who to contact and what’s outstanding."],
       ["Handovers", "Work with a colleague to record what they know before they leave."],
       ["Routine tasks", "Prepare drafts, checklists and reports that follow your rules."],
-      ["Bookkeeping preparation", "Collect and sort receipts and invoices, list what’s missing and get everything ready for bookkeeping. You or your tax adviser make the entries."],
+      ["Bookkeeping preparation", "Collect and sort receipts and invoices, list what’s missing and get everything ready for bookkeeping."],
     ],
     ablauf: [
       ["We get to know each other", "You tell me where you’d like to use AI. The conversation is free of charge."],

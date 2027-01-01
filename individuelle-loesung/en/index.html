@@ -196,7 +196,10 @@ article li { margin-bottom: 6px; }
 .lo-gedaechtnis a { display: flex; flex-direction: column; min-height: 44px; padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--copper); border-radius: 3px; font: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .lo-gedaechtnis a:hover { border-color: var(--copper); text-decoration: none; }
 .lo-gedaechtnis a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-.lo-gedaechtnis .lo-bereich { margin: 0 0 4px; font-size: 13px; }
+.lo-buchhaltung { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.lo-sprechen { margin-top: 14px; }
+.lo-sprechen a { display: inline-flex; align-items: center; min-height: 44px; }
+.lo-gedaechtnis .lo-bereich, .lo-buchhaltung .lo-bereich { margin: 0 0 4px; font-size: 13px; }
 .lo-gedaechtnis .lo-ansehen { margin-top: auto; padding-top: 12px; color: var(--green); text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .2em; }
 .lo-form[hidden], .wz-form[hidden] { display: none; }
 .feldfehler:not([hidden]) { display: block; margin-top: 4px; color: var(--ink); font: 500 14px/1.4 var(--sans); }
@@ -240,6 +243,13 @@ article li { margin-bottom: 6px; }
 <span class="lo-ansehen">Learn more</span>
 </a></li>
 </ul>
+<h2 id="vorbereitende-buchhaltung">A practical example: bookkeeping preparation</h2>
+<p>Your shared memory knows which documents are needed and when. The AI assistant collects and sorts them and tells you what is missing.</p>
+<ul class="lo-wahl lo-buchhaltung">
+<li><span class="lo-bereich">For businesses and non-profits</span><strong>Is preparing documents for your tax adviser taking up too much of your time?</strong><span>Searching for receipts, answering queries, sending what is missing: it all keeps you from your actual work. I simplify your bookkeeping preparation or take it over entirely. Your tax adviser receives complete, well-organised documents.</span></li>
+<li><span class="lo-bereich">For tax firms</span><strong>Do your clients send documents irregularly, incompletely or differently every time?</strong><span>Then your team spends a lot of time chasing and sorting. Together we set up a fixed process: your clients know what is needed and when, and anything missing is noticed early.</span></li>
+</ul>
+<p class="lo-sprechen"><strong>Let&#39;s talk about it.</strong> <a href="../../?lang=en#kontakt">Book an appointment</a></p>
 <h2 id="was">What AI-native means</h2>
 <p>In an AI-native business, AI is part of the workflows from the start. It prepares the work, people check it and decide. This works for a new business as well as for a single area of an existing one, such as administration.</p>
 <h2 id="moeglich">What I can do for you</h2>
